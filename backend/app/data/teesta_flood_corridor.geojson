@@ -1,0 +1,298 @@
+{
+  "type": "FeatureCollection",
+  "basin": "Teesta River Basin - North Sikkim",
+  "metadata": {
+    "source_lake": "South Lhonak Lake",
+    "breach_elevation_m": 5200,
+    "total_corridor_length_km": 156.4,
+    "simulation_model": "D8 Kinematic Flow + Manning Hydrodynamic Breach Routing",
+    "manning_roughness_n": 0.045
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2018",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2018,
+        "area_sqkm": 0.98,
+        "label": "2018 Baseline Boundary"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.188, 27.912],
+            [88.192, 27.918],
+            [88.199, 27.921],
+            [88.204, 27.917],
+            [88.203, 27.911],
+            [88.197, 27.908],
+            [88.191, 27.909],
+            [88.188, 27.912]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2023-pre",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2023,
+        "area_sqkm": 1.68,
+        "label": "2023 Pre-Breach Peak (Extreme Hazard)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.182, 27.910],
+            [88.187, 27.922],
+            [88.197, 27.926],
+            [88.208, 27.923],
+            [88.212, 27.913],
+            [88.206, 27.905],
+            [88.194, 27.904],
+            [88.186, 27.907],
+            [88.182, 27.910]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2023-post",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2023,
+        "area_sqkm": 0.62,
+        "label": "2023 Post-Breach Residual"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.192, 27.913],
+            [88.195, 27.919],
+            [88.200, 27.918],
+            [88.202, 27.913],
+            [88.198, 27.910],
+            [88.194, 27.911],
+            [88.192, 27.913]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2026",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2026,
+        "area_sqkm": 0.87,
+        "label": "2026 Current Monitored Extent"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.189, 27.912],
+            [88.194, 27.920],
+            [88.202, 27.920],
+            [88.205, 27.914],
+            [88.201, 27.909],
+            [88.195, 27.908],
+            [88.190, 27.910],
+            [88.189, 27.912]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "moraine-dam-breach-point",
+      "properties": {
+        "type": "breach_point",
+        "name": "South Lhonak Moraine Breach Notch",
+        "elevation_m": 5190,
+        "breach_width_m": 115,
+        "breach_depth_m": 32,
+        "peak_discharge_m3s": 7850
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [88.208, 27.913]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "teesta-river-flood-path",
+      "properties": {
+        "type": "flowline",
+        "name": "Teesta River Flood Wave Path",
+        "avg_gradient_pct": 3.2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [88.208, 27.913],
+          [88.225, 27.905],
+          [88.252, 27.892],
+          [88.288, 27.874],
+          [88.331, 27.852],
+          [88.374, 27.828],
+          [88.421, 27.795],
+          [88.472, 27.751],
+          [88.528, 27.698],
+          [88.562, 27.652],
+          [88.586, 27.603],
+          [88.532, 27.531],
+          [88.514, 27.462],
+          [88.498, 27.382],
+          [88.485, 27.291],
+          [88.502, 27.234],
+          [88.525, 27.176]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-chungthang",
+      "properties": {
+        "type": "checkpoint",
+        "name": "Chungthang Hydro Dam (Teesta-III)",
+        "chainage_km": 68.4,
+        "elevation_m": 1580,
+        "wave_arrival_min": 22,
+        "peak_depth_m": 18.4,
+        "peak_discharge_m3s": 6420,
+        "velocity_ms": 14.8,
+        "threat_level": "Severe",
+        "evacuation_window_min": 18,
+        "infrastructure": "1200 MW Hydroelectric Dam, Highway Bridge, Substation",
+        "alert_status": "Red - Immediate Siren Triggered"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [88.586, 27.603]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-dikchu",
+      "properties": {
+        "type": "checkpoint",
+        "name": "Dikchu Settlement",
+        "chainage_km": 114.2,
+        "elevation_m": 650,
+        "wave_arrival_min": 58,
+        "peak_depth_m": 11.2,
+        "peak_discharge_m3s": 5180,
+        "velocity_ms": 10.6,
+        "threat_level": "High",
+        "evacuation_window_min": 45,
+        "infrastructure": "Riverine Marketplace, Secondary Hydro Barrage, Lowland Residences",
+        "alert_status": "Orange - Mandatory High-Ground Evacuation"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [88.514, 27.462]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-singtam",
+      "properties": {
+        "type": "checkpoint",
+        "name": "Singtam Town & Indrani Bridge",
+        "chainage_km": 138.6,
+        "elevation_m": 350,
+        "wave_arrival_min": 94,
+        "peak_depth_m": 7.4,
+        "peak_discharge_m3s": 4210,
+        "velocity_ms": 7.9,
+        "threat_level": "Moderate",
+        "evacuation_window_min": 75,
+        "infrastructure": "National Highway 10 Lifeline, Municipal Quarters, Pedestrian Bridges",
+        "alert_status": "Yellow - Riverfront Cordons & Traffic Diversions"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [88.498, 27.291]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-rangpo",
+      "properties": {
+        "type": "checkpoint",
+        "name": "Rangpo Interstate Border Hub",
+        "chainage_km": 156.4,
+        "elevation_m": 300,
+        "wave_arrival_min": 118,
+        "peak_depth_m": 5.5,
+        "peak_discharge_m3s": 3840,
+        "velocity_ms": 6.2,
+        "threat_level": "Elevated",
+        "evacuation_window_min": 100,
+        "infrastructure": "Interstate Checkpost, Industrial Corridor, Railway Tunnel Portal",
+        "alert_status": "Yellow - Floodplain Warning Activated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [88.525, 27.176]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "inundation-swath-polygon",
+      "properties": {
+        "type": "inundation_swath",
+        "name": "Simulated Teesta Inundation Corridor",
+        "peak_depth_max_m": 22.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.204, 27.917],
+            [88.232, 27.909],
+            [88.261, 27.896],
+            [88.297, 27.879],
+            [88.341, 27.857],
+            [88.384, 27.833],
+            [88.432, 27.801],
+            [88.483, 27.756],
+            [88.541, 27.703],
+            [88.574, 27.657],
+            [88.598, 27.607],
+            [88.544, 27.534],
+            [88.525, 27.464],
+            [88.509, 27.384],
+            [88.496, 27.292],
+            [88.514, 27.234],
+            [88.537, 27.175],
+            [88.513, 27.177],
+            [88.490, 27.234],
+            [88.474, 27.290],
+            [88.487, 27.380],
+            [88.503, 27.460],
+            [88.520, 27.528],
+            [88.574, 27.599],
+            [88.550, 27.647],
+            [88.515, 27.693],
+            [88.461, 27.746],
+            [88.410, 27.789],
+            [88.364, 27.823],
+            [88.321, 27.847],
+            [88.279, 27.869],
+            [88.243, 27.888],
+            [88.218, 27.901],
+            [88.204, 27.917]
+          ]
+        ]
+      }
+    }
+  ]
+}

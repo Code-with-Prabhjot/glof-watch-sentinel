@@ -1,0 +1,1 @@
+# GLOF Watch API Endpoints
