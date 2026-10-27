@@ -1,22 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Activity, 
-  AlertTriangle, 
   Waves, 
   Clock, 
   MapPin, 
-  ShieldAlert, 
-  Play, 
   RotateCcw, 
   Sliders, 
-  Volume2, 
   Radio, 
-  CheckCircle, 
   Building2,
-  Navigation,
-  ArrowRight
+  Navigation
 } from 'lucide-react';
-import { LakeInfo, FloodSimulationResponse, ProfileStation } from '../types';
+import type { LakeInfo, FloodSimulationResponse, ProfileStation } from '../types';
 import { fetchFloodSimulation } from '../services/api';
 
 interface InundationSimulatorProps {
@@ -31,7 +24,6 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   const [volumeMcm, setVolumeMcm] = useState<number>(48.0);
   const [manningN, setManningN] = useState<number>(0.045);
   const [simData, setSimData] = useState<FloodSimulationResponse | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [currentSimTimeMin, setCurrentSimTimeMin] = useState<number>(0);
   const [activeCheckpoint, setActiveCheckpoint] = useState<ProfileStation | null>(null);
@@ -40,7 +32,6 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   useEffect(() => {
     let isMounted = true;
     const loadSim = async () => {
-      setLoading(true);
       const res = await fetchFloodSimulation(lake.id, volumeMcm, manningN);
       if (isMounted && res) {
         setSimData(res);
@@ -48,7 +39,6 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
           setActiveCheckpoint(res.impact_checkpoints[0]);
         }
       }
-      if (isMounted) setLoading(false);
     };
     loadSim();
     return () => { isMounted = false; };
@@ -87,26 +77,26 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner Alert & Breach Trigger Controls */}
-      <div className="glass-panel-danger rounded-xl p-5 border border-red-500/40">
+      <div className="warm-card rounded-xl p-6 border-l-4 border-l-[#D96B43]">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="p-3 rounded-xl bg-red-600/20 border border-red-500/50 text-red-400 mt-1 shadow-[0_0_15px_rgba(239,68,68,0.3)]">
-              <Waves className="w-7 h-7 animate-pulse" />
+          <div className="flex items-start gap-3.5">
+            <div className="p-3 rounded-xl bg-[#FBF2ED] border border-[#F4D3C5] text-[#D96B43] mt-0.5 shadow-sm">
+              <Waves className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold bg-red-500 text-black px-2 py-0.5 rounded">
+                <span className="text-xs font-mono font-bold bg-[#D96B43] text-white px-2 py-0.5 rounded">
                   HYDRODYNAMIC BREACH SOLVER
                 </span>
-                <span className="text-xs font-mono text-red-400">
+                <span className="text-xs font-mono text-[#6B665E]">
                   MANNING FLOW ROUTING v = (1/n) · R^(2/3) · S^(1/2)
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-white mt-1">
+              <h2 className="text-xl font-bold text-[#2D2A26] mt-1">
                 Downstream Wave Inundation & Civil Evacuation Simulator
               </h2>
-              <p className="text-xs text-slate-300 font-mono mt-0.5 max-w-3xl leading-relaxed">
-                Simulates catastrophic breach pulse from <strong className="text-white">{lake.name} (5,200m)</strong> descending through the Teesta River gorge. Tracks kinematic wave crest, stage depth, and arrival windows at Chungthang Dam, Dikchu, Singtam, and Rangpo.
+              <p className="text-xs text-[#6B665E] font-mono mt-0.5 max-w-3xl leading-relaxed">
+                Simulates catastrophic breach pulse from <strong className="text-[#2D2A26]">{lake.name} (5,200m)</strong> descending through the Teesta River gorge. Tracks kinematic wave crest, stage depth, and arrival windows at Chungthang Dam, Dikchu, Singtam, and Rangpo.
               </p>
             </div>
           </div>
@@ -115,10 +105,10 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <button
               onClick={handleTriggerBreach}
               disabled={isSimulating}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all shadow-[0_0_20px_rgba(239,68,68,0.5)] cursor-pointer ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all shadow-sm cursor-pointer ${
                 isSimulating
-                  ? 'bg-amber-600 text-white animate-pulse'
-                  : 'bg-red-600 hover:bg-red-500 text-white'
+                  ? 'bg-[#D97706] text-white animate-pulse'
+                  : 'bg-[#D96B43] hover:bg-[#C45A32] text-white shadow-[0_2px_8px_rgba(217,107,67,0.25)]'
               }`}
             >
               <Waves className="w-4 h-4" />
@@ -128,7 +118,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <button
               onClick={handleReset}
               title="Reset Simulation"
-              className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer"
+              className="p-2.5 rounded-xl bg-[#F4F0E8] hover:bg-[#EAE4D9] text-[#2D2A26] border border-[#E5E0D8] cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -136,13 +126,13 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
         </div>
 
         {/* Dynamic Wave Front Arrival Progress Bar */}
-        <div className="mt-5 pt-4 border-t border-slate-800/80">
-          <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-            <span className="text-slate-300 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Elapsed Breach Time: <strong className="text-cyan-300">{Math.round(currentSimTimeMin)} minutes</strong></span>
+        <div className="mt-5 pt-4 border-t border-[#E5E0D8]">
+          <div className="flex items-center justify-between text-xs font-mono mb-2">
+            <span className="text-[#2D2A26] flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#D96B43]" />
+              <span>Elapsed Breach Time: <strong className="text-[#D96B43]">{Math.round(currentSimTimeMin)} minutes</strong></span>
             </span>
-            <span className="text-amber-400">
+            <span className="text-[#D97706] font-medium">
               {currentSimTimeMin >= 118 ? 'Wave Inundating Rangpo Border Hub' :
                currentSimTimeMin >= 94 ? 'Wave Passing Singtam Town' :
                currentSimTimeMin >= 58 ? 'Wave Passing Dikchu Settlement' :
@@ -151,20 +141,20 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             </span>
           </div>
 
-          <div className="w-full bg-slate-900 rounded-full h-3.5 overflow-hidden p-0.5 border border-slate-800 relative">
+          <div className="w-full bg-[#E5E0D8] rounded-full h-3 overflow-hidden p-0.5 relative">
             <div 
-              className="bg-gradient-to-r from-red-600 via-amber-500 to-cyan-400 h-full rounded-full transition-all duration-150"
+              className="bg-gradient-to-r from-[#D96B43] via-[#D97706] to-[#2563EB] h-full rounded-full transition-all duration-150"
               style={{ width: `${Math.min(100, (currentSimTimeMin / 125) * 100)}%` }}
             />
           </div>
 
           {/* Key milestone ticks */}
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-2 px-1">
-            <span>Breach Outflow (0m)</span>
-            <span className={currentSimTimeMin >= 22 ? 'text-red-400 font-bold' : ''}>Chungthang (22m)</span>
-            <span className={currentSimTimeMin >= 58 ? 'text-red-400 font-bold' : ''}>Dikchu (58m)</span>
-            <span className={currentSimTimeMin >= 94 ? 'text-amber-400 font-bold' : ''}>Singtam (94m)</span>
-            <span className={currentSimTimeMin >= 118 ? 'text-amber-300 font-bold' : ''}>Rangpo (118m)</span>
+          <div className="flex justify-between text-[11px] font-mono text-[#6B665E] mt-2 px-1">
+            <span>Breach (0m)</span>
+            <span className={currentSimTimeMin >= 22 ? 'text-[#DC2626] font-bold' : ''}>Chungthang (22m)</span>
+            <span className={currentSimTimeMin >= 58 ? 'text-[#DC2626] font-bold' : ''}>Dikchu (58m)</span>
+            <span className={currentSimTimeMin >= 94 ? 'text-[#D97706] font-bold' : ''}>Singtam (94m)</span>
+            <span className={currentSimTimeMin >= 118 ? 'text-[#2563EB] font-bold' : ''}>Rangpo (118m)</span>
           </div>
         </div>
       </div>
@@ -172,13 +162,13 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
       {/* Row 2: Hydrodynamic Parameters Customizer & Downstream Checkpoints */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Interactive Hydrodynamic Controls */}
-        <div className="glass-panel rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-cyan-400" />
+        <div className="warm-card rounded-xl p-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E5E0D8]">
+            <h3 className="text-sm font-bold text-[#2D2A26] flex items-center gap-2">
+              <Sliders className="w-4 h-4 text-[#D96B43]" />
               <span>Hydrodynamic Controls</span>
             </h3>
-            <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-500/30">
+            <span className="text-[10px] font-mono text-[#059669] bg-[#D1FAE5] px-2 py-0.5 rounded border border-[#A7F3D0]">
               PHYSICS LIVE
             </span>
           </div>
@@ -186,8 +176,8 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
           {/* Volume Slider */}
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs font-mono">
-              <span className="text-slate-300">Released Lake Volume:</span>
-              <span className="text-cyan-400 font-bold">{volumeMcm.toFixed(1)} MCM</span>
+              <span className="text-[#6B665E]">Released Lake Volume:</span>
+              <span className="text-[#D96B43] font-bold">{volumeMcm.toFixed(1)} MCM</span>
             </div>
             <input
               type="range"
@@ -196,20 +186,20 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
               step={1}
               value={volumeMcm}
               onChange={(e) => setVolumeMcm(parseFloat(e.target.value))}
-              className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+              className="w-full h-2 bg-[#E5E0D8] rounded-lg appearance-none cursor-pointer accent-[#D96B43]"
             />
-            <div className="flex justify-between text-[10px] font-mono text-slate-400">
-              <span>10 MCM (Minor Breach)</span>
-              <span>48 MCM (Oct 2023 Scale)</span>
-              <span>90 MCM (Total Empty)</span>
+            <div className="flex justify-between text-[10px] font-mono text-[#6B665E]">
+              <span>10 MCM</span>
+              <span>48 MCM (Oct 2023)</span>
+              <span>90 MCM</span>
             </div>
           </div>
 
           {/* Manning's Roughness Slider */}
           <div className="space-y-1.5 pt-2">
             <div className="flex justify-between text-xs font-mono">
-              <span className="text-slate-300">Manning's Roughness (n):</span>
-              <span className="text-amber-400 font-bold">{manningN.toFixed(3)}</span>
+              <span className="text-[#6B665E]">Manning's Roughness (n):</span>
+              <span className="text-[#D97706] font-bold">{manningN.toFixed(3)}</span>
             </div>
             <input
               type="range"
@@ -218,30 +208,30 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
               step={0.005}
               value={manningN}
               onChange={(e) => setManningN(parseFloat(e.target.value))}
-              className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-400"
+              className="w-full h-2 bg-[#E5E0D8] rounded-lg appearance-none cursor-pointer accent-[#D97706]"
             />
-            <div className="flex justify-between text-[10px] font-mono text-slate-400">
+            <div className="flex justify-between text-[10px] font-mono text-[#6B665E]">
               <span>0.030 (Smoother Rock)</span>
               <span>0.045 (Boulder Gorge)</span>
-              <span>0.070 (Debris Choked)</span>
+              <span>0.070</span>
             </div>
           </div>
 
           {/* Model telemetry output info */}
-          <div className="pt-3 border-t border-slate-800 text-xs font-mono space-y-2">
-            <div className="text-slate-400">Computed Model Output:</div>
-            <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1.5 text-[11px]">
+          <div className="pt-3 border-t border-[#E5E0D8] text-xs font-mono space-y-2">
+            <div className="text-[#6B665E]">Calculated Hydraulic Outputs:</div>
+            <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] space-y-1.5 text-[11px]">
               <div className="flex justify-between">
-                <span className="text-slate-400">Initial Peak Discharge:</span>
-                <span className="text-red-400 font-bold">{simData?.model_metadata.initial_peak_discharge_m3s || 7850} m³/s</span>
+                <span className="text-[#6B665E]">Initial Peak Discharge:</span>
+                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s || 7850} m³/s</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Corridor Fall (Drop):</span>
-                <span className="text-cyan-300 font-bold">4,900 meters (5.2km to 300m)</span>
+                <span className="text-[#6B665E]">Corridor Fall (Drop):</span>
+                <span className="text-[#2563EB] font-bold">4,900 meters</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Average Wave Velocity:</span>
-                <span className="text-amber-300 font-bold">12.8 m/s (~46 km/h)</span>
+                <span className="text-[#6B665E]">Average Wave Velocity:</span>
+                <span className="text-[#D97706] font-bold">12.8 m/s (~46 km/h)</span>
               </div>
             </div>
           </div>
@@ -249,26 +239,26 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
           {/* Civil Defense Dispatch Action */}
           <button
             onClick={onOpenAlertModal}
-            className="w-full py-2.5 rounded-lg bg-red-950/80 hover:bg-red-900/90 border border-red-500/50 text-red-300 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(239,68,68,0.25)]"
+            className="w-full py-2.5 rounded-xl bg-[#FEE2E2] hover:bg-[#FECDCD] border border-[#FECACA] text-[#DC2626] font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
           >
-            <Radio className="w-4 h-4 text-red-400 animate-pulse" />
+            <Radio className="w-4 h-4 text-[#DC2626]" />
             <span>DISPATCH EVACUATION SIRENS</span>
           </button>
         </div>
 
-        {/* Right 2 Columns: Downstream Impact Checkpoints (Chungthang, Dikchu, Singtam, Rangpo) */}
-        <div className="lg:col-span-2 glass-panel rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        {/* Right 2 Columns: Downstream Impact Checkpoints */}
+        <div className="lg:col-span-2 warm-card rounded-xl p-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E5E0D8]">
             <div>
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-red-400" />
+              <h3 className="text-sm font-bold text-[#2D2A26] flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#D96B43]" />
                 <span>Downstream Impact Checkpoints (Teesta Valley Corridor)</span>
               </h3>
-              <p className="text-xs text-slate-400 font-mono mt-0.5">
+              <p className="text-xs text-[#6B665E] font-mono mt-0.5">
                 Wave arrival times, stage depth, and civil defense priority
               </p>
             </div>
-            <div className="text-xs font-mono text-slate-300">
+            <div className="text-xs font-mono text-[#6B665E]">
               4 Critical Lifelines Monitored
             </div>
           </div>
@@ -284,55 +274,55 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
                   onClick={() => setActiveCheckpoint(cp)}
                   className={`p-4 rounded-xl border transition-all cursor-pointer ${
                     isWaveReached 
-                      ? 'bg-red-950/40 border-red-500/70 shadow-[0_0_15px_rgba(239,68,68,0.25)]' 
+                      ? 'bg-[#FFF5F5] border-[#FECACA] shadow-sm' 
                       : isSelected 
-                      ? 'bg-cyan-950/40 border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]' 
-                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                      ? 'bg-[#FBF2ED] border-[#F4D3C5] shadow-sm' 
+                      : 'bg-[#FAF8F5] border-[#E5E0D8] hover:border-[#D96B43]/40'
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <Building2 className={`w-4 h-4 ${isWaveReached ? 'text-red-400 animate-bounce' : 'text-cyan-400'}`} />
-                        <h4 className="font-bold text-white text-xs md:text-sm">{cp.name}</h4>
+                        <Building2 className={`w-4 h-4 ${isWaveReached ? 'text-[#DC2626]' : 'text-[#D96B43]'}`} />
+                        <h4 className="font-bold text-[#2D2A26] text-xs md:text-sm">{cp.name}</h4>
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      <div className="text-[10px] text-[#6B665E] font-mono mt-0.5">
                         {cp.chainage_km} km downstream • {cp.elevation_m}m AMSL
                       </div>
                     </div>
 
                     <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                      cp.threat_level === 'Severe' ? 'bg-red-500/20 text-red-400 border border-red-500/40' :
-                      cp.threat_level === 'High' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' :
-                      'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                      cp.threat_level === 'Severe' ? 'bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA]' :
+                      cp.threat_level === 'High' ? 'bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]' :
+                      'bg-[#D1FAE5] text-[#059669] border border-[#A7F3D0]'
                     }`}>
                       {cp.threat_level.toUpperCase()}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-800/80 text-xs font-mono">
+                  <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-[#E5E0D8] text-xs font-mono">
                     <div>
-                      <span className="text-slate-400 text-[10px]">Arrival:</span>
-                      <div className={`font-bold ${isWaveReached ? 'text-red-400' : 'text-amber-300'}`}>
+                      <span className="text-[#6B665E] text-[10px]">Arrival:</span>
+                      <div className={`font-bold ${isWaveReached ? 'text-[#DC2626]' : 'text-[#D97706]'}`}>
                         {cp.arrival_time_min} mins
                       </div>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px]">Peak Depth:</span>
-                      <div className="font-bold text-cyan-300">{cp.peak_depth_m} meters</div>
+                      <span className="text-[#6B665E] text-[10px]">Peak Depth:</span>
+                      <div className="font-bold text-[#2563EB]">{cp.peak_depth_m} meters</div>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px]">Velocity:</span>
-                      <div className="font-bold text-slate-200">{cp.velocity_ms} m/s</div>
+                      <span className="text-[#6B665E] text-[10px]">Velocity:</span>
+                      <div className="font-bold text-[#2D2A26]">{cp.velocity_ms} m/s</div>
                     </div>
                   </div>
 
                   {/* Evacuation Alert Status */}
                   <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono">
-                    <span className={isWaveReached ? 'text-red-400 font-bold animate-pulse' : 'text-slate-400'}>
+                    <span className={isWaveReached ? 'text-[#DC2626] font-bold' : 'text-[#6B665E]'}>
                       {isWaveReached ? '⚠️ INUNDATION ACTIVE' : '⏳ EVACUATION WINDOW OPEN'}
                     </span>
-                    <span className="text-[10px] text-slate-400">{cp.flow_regime}</span>
+                    <span className="text-[10px] text-[#6B665E]">{cp.flow_regime}</span>
                   </div>
                 </div>
               );
@@ -341,37 +331,37 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
 
           {/* Full Station Profile Table */}
           <div className="pt-2">
-            <h4 className="text-xs font-bold text-slate-300 font-mono mb-2 flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 text-cyan-400" />
+            <h4 className="text-xs font-bold text-[#2D2A26] font-mono mb-2 flex items-center gap-1.5">
+              <Navigation className="w-3.5 h-3.5 text-[#D96B43]" />
               <span>Full Hydrometric Valley Gradient Profile</span>
             </h4>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-[11px] font-mono text-slate-300">
-                <thead className="bg-slate-900/90 text-slate-400 uppercase text-[10px] border-b border-slate-800">
+              <table className="w-full text-left text-[11px] font-mono text-[#2D2A26]">
+                <thead className="bg-[#F9F8F6] text-[#6B665E] uppercase text-[10px] border-b border-[#E5E0D8]">
                   <tr>
-                    <th className="py-2 px-3">Station Name</th>
-                    <th className="py-2 px-2 text-right">Distance</th>
-                    <th className="py-2 px-2 text-right">Elevation</th>
-                    <th className="py-2 px-2 text-right">Peak Depth</th>
-                    <th className="py-2 px-2 text-right">Velocity</th>
-                    <th className="py-2 px-2 text-right">Arrival</th>
-                    <th className="py-2 px-3">Evacuation Directive</th>
+                    <th className="py-2 px-3 font-semibold">Station Name</th>
+                    <th className="py-2 px-2 text-right font-semibold">Distance</th>
+                    <th className="py-2 px-2 text-right font-semibold">Elevation</th>
+                    <th className="py-2 px-2 text-right font-semibold">Peak Depth</th>
+                    <th className="py-2 px-2 text-right font-semibold">Velocity</th>
+                    <th className="py-2 px-2 text-right font-semibold">Arrival</th>
+                    <th className="py-2 px-3 font-semibold">Evacuation Directive</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60">
+                <tbody className="divide-y divide-[#E5E0D8]">
                   {stations.map(stn => {
                     const breached = currentSimTimeMin >= stn.arrival_time_min;
                     return (
-                      <tr key={stn.station_id} className={`hover:bg-slate-800/40 ${breached ? 'text-red-300 bg-red-950/20' : ''}`}>
-                        <td className="py-2 px-3 font-semibold text-slate-200">{stn.name}</td>
-                        <td className="py-2 px-2 text-right text-slate-400">{stn.chainage_km} km</td>
-                        <td className="py-2 px-2 text-right text-cyan-400">{stn.elevation_m}m</td>
-                        <td className="py-2 px-2 text-right font-bold text-cyan-300">{stn.peak_depth_m}m</td>
-                        <td className="py-2 px-2 text-right">{stn.velocity_ms} m/s</td>
-                        <td className="py-2 px-2 text-right font-bold text-amber-400">{stn.arrival_time_min}m</td>
+                      <tr key={stn.station_id} className={`hover:bg-[#FAF8F5] ${breached ? 'bg-[#FFF5F5] text-[#DC2626]' : ''}`}>
+                        <td className="py-2 px-3 font-medium text-[#2D2A26]">{stn.name}</td>
+                        <td className="py-2 px-2 text-right text-[#6B665E]">{stn.chainage_km} km</td>
+                        <td className="py-2 px-2 text-right text-[#2D2A26]">{stn.elevation_m}m</td>
+                        <td className="py-2 px-2 text-right font-bold text-[#2563EB]">{stn.peak_depth_m}m</td>
+                        <td className="py-2 px-2 text-right text-[#6B665E]">{stn.velocity_ms} m/s</td>
+                        <td className="py-2 px-2 text-right font-bold text-[#D97706]">{stn.arrival_time_min}m</td>
                         <td className="py-2 px-3">
                           <span className={`px-2 py-0.5 rounded text-[9px] ${
-                            breached ? 'bg-red-500/30 text-red-300 font-bold' : 'bg-slate-800 text-slate-300'
+                            breached ? 'bg-[#FEE2E2] text-[#DC2626] font-bold' : 'bg-[#F4F0E8] text-[#6B665E]'
                           }`}>
                             {stn.evacuation_status}
                           </span>

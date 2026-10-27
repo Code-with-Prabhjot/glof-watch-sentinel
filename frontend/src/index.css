@@ -2,92 +2,58 @@
 
 @layer base {
   :root {
-    --bg-dark: #070d18;
-    --card-bg: rgba(15, 23, 42, 0.75);
-    --border-color: rgba(6, 182, 212, 0.2);
+    --bg-base: #FAF8F5;
+    --surface-secondary: #F4F0E8;
+    --card-bg: #FFFFFF;
+    --primary-brand: #D96B43;
+    --primary-hover: #C45A32;
+    --text-primary: #2D2A26;
+    --text-secondary: #6B665E;
+    --border-color: #E5E0D8;
+    --accent-hydro: #2563EB;
   }
 
   body {
-    background-color: #070d18;
-    color: #e2e8f0;
+    background-color: #FAF8F5;
+    color: #2D2A26;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-/* Custom cyber tactical grid background */
-.cyber-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+/* Claude Warm Minimalist Card */
+.warm-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E0D8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.radar-sweep {
-  position: relative;
-  overflow: hidden;
+.warm-card-subtle {
+  background-color: #FBF9F6;
+  border: 1px solid #E5E0D8;
 }
 
-.radar-sweep::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(6, 182, 212, 0.12) 50%, transparent 100%);
-  animation: radarScan 3s linear infinite;
-  pointer-events: none;
+.warm-card-terracotta {
+  background-color: #FCF8F5;
+  border: 1px solid #F4D3C5;
 }
 
-@keyframes radarScan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s ease-in-out infinite;
-}
-
-/* Glassmorphism panel styling */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(6, 182, 212, 0.22);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.glass-panel-warning {
-  background: rgba(24, 18, 12, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 8px 32px 0 rgba(245, 158, 11, 0.1);
-}
-
-.glass-panel-danger {
-  background: rgba(28, 14, 18, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(239, 68, 68, 0.45);
-  box-shadow: 0 8px 32px 0 rgba(239, 68, 68, 0.15);
-}
-
-/* Custom Scrollbar for cyber aesthetic */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #070d18;
+  background: #F4F0E8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #D5CEC4;
   border-radius: 3px;
-  border: 1px solid rgba(6, 182, 212, 0.3);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: #D96B43;
 }

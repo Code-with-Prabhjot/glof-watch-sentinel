@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
+import { LandingPage } from './components/LandingPage';
 import { ThreatBoard } from './components/ThreatBoard';
 import { Sentinel3DExplorer } from './components/Sentinel3DExplorer';
 import { HydrologicalAnalytics } from './components/HydrologicalAnalytics';
 import { InundationSimulator } from './components/InundationSimulator';
 import { BreachProtocolModal } from './components/BreachProtocolModal';
-import { LakeInfo, TimelineEntry, SARAnalysisResponse } from './types';
+import type { LakeInfo, TimelineEntry, SARAnalysisResponse } from './types';
 import { fetchLakes, fetchLakeTimeline, fetchSARAnalysis } from './services/api';
-import { Radio, Satellite, ShieldCheck, HeartPulse } from 'lucide-react';
+import { Radio, ShieldCheck } from 'lucide-react';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<string>('threat-board');
+  const [activeTab, setActiveTab] = useState<string>('landing');
   const [selectedBasin, setSelectedBasin] = useState<string>("Teesta River Basin - Sikkim Himalayas");
   const [lakes, setLakes] = useState<LakeInfo[]>([]);
   const [selectedLake, setSelectedLake] = useState<LakeInfo | null>(null);
@@ -58,7 +59,7 @@ export function App() {
 
   const handleNavigateToExplorer = (lake: LakeInfo) => {
     setSelectedLake(lake);
-    setActiveTab('sentinel-explorer');
+    setActiveTab('explorer');
   };
 
   const handleNavigateToSimulator = (lake: LakeInfo) => {
@@ -67,8 +68,8 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070d18] text-slate-100 flex flex-col cyber-grid">
-      {/* Top Navigation */}
+    <div className="min-h-screen bg-[#FAF8F5] text-[#2D2A26] flex flex-col font-sans">
+      {/* Top Navigation Bar */}
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -78,17 +79,23 @@ export function App() {
       />
 
       {/* Main Content Body */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
         {loading || !selectedLake ? (
-          <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3 font-mono">
-            <Radio className="w-8 h-8 text-cyan-400 animate-spin" />
-            <div className="text-sm text-cyan-300 tracking-wider">
+          <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3 font-mono">
+            <Radio className="w-8 h-8 text-[#D96B43] animate-spin" />
+            <div className="text-sm text-[#6B665E] tracking-wide">
               CONNECTING TO SAR RADAR CONSTELLATION & D8 DEM ENGINE...
             </div>
           </div>
         ) : (
           <>
-            {activeTab === 'threat-board' && (
+            {/* Page 1: Home & Case Study Overview */}
+            {activeTab === 'landing' && (
+              <LandingPage onNavigate={(page) => setActiveTab(page)} />
+            )}
+
+            {/* Page 2: Basin Hazard & Threat Board */}
+            {activeTab === 'threat-matrix' && (
               <ThreatBoard
                 lakes={lakes}
                 selectedLake={selectedLake}
@@ -98,13 +105,15 @@ export function App() {
               />
             )}
 
-            {activeTab === 'sentinel-explorer' && (
+            {/* Page 3: 3D Sentinel Explorer */}
+            {activeTab === 'explorer' && (
               <Sentinel3DExplorer
                 lake={selectedLake}
                 timeline={timeline}
               />
             )}
 
+            {/* Page 4: Hydrological & SAR Forensics */}
             {activeTab === 'analytics' && (
               <HydrologicalAnalytics
                 lake={selectedLake}
@@ -113,6 +122,7 @@ export function App() {
               />
             )}
 
+            {/* Page 5: Breach Wave Inundation Simulator */}
             {activeTab === 'simulator' && (
               <InundationSimulator
                 lake={selectedLake}
@@ -123,7 +133,7 @@ export function App() {
         )}
       </main>
 
-      {/* Breach Civil Protocol Modal */}
+      {/* Breach Emergency Protocol Modal */}
       {selectedLake && (
         <BreachProtocolModal
           isOpen={isAlertModalOpen}
@@ -133,26 +143,26 @@ export function App() {
       )}
 
       {/* Bottom Command-Center Telemetry Bar */}
-      <footer className="bg-[#050914] border-t border-slate-800/80 px-4 py-3 text-xs font-mono text-slate-400">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
+      <footer className="bg-[#F4F0E8] border-t border-[#E5E0D8] px-4 py-3.5 text-xs font-mono text-[#6B665E]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>GLOF Watch Himalayan Glacial Lake Sentinel</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-cyan-400">Teesta River Basin Forensic Deployment</span>
+            <ShieldCheck className="w-4 h-4 text-[#059669]" />
+            <span className="font-semibold text-[#2D2A26]">GLOF Watch: Himalayan Glacial Lake Sentinel</span>
+            <span className="text-[#D5CEC4]">|</span>
+            <span className="text-[#D96B43]">Teesta River Basin Forensic Deployment</span>
           </div>
 
           <div className="flex items-center gap-4 text-[11px]">
-            <span className="flex items-center gap-1 text-slate-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
               Copernicus STAC Pre-Cached
             </span>
-            <span className="flex items-center gap-1 text-slate-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-              Otsu &lt; -18 dB Validated
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D96B43]" />
+              Otsu &lt; -18 dB Calibrated
             </span>
-            <span className="flex items-center gap-1 text-slate-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
               D8 Manning Hydro Online
             </span>
           </div>

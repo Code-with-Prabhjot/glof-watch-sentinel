@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
+  Home,
   ShieldAlert, 
   Layers, 
   BarChart3, 
@@ -43,49 +44,63 @@ export const Navbar: React.FC<NavbarProps> = ({
     "Pho Chhu Basin - Lunana Bhutan"
   ];
 
+  const navItems = [
+    { id: 'landing', label: 'Overview', icon: Home },
+    { id: 'threat-matrix', label: 'Threat Matrix', icon: ShieldAlert },
+    { id: 'explorer', label: '3D Sentinel Explorer', icon: Layers },
+    { id: 'analytics', label: 'Hydrological Forensics', icon: BarChart3 },
+    { id: 'simulator', label: 'Inundation Simulator', icon: Activity },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 bg-[#070d18]/90 backdrop-blur-md border-b border-cyan-500/20 px-4 py-2.5">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E0D8] px-4 py-2.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Branding & Mission Title */}
         <div className="flex items-center gap-3">
-          <div className="relative flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-950/80 border border-cyan-400/40 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
-            <Radio className="w-5 h-5 text-cyan-400 animate-pulse" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-ping" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full" />
-          </div>
-
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold tracking-wider text-white text-base md:text-lg flex items-center gap-1.5">
-                GLOF WATCH <span className="text-cyan-400 font-mono text-xs px-1.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/30">SENTINEL</span>
-              </span>
+          <button 
+            onClick={() => setActiveTab('landing')}
+            className="flex items-center gap-3 text-left cursor-pointer group"
+          >
+            <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#FBF2ED] border border-[#F4D3C5] text-[#D96B43] shadow-sm group-hover:scale-105 transition-transform">
+              <Radio className="w-5 h-5 text-[#D96B43]" />
             </div>
-            <p className="text-[11px] text-slate-400 font-mono tracking-tight flex items-center gap-1">
-              <span>Himalayan Glacial Lake Forensics</span>
-              <span className="text-cyan-500">•</span>
-              <span className="text-emerald-400">SAR RADAR SYNCED</span>
-            </p>
-          </div>
+
+            <div>
+              <div className="flex items-center gap-1.5">
+                <span className="font-bold tracking-tight text-[#2D2A26] text-base">
+                  GLOF WATCH
+                </span>
+                <span className="text-[#D96B43] font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FBF2ED] border border-[#F4D3C5]">
+                  SENTINEL
+                </span>
+              </div>
+              <p className="text-[11px] text-[#6B665E] font-mono tracking-tight flex items-center gap-1.5">
+                <span>Himalayan Glacial Lake Forensics</span>
+                <span className="text-[#D96B43]">•</span>
+                <span className="text-[#059669] font-medium">SAR RADAR SYNCED</span>
+              </p>
+            </div>
+          </button>
         </div>
 
-        {/* Telemetry Status & Basin Selector */}
-        <div className="flex flex-wrap items-center gap-3">
+        {/* Telemetry Status, Basin Selector & Emergency Dispatch */}
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* Target Basin Selector */}
           <div className="relative group">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/80 hover:border-cyan-500/40 transition-colors cursor-pointer text-xs font-mono text-slate-200">
-              <Satellite className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{selectedBasin}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FBF9F6] border border-[#E5E0D8] hover:border-[#D96B43]/50 transition-colors cursor-pointer text-xs font-mono text-[#2D2A26]">
+              <Satellite className="w-3.5 h-3.5 text-[#D96B43]" />
+              <span className="max-w-[200px] sm:max-w-none truncate">{selectedBasin}</span>
+              <ChevronDown className="w-3.5 h-3.5 text-[#6B665E]" />
             </div>
-            <div className="absolute left-0 mt-1 w-72 hidden group-hover:block bg-[#0f172a] border border-cyan-500/30 rounded-lg shadow-2xl p-1 z-50 text-xs">
+            <div className="absolute right-0 mt-1 w-72 hidden group-hover:block bg-white border border-[#E5E0D8] rounded-xl shadow-lg p-1.5 z-50 text-xs">
               {basins.map((b) => (
                 <button
                   key={b}
                   onClick={() => setSelectedBasin(b)}
-                  className={`w-full text-left px-3 py-2 rounded font-mono transition-colors ${
+                  className={`w-full text-left px-3 py-2 rounded-lg font-mono transition-colors cursor-pointer ${
                     selectedBasin === b 
-                      ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' 
-                      : 'text-slate-300 hover:bg-slate-800'
+                      ? 'bg-[#FBF2ED] text-[#D96B43] font-medium border border-[#F4D3C5]' 
+                      : 'text-[#2D2A26] hover:bg-[#F4F0E8]'
                   }`}
                 >
                   {b}
@@ -95,76 +110,47 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* System Status Pill */}
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 font-mono text-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="tracking-wide">ALL SYSTEMS NOMINAL</span>
+          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#D1FAE5] border border-[#A7F3D0] text-[#059669] font-mono text-[11px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+            <span>ALL SYSTEMS NOMINAL</span>
           </div>
 
           {/* Time Badge */}
-          <div className="hidden xl:block text-[11px] font-mono text-slate-400 px-2.5 py-1 rounded bg-slate-900/60 border border-slate-800">
+          <div className="hidden xl:block text-[11px] font-mono text-[#6B665E] px-2.5 py-1 rounded-lg bg-[#F4F0E8] border border-[#E5E0D8]">
             {timeStr}
           </div>
 
           {/* Emergency Alert Button */}
           <button
             onClick={onOpenAlertModal}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 border border-red-500/50 text-red-400 hover:text-red-300 font-mono text-xs transition-all cursor-pointer shadow-[0_0_12px_rgba(239,68,68,0.2)]"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FEE2E2] hover:bg-[#FECDCD] border border-[#FECACA] text-[#DC2626] font-mono text-xs font-semibold transition-all cursor-pointer shadow-sm"
           >
-            <AlertTriangle className="w-3.5 h-3.5 text-red-400 animate-bounce" />
+            <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626]" />
             <span>BREACH DISPATCH</span>
           </button>
         </div>
       </div>
 
-      {/* Navigation Tabs */}
-      <nav className="max-w-7xl mx-auto mt-2.5 pt-2 border-t border-slate-800/80 flex items-center gap-1 md:gap-2 overflow-x-auto pb-1 text-xs font-mono">
-        <button
-          onClick={() => setActiveTab('threat-board')}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-all whitespace-nowrap cursor-pointer ${
-            activeTab === 'threat-board'
-              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.25)] font-semibold'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-          }`}
-        >
-          <ShieldAlert className="w-4 h-4 text-cyan-400" />
-          <span>Threat Board & Matrix</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('sentinel-explorer')}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-all whitespace-nowrap cursor-pointer ${
-            activeTab === 'sentinel-explorer'
-              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.25)] font-semibold'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-          }`}
-        >
-          <Layers className="w-4 h-4 text-cyan-400" />
-          <span>3D Sentinel Explorer</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('analytics')}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-all whitespace-nowrap cursor-pointer ${
-            activeTab === 'analytics'
-              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.25)] font-semibold'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-          }`}
-        >
-          <BarChart3 className="w-4 h-4 text-cyan-400" />
-          <span>Hydrological & SAR Forensics</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('simulator')}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-all whitespace-nowrap cursor-pointer ${
-            activeTab === 'simulator'
-              ? 'bg-red-500/20 text-red-300 border border-red-500/50 shadow-[0_0_10px_rgba(239,68,68,0.25)] font-semibold'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-          }`}
-        >
-          <Activity className="w-4 h-4 text-red-400" />
-          <span>Inundation & Evacuation Sim</span>
-        </button>
+      {/* Navigation Tabs (5 Clean Pages) */}
+      <nav className="max-w-7xl mx-auto mt-2.5 pt-2 border-t border-[#E5E0D8] flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-mono">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                isActive
+                  ? 'bg-[#FBF2ED] text-[#D96B43] border border-[#F4D3C5] font-semibold shadow-sm'
+                  : 'text-[#6B665E] hover:text-[#2D2A26] hover:bg-[#F4F0E8]'
+              }`}
+            >
+              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#D96B43]' : 'text-[#6B665E]'}`} />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
     </header>
   );

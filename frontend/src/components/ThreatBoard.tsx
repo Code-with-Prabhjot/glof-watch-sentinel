@@ -7,10 +7,9 @@ import {
   ShieldCheck, 
   Eye, 
   ArrowRight,
-  ExternalLink,
   Waves
 } from 'lucide-react';
-import { LakeInfo } from '../types';
+import type { LakeInfo } from '../types';
 
 interface ThreatBoardProps {
   lakes: LakeInfo[];
@@ -37,22 +36,22 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
     switch (tier) {
       case 'Critical':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-red-950/70 text-red-400 border border-red-500/50 animate-pulse">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
             CRITICAL
           </span>
         );
       case 'Elevated':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-amber-950/70 text-amber-400 border border-amber-500/50">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
             ELEVATED
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-950/70 text-emerald-400 border border-emerald-500/50">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#D1FAE5] text-[#059669] border border-[#A7F3D0]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
             STABLE
           </span>
         );
@@ -61,23 +60,86 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Banner Alert for South Lhonak Historical Breach Forensics */}
-      <div className="glass-panel-danger rounded-xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* 1. Four KPI Summary Cards at Top (Generous p-6 padding) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Card 1 */}
+        <div className="warm-card rounded-xl p-6 transition-all hover:border-[#D96B43]/50">
+          <div className="flex items-center justify-between text-[#6B665E] mb-2 text-xs font-mono">
+            <span>MONITORED GLACIAL LAKES</span>
+            <Compass className="w-4 h-4 text-[#D96B43]" />
+          </div>
+          <div className="text-3xl font-bold text-[#2D2A26] font-mono tracking-tight">
+            {totalLakes} <span className="text-xs text-[#6B665E] font-normal font-sans">Basins</span>
+          </div>
+          <div className="mt-2 text-[11px] font-mono text-[#D96B43] flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D96B43]" />
+            <span>Sikkim, Khumbu & Lunana Sectors</span>
+          </div>
+        </div>
+
+        {/* Card 2 */}
+        <div className="warm-card rounded-xl p-6 transition-all hover:border-[#DC2626]/50">
+          <div className="flex items-center justify-between text-[#6B665E] mb-2 text-xs font-mono">
+            <span>HIGH RISK BREACHES</span>
+            <AlertTriangle className="w-4 h-4 text-[#DC2626]" />
+          </div>
+          <div className="text-3xl font-bold text-[#DC2626] font-mono tracking-tight">
+            {criticalCount} <span className="text-xs text-[#6B665E] font-normal font-sans">Tier-1 Alert</span>
+          </div>
+          <div className="mt-2 text-[11px] font-mono text-[#DC2626] flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
+            <span>Moraine Slope &gt; 18° + Near Towns</span>
+          </div>
+        </div>
+
+        {/* Card 3 */}
+        <div className="warm-card rounded-xl p-6 transition-all hover:border-[#2563EB]/50">
+          <div className="flex items-center justify-between text-[#6B665E] mb-2 text-xs font-mono">
+            <span>TOTAL IMPOUNDED MELT</span>
+            <Droplet className="w-4 h-4 text-[#2563EB]" />
+          </div>
+          <div className="text-3xl font-bold text-[#2563EB] font-mono tracking-tight">
+            {totalVolumeMcm.toFixed(1)} <span className="text-xs text-[#6B665E] font-normal font-sans">MCM</span>
+          </div>
+          <div className="mt-2 text-[11px] font-mono text-[#059669] flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+            <span>290.9M m³ Hydrostatic Potential</span>
+          </div>
+        </div>
+
+        {/* Card 4 */}
+        <div className="warm-card rounded-xl p-6 transition-all hover:border-[#D97706]/50">
+          <div className="flex items-center justify-between text-[#6B665E] mb-2 text-xs font-mono">
+            <span>FASTEST EXPANDING</span>
+            <TrendingUp className="w-4 h-4 text-[#D97706]" />
+          </div>
+          <div className="text-xl font-bold text-[#2D2A26] font-mono tracking-tight truncate">
+            {fastestLake?.name || "South Lhonak"}
+          </div>
+          <div className="mt-2 text-[11px] font-mono text-[#D97706] flex items-center gap-1.5">
+            <span className="font-bold">+{fastestLake?.growth_rate_pct.toFixed(1)}%</span>
+            <span className="text-[#6B665E]">Annual Growth Rate</span>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Priority Incident Callout (South Lhonak Calibration) */}
+      <div className="warm-card rounded-xl p-5 border-l-4 border-l-[#DC2626] bg-[#FFFBFB] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-red-500/20 border border-red-500/40 text-red-400 mt-0.5">
-            <AlertTriangle className="w-6 h-6 animate-bounce" />
+          <div className="p-2.5 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#DC2626] mt-0.5">
+            <AlertTriangle className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-white font-bold tracking-wide text-sm md:text-base">
-                ACTIVE SURVEILLANCE PRIORITY: SOUTH LHONAK MORAINE SYSTEM (OCT 2023 BREACH CALIBRATION)
+              <h2 className="text-[#2D2A26] font-bold text-sm md:text-base">
+                ACTIVE SURVEILLANCE PRIORITY: SOUTH LHONAK LAKE (OCT 2023 BREACH BENCHMARK)
               </h2>
-              <span className="text-[10px] font-mono bg-red-500 text-black font-bold px-1.5 py-0.5 rounded">
-                LIVE CALIBRATED
+              <span className="text-[10px] font-mono bg-[#DC2626] text-white font-bold px-1.5 py-0.5 rounded">
+                CALIBRATED
               </span>
             </div>
-            <p className="text-slate-300 text-xs mt-1 leading-relaxed">
-              Catastrophic moraine dam collapse released <strong className="text-red-300">~44.8 MCM</strong> flood wave down Teesta Valley in under 3 hours, destroying Chungthang Dam (68 km downstream in 22 mins). Active SAR C-band telemetry monitors continuing remnant moraine deformation and secondary glacial melt ponds.
+            <p className="text-[#6B665E] text-xs mt-1 leading-relaxed max-w-3xl">
+              Moraine dam breach released ~44.8 MCM flood wave down the Teesta gorge in under 3 hours, destroying the Chungthang Hydro Dam (68 km downstream in 22 mins). Active Sentinel-1 SAR telemetry tracks remnant basin deformation.
             </p>
           </div>
         </div>
@@ -87,114 +149,47 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
             const southLhonak = lakes.find(l => l.id === 'south-lhonak') || lakes[0];
             if (southLhonak) onNavigateToSimulator(southLhonak);
           }}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-semibold whitespace-nowrap shadow-[0_0_15px_rgba(239,68,68,0.4)] transition-all cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D96B43] hover:bg-[#C45A32] text-white font-medium text-xs whitespace-nowrap shadow-sm transition-all cursor-pointer"
         >
           <Waves className="w-4 h-4" />
-          <span>Launch Teesta Breach Sim</span>
+          <span>Launch Teesta Sim</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* 4 Real-time Hazard Summary KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1 */}
-        <div className="glass-panel rounded-xl p-4 relative overflow-hidden group hover:border-cyan-400/50 transition-all">
-          <div className="flex items-center justify-between text-slate-400 mb-2 text-xs font-mono">
-            <span>MONITORED GLACIAL LAKES</span>
-            <Compass className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="text-3xl font-extrabold text-white font-mono tracking-tight">
-            {totalLakes} <span className="text-xs text-slate-400 font-normal">Basins Active</span>
-          </div>
-          <div className="mt-2 text-[11px] font-mono text-cyan-300 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-            <span>Sikkim, Khumbu & Lunana Sectors</span>
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-cyan-500/5 blur-xl group-hover:bg-cyan-500/10 transition-colors" />
-        </div>
-
-        {/* Card 2 */}
-        <div className="glass-panel-danger rounded-xl p-4 relative overflow-hidden group hover:border-red-400/60 transition-all">
-          <div className="flex items-center justify-between text-slate-400 mb-2 text-xs font-mono">
-            <span>HIGH RISK BREACHES</span>
-            <AlertTriangle className="w-4 h-4 text-red-400" />
-          </div>
-          <div className="text-3xl font-extrabold text-red-400 font-mono tracking-tight">
-            {criticalCount} <span className="text-xs text-red-300 font-normal">Tier-1 Alerts</span>
-          </div>
-          <div className="mt-2 text-[11px] font-mono text-red-300 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-ping" />
-            <span>Moraine Slope &gt; 18° + Near Towns</span>
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-red-500/10 blur-xl group-hover:bg-red-500/20 transition-colors" />
-        </div>
-
-        {/* Card 3 */}
-        <div className="glass-panel rounded-xl p-4 relative overflow-hidden group hover:border-cyan-400/50 transition-all">
-          <div className="flex items-center justify-between text-slate-400 mb-2 text-xs font-mono">
-            <span>TOTAL IMPOUNDED MELT</span>
-            <Droplet className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="text-3xl font-extrabold text-cyan-300 font-mono tracking-tight">
-            {totalVolumeMcm.toFixed(1)} <span className="text-xs text-slate-400 font-normal">MCM</span>
-          </div>
-          <div className="mt-2 text-[11px] font-mono text-slate-300 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            <span>290.9M m³ Hydrostatic Potential</span>
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-cyan-500/5 blur-xl group-hover:bg-cyan-500/10 transition-colors" />
-        </div>
-
-        {/* Card 4 */}
-        <div className="glass-panel-warning rounded-xl p-4 relative overflow-hidden group hover:border-amber-400/60 transition-all">
-          <div className="flex items-center justify-between text-slate-400 mb-2 text-xs font-mono">
-            <span>FASTEST EXPANDING</span>
-            <TrendingUp className="w-4 h-4 text-amber-400" />
-          </div>
-          <div className="text-xl font-extrabold text-amber-300 font-mono tracking-tight truncate">
-            {fastestLake?.name || "South Lhonak"}
-          </div>
-          <div className="mt-2 text-[11px] font-mono text-amber-300 flex items-center gap-1">
-            <span className="text-amber-400 font-bold">+{fastestLake?.growth_rate_pct.toFixed(1)}%</span>
-            <span className="text-slate-400">Supraglacial Expansion Rate</span>
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-amber-500/10 blur-xl group-hover:bg-amber-500/20 transition-colors" />
-        </div>
-      </div>
-
-      {/* Glacial Lake Threat Matrix Table */}
-      <div className="glass-panel rounded-xl overflow-hidden">
-        <div className="p-4 border-b border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      {/* 3. Glacial Lake Threat Matrix Table */}
+      <div className="warm-card rounded-xl overflow-hidden">
+        <div className="p-4 border-b border-[#E5E0D8] bg-[#FDFCFB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-cyan-400" />
+            <h3 className="text-base font-bold text-[#2D2A26] flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-[#D96B43]" />
               <span>Himalayan Glacial Lake Threat Matrix</span>
             </h3>
-            <p className="text-xs text-slate-400 font-mono mt-0.5">
+            <p className="text-xs text-[#6B665E] font-mono mt-0.5">
               Ranked multi-sensor composite hazard evaluation (R_GLOF = w1·dA/dt + w2·α_dam + w3·(1/D) + w4·V_lake)
             </p>
           </div>
-          <div className="text-xs font-mono text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded border border-cyan-500/30">
-            AUTO-EVALUATION ACTIVE
+          <div className="text-xs font-mono text-[#059669] bg-[#D1FAE5] px-2.5 py-1 rounded-md border border-[#A7F3D0]">
+            TELEMETRY REFRESHED
           </div>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
-            <thead className="bg-slate-900/90 text-slate-400 uppercase text-[11px] tracking-wider border-b border-slate-800">
+            <thead className="bg-[#F9F8F6] text-[#6B665E] uppercase text-[11px] tracking-wider border-b border-[#E5E0D8]">
               <tr>
-                <th className="py-3 px-4">Lake Name & Region</th>
-                <th className="py-3 px-3">Danger Tier</th>
-                <th className="py-3 px-3 text-right">Area (km²)</th>
-                <th className="py-3 px-3 text-right">Growth Rate</th>
-                <th className="py-3 px-3 text-right">Dam Slope</th>
-                <th className="py-3 px-3">Nearest Settlement & Proximity</th>
-                <th className="py-3 px-3 text-right">Volume (MCM)</th>
-                <th className="py-3 px-3 text-center">GLOF Hazard Score</th>
-                <th className="py-3 px-4 text-center">Actions</th>
+                <th className="py-3 px-4 font-semibold">Lake Name & Region</th>
+                <th className="py-3 px-3 font-semibold">Danger Tier</th>
+                <th className="py-3 px-3 text-right font-semibold">Area (km²)</th>
+                <th className="py-3 px-3 text-right font-semibold">Growth Rate</th>
+                <th className="py-3 px-3 text-right font-semibold">Dam Slope</th>
+                <th className="py-3 px-3 font-semibold">Nearest Settlement</th>
+                <th className="py-3 px-3 text-right font-semibold">Volume (MCM)</th>
+                <th className="py-3 px-3 text-center font-semibold">Hazard Score</th>
+                <th className="py-3 px-4 text-center font-semibold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
+            <tbody className="divide-y divide-[#E5E0D8]">
               {lakes.map((lake) => {
                 const isSelected = selectedLake?.id === lake.id;
                 return (
@@ -203,19 +198,19 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
                     onClick={() => onSelectLake(lake)}
                     className={`cursor-pointer transition-colors ${
                       isSelected 
-                        ? 'bg-cyan-950/30 border-l-4 border-l-cyan-400' 
-                        : 'hover:bg-slate-800/40'
+                        ? 'bg-[#FBF2ED]/60 border-l-4 border-l-[#D96B43]' 
+                        : 'hover:bg-[#FAF8F5]'
                     }`}
                   >
-                    <td className="py-3.5 px-4 font-semibold text-white">
-                      <div className="flex items-center gap-2">
+                    <td className="py-3.5 px-4 font-medium text-[#2D2A26]">
+                      <div className="flex items-center gap-2.5">
                         <div className={`w-2 h-2 rounded-full ${
-                          lake.danger_tier === 'Critical' ? 'bg-red-500 animate-ping' :
-                          lake.danger_tier === 'Elevated' ? 'bg-amber-400' : 'bg-emerald-400'
+                          lake.danger_tier === 'Critical' ? 'bg-[#DC2626]' :
+                          lake.danger_tier === 'Elevated' ? 'bg-[#D97706]' : 'bg-[#059669]'
                         }`} />
                         <div>
-                          <div className="text-slate-100">{lake.name}</div>
-                          <div className="text-[10px] text-slate-400 font-normal">{lake.region} • {lake.elevation_m}m</div>
+                          <div className="font-semibold text-[#2D2A26]">{lake.name}</div>
+                          <div className="text-[10px] text-[#6B665E] font-normal">{lake.region} • {lake.elevation_m}m</div>
                         </div>
                       </div>
                     </td>
@@ -224,52 +219,50 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
                       {getTierBadge(lake.danger_tier)}
                     </td>
 
-                    <td className="py-3.5 px-3 text-right font-medium text-slate-200">
+                    <td className="py-3.5 px-3 text-right text-[#2D2A26] font-medium">
                       {lake.current_area_sqkm.toFixed(2)}
                     </td>
 
                     <td className="py-3.5 px-3 text-right">
-                      <span className={`font-semibold ${lake.growth_rate_pct > 30 ? 'text-red-400' : 'text-amber-300'}`}>
+                      <span className={`font-semibold ${lake.growth_rate_pct > 30 ? 'text-[#DC2626]' : 'text-[#D97706]'}`}>
                         +{lake.growth_rate_pct.toFixed(1)}%
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-3 text-right text-slate-300">
+                    <td className="py-3.5 px-3 text-right text-[#6B665E]">
                       {lake.dam_slope_deg.toFixed(1)}°
                     </td>
 
-                    <td className="py-3.5 px-3 text-slate-300">
-                      <div className="truncate max-w-[200px] text-slate-200">{lake.nearest_settlement}</div>
-                      <div className="text-[10px] text-cyan-400">{lake.distance_to_settlement_km} km downstream</div>
+                    <td className="py-3.5 px-3 text-[#2D2A26]">
+                      <div className="truncate max-w-[190px]">{lake.nearest_settlement}</div>
+                      <div className="text-[10px] text-[#6B665E]">{lake.distance_to_settlement_km} km downstream</div>
                     </td>
 
-                    <td className="py-3.5 px-3 text-right text-cyan-300 font-semibold">
+                    <td className="py-3.5 px-3 text-right text-[#2563EB] font-semibold">
                       {lake.estimated_volume_mcm.toFixed(1)}
                     </td>
 
                     <td className="py-3.5 px-3 text-center">
-                      <div className="inline-flex items-center gap-1.5 font-bold text-sm">
-                        <span className={`px-2 py-0.5 rounded font-mono ${
-                          lake.breach_risk_score >= 80 ? 'bg-red-500/20 text-red-400 border border-red-500/40' :
-                          lake.breach_risk_score >= 60 ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' :
-                          'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                        }`}>
-                          {lake.breach_risk_score.toFixed(1)}
-                        </span>
-                      </div>
+                      <span className={`px-2 py-0.5 rounded font-mono font-bold text-xs ${
+                        lake.breach_risk_score >= 80 ? 'bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA]' :
+                        lake.breach_risk_score >= 60 ? 'bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]' :
+                        'bg-[#D1FAE5] text-[#059669] border border-[#A7F3D0]'
+                      }`}>
+                        {lake.breach_risk_score.toFixed(1)}
+                      </span>
                     </td>
 
                     <td className="py-3.5 px-4 text-center">
-                      <div className="flex items-center justify-center gap-2">
+                      <div className="flex items-center justify-center gap-1.5">
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
                             onNavigateToExplorer(lake);
                           }}
-                          title="Open in 3D Sentinel Explorer"
-                          className="p-1.5 rounded bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 transition-colors cursor-pointer"
+                          title="Open 3D Explorer"
+                          className="p-1.5 rounded-lg bg-[#F4F0E8] hover:bg-[#EAE4D9] text-[#2D2A26] border border-[#E5E0D8] transition-colors cursor-pointer"
                         >
-                          <Eye className="w-3.5 h-3.5" />
+                          <Eye className="w-3.5 h-3.5 text-[#D96B43]" />
                         </button>
 
                         <button
@@ -277,8 +270,8 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
                             e.stopPropagation();
                             onNavigateToSimulator(lake);
                           }}
-                          title="Launch Inundation Simulator"
-                          className="p-1.5 rounded bg-red-950 hover:bg-red-900 border border-red-500/40 text-red-300 transition-colors cursor-pointer"
+                          title="Simulate Inundation"
+                          className="p-1.5 rounded-lg bg-[#FBF2ED] hover:bg-[#F4D3C5] text-[#D96B43] border border-[#F4D3C5] transition-colors cursor-pointer"
                         >
                           <Waves className="w-3.5 h-3.5" />
                         </button>
@@ -292,32 +285,34 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
         </div>
       </div>
 
-      {/* Selected Lake Quick Forensics Inspector Card */}
+      {/* 4. Selected Lake Quick Forensics Inspector Card */}
       {selectedLake && (
-        <div className="glass-panel rounded-xl p-5 border border-cyan-500/30">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="warm-card rounded-xl p-6 border-t-2 border-t-[#D96B43]">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider">SELECTED TARGET TELEMETRY</span>
+                <span className="text-xs font-mono text-[#D96B43] font-semibold uppercase tracking-wider">
+                  SELECTED BASIN TELEMETRY
+                </span>
                 {getTierBadge(selectedLake.danger_tier)}
               </div>
-              <h3 className="text-xl font-bold text-white mt-1">
+              <h3 className="text-xl font-bold text-[#2D2A26] mt-1">
                 {selectedLake.name} — {selectedLake.region}
               </h3>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <button
                 onClick={() => onNavigateToExplorer(selectedLake)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600/30 hover:bg-cyan-600/40 border border-cyan-500/50 text-cyan-300 font-mono text-xs cursor-pointer transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F4F0E8] hover:bg-[#EAE4D9] border border-[#E5E0D8] text-[#2D2A26] font-mono text-xs cursor-pointer transition-colors"
               >
-                <Eye className="w-3.5 h-3.5" />
-                <span>3D Sentinel Explorer</span>
+                <Eye className="w-3.5 h-3.5 text-[#D96B43]" />
+                <span>3D Explorer</span>
               </button>
 
               <button
                 onClick={() => onNavigateToSimulator(selectedLake)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/30 hover:bg-red-600/40 border border-red-500/50 text-red-300 font-mono text-xs cursor-pointer transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D96B43] hover:bg-[#C45A32] text-white font-mono text-xs cursor-pointer transition-colors shadow-sm"
               >
                 <Waves className="w-3.5 h-3.5" />
                 <span>Simulate Dam Breach</span>
@@ -326,31 +321,31 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs font-mono">
-            <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-              <div className="text-slate-400">Moraine Dam Geomorphology</div>
-              <div className="text-slate-200 font-bold mt-1 text-sm">{selectedLake.dam_type}</div>
-              <div className="text-slate-400 mt-1">Slope Angle: <span className="text-amber-400">{selectedLake.dam_slope_deg}°</span></div>
-              <div className="text-slate-400">Snout Elevation: <span className="text-cyan-400">{selectedLake.elevation_m}m AMSL</span></div>
+            <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
+              <div className="text-[#6B665E]">Moraine Dam Geomorphology</div>
+              <div className="text-[#2D2A26] font-bold mt-1 text-sm">{selectedLake.dam_type}</div>
+              <div className="text-[#6B665E] mt-1">Slope Angle: <span className="text-[#D97706] font-medium">{selectedLake.dam_slope_deg}°</span></div>
+              <div className="text-[#6B665E]">Terminus Elevation: <span className="text-[#2D2A26] font-medium">{selectedLake.elevation_m}m AMSL</span></div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-              <div className="text-slate-400">Hydrological Capacity</div>
-              <div className="text-cyan-300 font-bold mt-1 text-sm">{selectedLake.estimated_volume_mcm} MCM Impounded</div>
-              <div className="text-slate-400 mt-1">Surface Area: <span className="text-slate-200">{selectedLake.current_area_sqkm} km²</span></div>
-              <div className="text-slate-400">Expansion Velocity: <span className="text-red-400">+{selectedLake.growth_rate_pct}% since 2018</span></div>
+            <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
+              <div className="text-[#6B665E]">Hydrological Volume</div>
+              <div className="text-[#2563EB] font-bold mt-1 text-sm">{selectedLake.estimated_volume_mcm} MCM Impounded</div>
+              <div className="text-[#6B665E] mt-1">Surface Area: <span className="text-[#2D2A26] font-medium">{selectedLake.current_area_sqkm} km²</span></div>
+              <div className="text-[#6B665E]">Expansion Delta: <span className="text-[#DC2626] font-medium">+{selectedLake.growth_rate_pct}% since 2018</span></div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-              <div className="text-slate-400">Downstream Threat Zone</div>
-              <div className="text-red-400 font-bold mt-1 text-sm">{selectedLake.nearest_settlement}</div>
-              <div className="text-slate-400 mt-1">Valley Distance: <span className="text-amber-300">{selectedLake.distance_to_settlement_km} km</span></div>
-              <div className="text-slate-400">Historical Breach: <span className="text-slate-200">{selectedLake.historical_breach || 'None Recorded'}</span></div>
+            <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
+              <div className="text-[#6B665E]">Downstream Risk Corridor</div>
+              <div className="text-[#DC2626] font-bold mt-1 text-sm">{selectedLake.nearest_settlement}</div>
+              <div className="text-[#6B665E] mt-1">Valley Distance: <span className="text-[#2D2A26] font-medium">{selectedLake.distance_to_settlement_km} km</span></div>
+              <div className="text-[#6B665E]">Recorded Breach: <span className="text-[#2D2A26] font-medium">{selectedLake.historical_breach || 'None Recorded'}</span></div>
             </div>
           </div>
 
-          <p className="mt-4 text-xs text-slate-300 bg-slate-900/40 p-3 rounded-lg border border-slate-800/80 leading-relaxed">
-            <strong className="text-cyan-400">Forensic Briefing:</strong> {selectedLake.summary}
-          </p>
+          <div className="mt-4 text-xs text-[#2D2A26] bg-[#F4F0E8]/70 p-3.5 rounded-xl border border-[#E5E0D8] leading-relaxed">
+            <strong className="text-[#D96B43]">Forensic Briefing:</strong> {selectedLake.summary}
+          </div>
         </div>
       )}
     </div>
