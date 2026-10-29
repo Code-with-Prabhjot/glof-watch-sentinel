@@ -59,10 +59,13 @@ export interface TimelineEntry {
   date: string;
   year: number;
   sensor: string;
+  sensor_utilized?: string;
   surface_area_sqkm: number;
   volume_mcm: number;
   mndwi_score: number;
-  sar_threshold_db: number;
+  sar_threshold_db?: number | null;
+  optical_threshold?: string;
+  threshold?: string;
   perimeter_km: number;
   expansion_rate_annual_pct: number;
   confidence_pct: number;

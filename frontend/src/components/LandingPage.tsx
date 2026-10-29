@@ -7,8 +7,7 @@ import {
   ShieldCheck, 
   Activity, 
   MapPin, 
-  Cpu, 
-  GraduationCap
+  Cpu
 } from 'lucide-react';
 
 interface LandingPageProps {
@@ -22,8 +21,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       <section className="text-center max-w-4xl mx-auto space-y-6 pt-4">
         {/* Project Tag */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F0E8] border border-[#E5E0D8] text-xs font-mono text-[#6B665E]">
-          <GraduationCap className="w-4 h-4 text-[#D96B43]" />
-          <span>RVCE CSE / AIML • Experiential Learning Project 2026</span>
+          <ShieldCheck className="w-4 h-4 text-[#D96B43]" />
+          <span>INDEPENDENT RESEARCH • AUTONOMOUS SATELLITE CRYOSPHERIC SENTINEL</span>
         </div>
 
         {/* Title */}
@@ -224,13 +223,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 5. Academic Verification Banner */}
+      {/* 5. Scientific Consortium Banner */}
       <footer className="warm-card-subtle rounded-xl p-5 border border-[#E5E0D8] text-center text-xs text-[#6B665E] space-y-1">
         <div className="font-semibold text-[#2D2A26]">
-          Department of Computer Science & Engineering / Artificial Intelligence & Machine Learning
+          ALPS-SENTINEL Cryospheric Consortium | Satellite Earth Observation & Hydrodynamic Forensics
         </div>
         <div>
-          RV College of Engineering (RVCE), Bengaluru • Experiential Learning Capstone 2026
+          ALPS-SENTINEL Research • Operational Cryospheric Surveillance Platform 2026
         </div>
         <div className="text-[11px] text-[#9E988F] pt-1">
           Ground-truth telemetry referenced from Swiss Federal Office for the Environment (FOEN / BAFU), GLAMOS (Glacier Monitoring Switzerland), and Copernicus Sentinel Data Space.

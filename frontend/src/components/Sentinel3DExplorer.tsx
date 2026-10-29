@@ -64,14 +64,19 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
     if (found) return found;
 
     // Resilient fallback entry for active lake
+    const isOpt = sensorMode === 'optical';
+    const sName = isOpt ? 'Sentinel-2 MSI' : 'Sentinel-1A SAR';
     return {
       date: `${selectedYear}-08-01`,
       year: selectedYear,
-      sensor: sensorMode === 'sar' ? 'Sentinel-1 SAR' : 'Sentinel-2 MSI',
+      sensor: sName,
+      sensor_utilized: sName,
       surface_area_sqkm: selectedYear === 2018 ? lake.current_area_sqkm : selectedYear === 2019 ? 0.52 : lake.current_area_sqkm * 0.85,
       volume_mcm: selectedYear === 2018 ? lake.estimated_volume_mcm : selectedYear === 2019 ? 14.2 : lake.estimated_volume_mcm * 0.8,
       mndwi_score: 0.76,
-      sar_threshold_db: -18.4,
+      sar_threshold_db: isOpt ? null : -18.2,
+      optical_threshold: isOpt ? '+0.15 MNDWI' : undefined,
+      threshold: isOpt ? '> +0.14' : '-18.2 dB',
       perimeter_km: 5.2,
       expansion_rate_annual_pct: selectedYear === 2018 ? lake.growth_rate_pct : selectedYear === 2019 ? -63.4 : 8.5,
       confidence_pct: 98.8,
@@ -347,13 +352,13 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
     };
   }, []);
 
-  // Update Lake Geometry Scale directly mapped to surface_area (Linear mapping: targetScale = area / 1.42)
-  // When transitioning from 2018 (1.42 km²) to 2019 (0.52 km²), the disc shrinks by 63.4% (>50%)!
+  // Update Lake Geometry Scale dynamically to active lake's max historical area
   useEffect(() => {
     if (!lakeMeshRef.current || !haloMeshRef.current) return;
 
-    const area = currentEntry.surface_area_sqkm;
-    const targetScale = Math.max(0.15, area / 1.42);
+    // Normalize scaling dynamically to the active lake's max historical area
+    const maxLakeArea = lake?.current_area_sqkm || 1.42;
+    const targetScale = Math.max(0.65, (currentEntry.surface_area_sqkm / maxLakeArea) * 1.15);
     targetScaleRef.current = targetScale;
 
     lakeMeshRef.current.scale.set(targetScale * 1.05, 1.0, targetScale * 1.35);
@@ -377,7 +382,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
       ringMat.color.setHex(isCrit ? 0xef4444 : 0xd97706);
       ringMat.opacity = isCrit ? 0.85 : 0.55;
     }
-  }, [currentEntry]);
+  }, [currentEntry, lake]);
 
   // Handle Multi-Sensor Visualizations: SAR Radar vs Optical MNDWI vs DEM Elevation Relief
   useEffect(() => {
@@ -524,7 +529,29 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
     }
   }, [lake.id]);
 
+  // Dynamic downstream valley runoff camera preset label
+  const valleyRunoffLabel = useMemo(() => {
+    switch (lake.id) {
+      case 'lake-faverges':
+        return 'Simme Valley';
+      case 'gornersee':
+        return 'Mattertal Gorge';
+      case 'marjelensee':
+        return 'Fieschertal';
+      case 'lac-du-gietro':
+        return 'Val de Bagnes';
+      default:
+        return 'Downstream Valley Runoff';
+    }
+  }, [lake.id]);
+
   const isCurrentCritical = currentEntry.status?.toUpperCase() === 'CRITICAL';
+  const sensorUtilizedName = currentEntry.sensor_utilized || currentEntry.sensor || 'Sentinel-1A SAR';
+  const isOpticalSensor = sensorUtilizedName.includes('Sentinel-2') || sensorUtilizedName.includes('MSI');
+  const thresholdLabel = isOpticalSensor ? 'MNDWI Index Cutoff:' : 'Otsu Radar Threshold:';
+  const thresholdValue = isOpticalSensor 
+    ? (currentEntry.threshold || currentEntry.optical_threshold || '> +0.14') 
+    : (currentEntry.threshold || (currentEntry.sar_threshold_db != null ? `${currentEntry.sar_threshold_db} dB` : '-18.2 dB'));
 
   return (
     <div className="space-y-4">
@@ -657,11 +684,11 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
             </div>
             <div>
               <span className="text-[#6B665E]">Sensor Utilized:</span>
-              <div className="text-[#2D2A26] truncate">{currentEntry.sensor}</div>
+              <div className="text-[#2D2A26] truncate">{sensorUtilizedName}</div>
             </div>
             <div>
-              <span className="text-[#6B665E]">Otsu Threshold:</span>
-              <div className="text-[#059669] font-medium">{currentEntry.sar_threshold_db} dB</div>
+              <span className="text-[#6B665E]">{thresholdLabel}</span>
+              <div className="text-[#059669] font-medium">{thresholdValue}</div>
             </div>
           </div>
 
@@ -701,15 +728,16 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
               cameraPreset === 'notch' ? 'bg-[#FBF2ED] text-[#D96B43] font-semibold border border-[#F4D3C5]' : 'text-[#6B665E] hover:bg-[#F4F0E8]'
             }`}
           >
-            Glacier Notch
+            Glacial Intake Notch
           </button>
           <button
             onClick={() => applyCameraPreset('valley')}
             className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
               cameraPreset === 'valley' ? 'bg-[#FBF2ED] text-[#D96B43] font-semibold border border-[#F4D3C5]' : 'text-[#6B665E] hover:bg-[#F4F0E8]'
             }`}
+            title={`Downstream Valley Runoff (${valleyRunoffLabel})`}
           >
-            Simme Valley
+            {valleyRunoffLabel}
           </button>
           <button
             onClick={() => applyCameraPreset('ridge')}
@@ -717,7 +745,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
               cameraPreset === 'ridge' ? 'bg-[#FBF2ED] text-[#D96B43] font-semibold border border-[#F4D3C5]' : 'text-[#6B665E] hover:bg-[#F4F0E8]'
             }`}
           >
-            Wildstrubel Ridge
+            Lateral Moraine Ridge
           </button>
           <button
             onClick={() => applyCameraPreset('nadir')}
@@ -725,7 +753,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
               cameraPreset === 'nadir' ? 'bg-[#FBF2ED] text-[#D96B43] font-semibold border border-[#F4D3C5]' : 'text-[#6B665E] hover:bg-[#F4F0E8]'
             }`}
           >
-            Nadir 2D
+            Nadir 2D Overview
           </button>
         </div>
 
