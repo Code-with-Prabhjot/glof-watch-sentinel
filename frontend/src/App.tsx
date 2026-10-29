@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Navbar } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
 import { ThreatBoard } from './components/ThreatBoard';
@@ -12,13 +12,34 @@ import { Radio, ShieldCheck } from 'lucide-react';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>('landing');
-  const [selectedBasin, setSelectedBasin] = useState<string>("Bernese & Valais Alps — Swiss Alps");
+  const [selectedLakeId, setSelectedLakeId] = useState<string>('lake-faverges');
+  const [selectedBasin, setSelectedBasin] = useState<string>("Simmental Valley / Plaine Morte");
   const [lakes, setLakes] = useState<LakeInfo[]>([]);
-  const [selectedLake, setSelectedLake] = useState<LakeInfo | null>(null);
   const [timeline, setTimeline] = useState<TimelineEntry[]>([]);
   const [sarAnalysis, setSarAnalysis] = useState<SARAnalysisResponse | null>(null);
   const [isAlertModalOpen, setIsAlertModalOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+
+  // Sync selectedBasin when selectedLakeId changes
+  const handleSelectLakeId = (id: string) => {
+    setSelectedLakeId(id);
+    switch (id) {
+      case 'lake-faverges':
+        setSelectedBasin("Simmental Valley / Plaine Morte");
+        break;
+      case 'gornersee':
+        setSelectedBasin("Mattertal Valley / Gorner Glacier");
+        break;
+      case 'lac-du-gietro':
+        setSelectedBasin("Bagnes Valley / Mauvoisin");
+        break;
+      case 'marjelensee':
+        setSelectedBasin("Great Aletsch Glacier Basin");
+        break;
+      default:
+        break;
+    }
+  };
 
   // Initial load: Lakes
   useEffect(() => {
@@ -27,10 +48,13 @@ export function App() {
       setLoading(true);
       const lakesData = await fetchLakes();
       if (isMounted && lakesData.length > 0) {
-        setLakes(lakesData);
-        // Default to Lake Faverges (primary focus)
-        const defaultLake = lakesData.find(l => l.id === 'lake-faverges') || lakesData[0];
-        setSelectedLake(defaultLake);
+        // Guaranteed sort by hazard_score descending so Lake Faverges is #1
+        const sorted = [...lakesData].sort((a, b) => {
+          const scoreA = a.hazard_score ?? a.breach_risk_score ?? 0;
+          const scoreB = b.hazard_score ?? b.breach_risk_score ?? 0;
+          return scoreB - scoreA;
+        });
+        setLakes(sorted);
       }
       if (isMounted) setLoading(false);
     };
@@ -38,7 +62,12 @@ export function App() {
     return () => { isMounted = false; };
   }, []);
 
-  // Update timeline and SAR telemetry when selected lake changes
+  // Selected lake object derived directly from selectedLakeId
+  const selectedLake = useMemo(() => {
+    return lakes.find(l => l.id === selectedLakeId) || lakes[0] || null;
+  }, [lakes, selectedLakeId]);
+
+  // Update timeline and SAR telemetry whenever selected lake changes
   useEffect(() => {
     if (!selectedLake) return;
     let isMounted = true;
@@ -58,23 +87,25 @@ export function App() {
   }, [selectedLake]);
 
   const handleNavigateToExplorer = (lake: LakeInfo) => {
-    setSelectedLake(lake);
+    handleSelectLakeId(lake.id);
     setActiveTab('explorer');
   };
 
   const handleNavigateToSimulator = (lake: LakeInfo) => {
-    setSelectedLake(lake);
+    handleSelectLakeId(lake.id);
     setActiveTab('simulator');
   };
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#2D2A26] flex flex-col font-sans">
-      {/* Top Navigation Bar */}
+      {/* Top Navigation Bar with Synchronized Catchment Dropdown */}
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         selectedBasin={selectedBasin}
         setSelectedBasin={setSelectedBasin}
+        selectedLakeId={selectedLakeId}
+        setSelectedLakeId={handleSelectLakeId}
         onOpenAlertModal={() => setIsAlertModalOpen(true)}
       />
 
@@ -99,9 +130,11 @@ export function App() {
               <ThreatBoard
                 lakes={lakes}
                 selectedLake={selectedLake}
-                onSelectLake={setSelectedLake}
+                onSelectLake={(lake) => handleSelectLakeId(lake.id)}
                 onNavigateToExplorer={handleNavigateToExplorer}
                 onNavigateToSimulator={handleNavigateToSimulator}
+                selectedLakeId={selectedLakeId}
+                setSelectedLakeId={handleSelectLakeId}
               />
             )}
 
@@ -110,6 +143,9 @@ export function App() {
               <Sentinel3DExplorer
                 lake={selectedLake}
                 timeline={timeline}
+                selectedLakeId={selectedLakeId}
+                setSelectedLakeId={handleSelectLakeId}
+                lakes={lakes}
               />
             )}
 
@@ -119,6 +155,9 @@ export function App() {
                 lake={selectedLake}
                 timeline={timeline}
                 sarAnalysis={sarAnalysis}
+                selectedLakeId={selectedLakeId}
+                setSelectedLakeId={handleSelectLakeId}
+                lakes={lakes}
               />
             )}
 
@@ -127,6 +166,9 @@ export function App() {
               <InundationSimulator
                 lake={selectedLake}
                 onOpenAlertModal={() => setIsAlertModalOpen(true)}
+                selectedLakeId={selectedLakeId}
+                setSelectedLakeId={handleSelectLakeId}
+                lakes={lakes}
               />
             )}
           </>

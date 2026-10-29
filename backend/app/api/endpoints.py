@@ -40,9 +40,13 @@ def get_lakes():
         )
         lake_copy = dict(lake)
         lake_copy["risk_assessment"] = risk_result
+        lake_copy["hazard_score"] = risk_result["composite_hazard_score"]
         lake_copy["breach_risk_score"] = risk_result["composite_hazard_score"]
         lake_copy["danger_tier"] = risk_result["danger_tier"]
         enriched_lakes.append(lake_copy)
+        
+    # Sort lakes by hazard_score descending so Lake Faverges is always row 1
+    enriched_lakes.sort(key=lambda l: l.get("hazard_score", 0), reverse=True)
         
     return {
         "status": "success",
@@ -67,9 +71,14 @@ def get_lake_detail(lake_id: str):
         distance_to_settlement_km=lake.get("distance_to_settlement_km", 20.0),
         estimated_volume_mcm=lake.get("estimated_volume_mcm", 35.0)
     )
+    lake_copy = dict(lake)
+    lake_copy["risk_assessment"] = risk_result
+    lake_copy["hazard_score"] = risk_result["composite_hazard_score"]
+    lake_copy["breach_risk_score"] = risk_result["composite_hazard_score"]
+    lake_copy["danger_tier"] = risk_result["danger_tier"]
     return {
         "status": "success",
-        "lake": lake,
+        "lake": lake_copy,
         "risk_assessment": risk_result
     }
 
@@ -105,11 +114,17 @@ def get_flood_simulation(
     if not lake:
         raise HTTPException(status_code=404, detail=f"Lake '{lake_id}' not found")
 
+    if hasattr(volume_mcm, "default"):
+        volume_mcm = volume_mcm.default
+    if hasattr(manning_n, "default"):
+        manning_n = manning_n.default
+
     target_vol = volume_mcm if volume_mcm is not None else lake.get("estimated_volume_mcm", 38.5)
+    target_manning = manning_n if manning_n is not None else 0.045
     sim = dem_router.run_breach_simulation(
         lake_id=lake_id,
         breach_volume_mcm=target_vol,
-        manning_n=manning_n
+        manning_n=target_manning
     )
     return {
         "status": "success",

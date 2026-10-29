@@ -14,13 +14,14 @@ const FALLBACK_LAKES: LakeInfo[] = [
     current_area_sqkm: 1.42,
     initial_area_2018_sqkm: 0.85,
     growth_rate_pct: 67.1,
-    danger_tier: "Critical",
+    danger_tier: "CRITICAL",
     dam_type: "Ice-Dammed (Plaine Morte Glacier)",
-    dam_slope_deg: 16.4,
+    dam_slope_deg: 18.2,
     nearest_settlement: "Lenk im Simmental",
     distance_to_settlement_km: 9.2,
     estimated_volume_mcm: 38.5,
-    breach_risk_score: 93.8,
+    hazard_score: 89.4,
+    breach_risk_score: 89.4,
     historical_breach: "2018-07-27",
     summary: "Supraglacial lake on Plaine Morte glacier plateau. Sudden englacial drainage in July 2018 released over 2.0M m³ into Trüebbach Gorge, flooding Lenk im Simmental. Monitored post-drainage channel excavation by FOEN."
   },
@@ -34,13 +35,14 @@ const FALLBACK_LAKES: LakeInfo[] = [
     current_area_sqkm: 0.95,
     initial_area_2018_sqkm: 0.62,
     growth_rate_pct: 53.2,
-    danger_tier: "Critical",
+    danger_tier: "ELEVATED",
     dam_type: "Ice-Dammed (Gorner / Grenz Glaciers)",
     dam_slope_deg: 21.2,
     nearest_settlement: "Zermatt Municipality",
     distance_to_settlement_km: 12.4,
     estimated_volume_mcm: 42.0,
-    breach_risk_score: 89.4,
+    hazard_score: 76.2,
+    breach_risk_score: 76.2,
     historical_breach: "2004-07-05",
     summary: "Formed at the confluence of Gorner and Grenz glaciers above Zermatt. Seasonally fills and empties via subglacial conduits, generating peak surges along Gornera and Mattervispa rivers."
   },
@@ -54,13 +56,14 @@ const FALLBACK_LAKES: LakeInfo[] = [
     current_area_sqkm: 1.18,
     initial_area_2018_sqkm: 1.02,
     growth_rate_pct: 15.7,
-    danger_tier: "Elevated",
+    danger_tier: "ELEVATED",
     dam_type: "Glacier Cone / Hanging Ice Mass",
     dam_slope_deg: 18.5,
     nearest_settlement: "Bagnes / Mauvoisin Dam",
     distance_to_settlement_km: 14.8,
     estimated_volume_mcm: 52.0,
-    breach_risk_score: 72.4,
+    hazard_score: 63.4,
+    breach_risk_score: 63.4,
     historical_breach: "1818-06-16",
     summary: "Historical GLOF benchmark dammed by Giétro glacier tongue. Present-day risk managed by Mauvoisin dam reservoir and continuous cryospheric permafrost telemetry."
   },
@@ -74,13 +77,14 @@ const FALLBACK_LAKES: LakeInfo[] = [
     current_area_sqkm: 0.78,
     initial_area_2018_sqkm: 0.69,
     growth_rate_pct: 13.0,
-    danger_tier: "Elevated",
+    danger_tier: "STABLE",
     dam_type: "Lateral Glacier Ice Dam",
     dam_slope_deg: 13.8,
     nearest_settlement: "Fiesch / Rhone Valley",
     distance_to_settlement_km: 8.6,
     estimated_volume_mcm: 28.4,
-    breach_risk_score: 64.8,
+    hazard_score: 54.1,
+    breach_risk_score: 54.1,
     historical_breach: null,
     summary: "Ice-dammed marginal lake impounded along the eastern margin of the Great Aletsch Glacier. Regulated by relief drainage tunnel; monitored for englacial drainage fissures."
   }
@@ -109,19 +113,17 @@ export async function fetchLakeTimeline(lakeId: string): Promise<TimelineEntry[]
   } catch (err) {
     console.warn('Backend unavailable, using fallback timeline:', err);
   }
-  // Return Lake Faverges default fallback timeline
+  // Return Lake Faverges default fallback timeline (2018-2026 complete sequence)
   return [
-    { date: "2018-06-15", year: 2018, sensor: "Sentinel-2 MSI", surface_area_sqkm: 0.85, volume_mcm: 21.4, mndwi_score: 0.74, sar_threshold_db: -18.4, perimeter_km: 4.12, expansion_rate_annual_pct: 8.5, confidence_pct: 98.4, status: "Monitored", notes: "Early summer melt pooling in Plaine Morte glacial depression." },
-    { date: "2018-07-24", year: 2018, sensor: "Sentinel-1A SAR", surface_area_sqkm: 1.42, volume_mcm: 38.5, mndwi_score: 0.78, sar_threshold_db: -18.5, perimeter_km: 5.86, expansion_rate_annual_pct: 67.1, confidence_pct: 99.2, status: "Critical", notes: "Pre-breach peak volume. Hydrostatic pressure lifted glacier floor." },
-    { date: "2018-07-28", year: 2018, sensor: "Sentinel-1A SAR (Post-Drainage)", surface_area_sqkm: 0.32, volume_mcm: 6.8, mndwi_score: 0.54, sar_threshold_db: -16.9, perimeter_km: 2.45, expansion_rate_annual_pct: -77.5, confidence_pct: 99.5, status: "Drainage Occurred", notes: "Subglacial GLOF drained >2.0 MCM into Trüebbach Gorge; Lenk flooded." },
-    { date: "2019-07-18", year: 2019, sensor: "Sentinel-2 MSI", surface_area_sqkm: 1.28, volume_mcm: 32.4, mndwi_score: 0.76, sar_threshold_db: -18.3, perimeter_km: 5.41, expansion_rate_annual_pct: 300.0, confidence_pct: 98.1, status: "Critical", notes: "Seasonal lake re-expansion prior to late-summer subglacial conduit discharge." },
-    { date: "2020-08-10", year: 2020, sensor: "Sentinel-1B SAR", surface_area_sqkm: 0.94, volume_mcm: 23.8, mndwi_score: 0.71, sar_threshold_db: -18.2, perimeter_km: 4.48, expansion_rate_annual_pct: -26.6, confidence_pct: 97.6, status: "Mitigated", notes: "FOEN artificial drainage trench operational; peak water levels capped." },
-    { date: "2021-08-04", year: 2021, sensor: "Sentinel-2 MSI", surface_area_sqkm: 1.05, volume_mcm: 26.9, mndwi_score: 0.75, sar_threshold_db: -18.1, perimeter_km: 4.82, expansion_rate_annual_pct: 11.7, confidence_pct: 98.5, status: "Monitored", notes: "Controlled spillway discharge into Trüebbach Gorge without flash flooding." },
-    { date: "2022-07-29", year: 2022, sensor: "Sentinel-1A SAR", surface_area_sqkm: 1.16, volume_mcm: 30.2, mndwi_score: 0.73, sar_threshold_db: -18.3, perimeter_km: 5.14, expansion_rate_annual_pct: 10.5, confidence_pct: 98.2, status: "Elevated", notes: "Intense summer heatwave accelerated Plaine Morte glacier mass wasting." },
-    { date: "2023-08-15", year: 2023, sensor: "Sentinel-2 MSI", surface_area_sqkm: 1.25, volume_mcm: 32.8, mndwi_score: 0.77, sar_threshold_db: -18.4, perimeter_km: 5.36, expansion_rate_annual_pct: 7.8, confidence_pct: 98.9, status: "Elevated", notes: "Englacial drainage moulin observed 180m north of trench weir." },
-    { date: "2024-07-22", year: 2024, sensor: "Sentinel-1B SAR", surface_area_sqkm: 1.33, volume_mcm: 35.4, mndwi_score: 0.74, sar_threshold_db: -18.4, perimeter_km: 5.62, expansion_rate_annual_pct: 6.4, confidence_pct: 98.0, status: "Critical", notes: "Glacier channel downcutting; high-frequency FOEN stage monitoring." },
-    { date: "2025-08-08", year: 2025, sensor: "Sentinel-1C SAR", surface_area_sqkm: 1.38, volume_mcm: 37.1, mndwi_score: 0.76, sar_threshold_db: -18.3, perimeter_km: 5.75, expansion_rate_annual_pct: 3.8, confidence_pct: 98.7, status: "Critical", notes: "Cryospheric ablation telemetry confirms high hydrostatic head on ice dam." },
-    { date: "2026-08-12", year: 2026, sensor: "Sentinel-2 MSI / SAR", surface_area_sqkm: 1.42, volume_mcm: 38.5, mndwi_score: 0.78, sar_threshold_db: -18.4, perimeter_km: 5.86, expansion_rate_annual_pct: 2.9, confidence_pct: 99.1, status: "Critical", notes: "Active operational surveillance. Continuous civil defense telemetry linked to Lenk." }
+    { date: "2018-07-28", year: 2018, sensor: "Sentinel-1A SAR", surface_area_sqkm: 1.42, volume_mcm: 38.5, mndwi_score: 0.78, sar_threshold_db: -18.5, perimeter_km: 5.86, expansion_rate_annual_pct: 67.1, confidence_pct: 99.2, status: "CRITICAL", notes: "Catastrophic subglacial drainage pulse on July 28, 2018 into Trüebbach Gorge." },
+    { date: "2019-07-20", year: 2019, sensor: "Sentinel-2 MSI", surface_area_sqkm: 0.52, volume_mcm: 14.2, mndwi_score: 0.62, sar_threshold_db: -17.4, perimeter_km: 3.12, expansion_rate_annual_pct: -63.4, confidence_pct: 98.4, status: "ELEVATED", notes: "Secondary supraglacial drainage following rapid englacial conduit opening." },
+    { date: "2020-08-10", year: 2020, sensor: "Sentinel-1B SAR", surface_area_sqkm: 0.58, volume_mcm: 16.0, mndwi_score: 0.65, sar_threshold_db: -17.6, perimeter_km: 3.34, expansion_rate_annual_pct: 11.5, confidence_pct: 98.6, status: "MONITORED", notes: "FOEN artificial drainage spillway trench successfully completed." },
+    { date: "2021-08-04", year: 2021, sensor: "Sentinel-2 MSI", surface_area_sqkm: 0.64, volume_mcm: 18.5, mndwi_score: 0.68, sar_threshold_db: -17.8, perimeter_km: 3.58, expansion_rate_annual_pct: 10.3, confidence_pct: 98.7, status: "MONITORED", notes: "Stable controlled runoff through artificial ice trench." },
+    { date: "2022-07-29", year: 2022, sensor: "Sentinel-1A SAR", surface_area_sqkm: 0.94, volume_mcm: 27.8, mndwi_score: 0.72, sar_threshold_db: -18.1, perimeter_km: 4.45, expansion_rate_annual_pct: 46.9, confidence_pct: 98.5, status: "ELEVATED", notes: "Record alpine summer melt accelerates supraglacial pooling." },
+    { date: "2023-08-15", year: 2023, sensor: "Sentinel-2 MSI", surface_area_sqkm: 0.82, volume_mcm: 24.1, mndwi_score: 0.70, sar_threshold_db: -17.9, perimeter_km: 4.10, expansion_rate_annual_pct: -12.8, confidence_pct: 98.8, status: "ELEVATED", notes: "Crevasse routing and subglacial discharge pulses detected by SAR." },
+    { date: "2024-07-22", year: 2024, sensor: "Sentinel-1B SAR", surface_area_sqkm: 0.89, volume_mcm: 26.5, mndwi_score: 0.71, sar_threshold_db: -18.0, perimeter_km: 4.28, expansion_rate_annual_pct: 8.5, confidence_pct: 98.9, status: "ELEVATED", notes: "Subglacial hydraulic pressure build-up along south moraine." },
+    { date: "2025-08-08", year: 2025, sensor: "Sentinel-1C SAR", surface_area_sqkm: 1.18, volume_mcm: 33.4, mndwi_score: 0.75, sar_threshold_db: -18.3, perimeter_km: 5.12, expansion_rate_annual_pct: 32.6, confidence_pct: 99.0, status: "CRITICAL", notes: "Dead-ice rim detachment and rapid supraglacial expansion." },
+    { date: "2026-08-12", year: 2026, sensor: "Sentinel-2 MSI / SAR", surface_area_sqkm: 1.31, volume_mcm: 36.8, mndwi_score: 0.77, sar_threshold_db: -18.4, perimeter_km: 5.54, expansion_rate_annual_pct: 11.0, confidence_pct: 99.2, status: "CRITICAL", notes: "High hydrostatic pressure on terminal moraine; continuous telemetry." }
   ];
 }
 

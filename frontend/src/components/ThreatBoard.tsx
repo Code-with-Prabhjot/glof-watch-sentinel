@@ -17,6 +17,8 @@ interface ThreatBoardProps {
   onSelectLake: (lake: LakeInfo) => void;
   onNavigateToExplorer: (lake: LakeInfo) => void;
   onNavigateToSimulator: (lake: LakeInfo) => void;
+  selectedLakeId?: string;
+  setSelectedLakeId?: (id: string) => void;
 }
 
 export const ThreatBoard: React.FC<ThreatBoardProps> = ({
@@ -24,24 +26,36 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
   selectedLake,
   onSelectLake,
   onNavigateToExplorer,
-  onNavigateToSimulator
+  onNavigateToSimulator,
+  selectedLakeId,
+  setSelectedLakeId
 }) => {
   // Aggregate KPI computations
   const totalLakes = lakes.length;
-  const criticalCount = lakes.filter(l => l.danger_tier === 'Critical').length;
+  const criticalCount = lakes.filter(l => l.danger_tier?.toUpperCase() === 'CRITICAL').length;
   const totalVolumeMcm = lakes.reduce((sum, l) => sum + l.estimated_volume_mcm, 0);
   const fastestLake = [...lakes].sort((a, b) => b.growth_rate_pct - a.growth_rate_pct)[0];
 
+  // Guaranteed sorting by hazard_score descending so Lake Faverges is always row 1 (#1)
+  const sortedLakes = React.useMemo(() => {
+    return [...lakes].sort((a, b) => {
+      const scoreA = a.hazard_score ?? a.breach_risk_score ?? 0;
+      const scoreB = b.hazard_score ?? b.breach_risk_score ?? 0;
+      return scoreB - scoreA;
+    });
+  }, [lakes]);
+
   const getTierBadge = (tier: string) => {
-    switch (tier) {
-      case 'Critical':
+    const t = tier?.toUpperCase();
+    switch (t) {
+      case 'CRITICAL':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
             CRITICAL
           </span>
         );
-      case 'Elevated':
+      case 'ELEVATED':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
@@ -190,12 +204,16 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E0D8]">
-              {lakes.map((lake) => {
-                const isSelected = selectedLake?.id === lake.id;
+              {sortedLakes.map((lake) => {
+                const isSelected = (selectedLakeId ? selectedLakeId === lake.id : selectedLake?.id === lake.id);
+                const score = lake.hazard_score ?? lake.breach_risk_score;
                 return (
                   <tr 
                     key={lake.id}
-                    onClick={() => onSelectLake(lake)}
+                    onClick={() => {
+                      onSelectLake(lake);
+                      if (setSelectedLakeId) setSelectedLakeId(lake.id);
+                    }}
                     className={`cursor-pointer transition-colors ${
                       isSelected 
                         ? 'bg-[#FBF2ED]/60 border-l-4 border-l-[#D96B43]' 
@@ -205,8 +223,8 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
                     <td className="py-3.5 px-4 font-medium text-[#2D2A26]">
                       <div className="flex items-center gap-2.5">
                         <div className={`w-2 h-2 rounded-full ${
-                          lake.danger_tier === 'Critical' ? 'bg-[#DC2626]' :
-                          lake.danger_tier === 'Elevated' ? 'bg-[#D97706]' : 'bg-[#059669]'
+                          lake.danger_tier?.toUpperCase() === 'CRITICAL' ? 'bg-[#DC2626]' :
+                          lake.danger_tier?.toUpperCase() === 'ELEVATED' ? 'bg-[#D97706]' : 'bg-[#059669]'
                         }`} />
                         <div>
                           <div className="font-semibold text-[#2D2A26]">{lake.name}</div>
@@ -244,11 +262,11 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
 
                     <td className="py-3.5 px-3 text-center">
                       <span className={`px-2 py-0.5 rounded font-mono font-bold text-xs ${
-                        lake.breach_risk_score >= 80 ? 'bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA]' :
-                        lake.breach_risk_score >= 60 ? 'bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]' :
+                        score >= 80 ? 'bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA]' :
+                        score >= 60 ? 'bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]' :
                         'bg-[#D1FAE5] text-[#059669] border border-[#A7F3D0]'
                       }`}>
-                        {lake.breach_risk_score.toFixed(1)}
+                        {score.toFixed(1)}
                       </span>
                     </td>
 

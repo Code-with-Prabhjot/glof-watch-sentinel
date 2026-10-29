@@ -7,7 +7,8 @@ import {
   Sliders, 
   Radio, 
   Building2,
-  Navigation
+  Navigation,
+  Compass
 } from 'lucide-react';
 import type { LakeInfo, FloodSimulationResponse, ProfileStation } from '../types';
 import { fetchFloodSimulation } from '../services/api';
@@ -15,18 +16,37 @@ import { fetchFloodSimulation } from '../services/api';
 interface InundationSimulatorProps {
   lake: LakeInfo;
   onOpenAlertModal: () => void;
+  selectedLakeId?: string;
+  setSelectedLakeId?: (id: string) => void;
+  lakes?: LakeInfo[];
 }
 
 export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   lake,
-  onOpenAlertModal
+  onOpenAlertModal,
+  selectedLakeId,
+  setSelectedLakeId
 }) => {
-  const [volumeMcm, setVolumeMcm] = useState<number>(38.5);
+  const [volumeMcm, setVolumeMcm] = useState<number>(lake.estimated_volume_mcm || 38.5);
   const [manningN, setManningN] = useState<number>(0.045);
   const [simData, setSimData] = useState<FloodSimulationResponse | null>(null);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [currentSimTimeMin, setCurrentSimTimeMin] = useState<number>(0);
   const [activeCheckpoint, setActiveCheckpoint] = useState<ProfileStation | null>(null);
+
+  const lakePills = [
+    { id: 'lake-faverges', label: 'Lake Faverges (Plaine Morte)' },
+    { id: 'gornersee', label: 'Gornersee (Zermatt)' },
+    { id: 'lac-du-gietro', label: 'Lac du Giétro' },
+    { id: 'marjelensee', label: 'Märjelensee' },
+  ];
+
+  // Sync volumeMcm when active lake changes
+  useEffect(() => {
+    if (lake?.estimated_volume_mcm) {
+      setVolumeMcm(lake.estimated_volume_mcm);
+    }
+  }, [lake.id, lake.estimated_volume_mcm]);
 
   // Load simulation data
   useEffect(() => {
@@ -76,6 +96,32 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Direct In-Page Lake Switcher Tabs */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-white border border-[#E5E0D8] shadow-sm">
+        <span className="text-xs font-mono text-[#6B665E] px-2.5 font-semibold flex items-center gap-1.5">
+          <Compass className="w-3.5 h-3.5 text-[#D96B43]" />
+          <span>ACTIVE LAKE:</span>
+        </span>
+        {lakePills.map((pill) => {
+          const isActive = (selectedLakeId ? selectedLakeId === pill.id : lake.id === pill.id);
+          return (
+            <button
+              key={pill.id}
+              onClick={() => {
+                if (setSelectedLakeId) setSelectedLakeId(pill.id);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-[#D96B43] text-white shadow-sm font-semibold'
+                  : 'bg-[#F4F0E8] text-[#2D2A26] hover:bg-[#EAE4D9] border border-[#E5E0D8]'
+              }`}
+            >
+              {pill.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Top Banner Alert & Breach Trigger Controls */}
       <div className="warm-card rounded-xl p-6 border-l-4 border-l-[#D96B43]">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">

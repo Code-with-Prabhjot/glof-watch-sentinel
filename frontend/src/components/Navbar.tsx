@@ -16,6 +16,8 @@ interface NavbarProps {
   setActiveTab: (tab: string) => void;
   selectedBasin: string;
   setSelectedBasin: (basin: string) => void;
+  selectedLakeId: string;
+  setSelectedLakeId: (lakeId: string) => void;
   onOpenAlertModal: () => void;
 }
 
@@ -24,6 +26,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab,
   selectedBasin,
   setSelectedBasin,
+  selectedLakeId,
+  setSelectedLakeId,
   onOpenAlertModal
 }) => {
   const [timeStr, setTimeStr] = useState<string>('');
@@ -38,11 +42,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  const basins = [
-    "Bernese & Valais Alps — Swiss Alps",
-    "Simmental Valley / Plaine Morte",
-    "Mattertal Valley / Gorner Glacier"
+  const catchments = [
+    { id: 'lake-faverges', label: 'Simmental Valley / Plaine Morte' },
+    { id: 'gornersee', label: 'Mattertal Valley / Gorner Glacier' },
+    { id: 'lac-du-gietro', label: 'Bagnes Valley / Mauvoisin' },
+    { id: 'marjelensee', label: 'Great Aletsch Glacier Basin' }
   ];
+
+  const currentCatchmentLabel = catchments.find(c => c.id === selectedLakeId)?.label || selectedBasin;
 
   const navItems = [
     { id: 'landing', label: 'Overview', icon: Home },
@@ -89,21 +96,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="relative group">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FBF9F6] border border-[#E5E0D8] hover:border-[#D96B43]/50 transition-colors cursor-pointer text-xs font-mono text-[#2D2A26]">
               <Satellite className="w-3.5 h-3.5 text-[#D96B43]" />
-              <span className="max-w-[200px] sm:max-w-none truncate">{selectedBasin}</span>
+              <span className="max-w-[200px] sm:max-w-none truncate">{currentCatchmentLabel}</span>
               <ChevronDown className="w-3.5 h-3.5 text-[#6B665E]" />
             </div>
             <div className="absolute right-0 mt-1 w-80 hidden group-hover:block bg-white border border-[#E5E0D8] rounded-xl shadow-lg p-1.5 z-50 text-xs">
-              {basins.map((b) => (
+              {catchments.map((c) => (
                 <button
-                  key={b}
-                  onClick={() => setSelectedBasin(b)}
+                  key={c.id}
+                  onClick={() => {
+                    setSelectedLakeId(c.id);
+                    setSelectedBasin(c.label);
+                  }}
                   className={`w-full text-left px-3 py-2 rounded-lg font-mono transition-colors cursor-pointer ${
-                    selectedBasin === b 
+                    selectedLakeId === c.id 
                       ? 'bg-[#FBF2ED] text-[#D96B43] font-medium border border-[#F4D3C5]' 
                       : 'text-[#2D2A26] hover:bg-[#F4F0E8]'
                   }`}
                 >
-                  {b}
+                  {c.label}
                 </button>
               ))}
             </div>

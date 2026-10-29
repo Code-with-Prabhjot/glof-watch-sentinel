@@ -21,7 +21,8 @@ import {
   Activity, 
   Layers, 
   Radio, 
-  ShieldAlert
+  ShieldAlert,
+  Compass
 } from 'lucide-react';
 import type { LakeInfo, TimelineEntry, SARAnalysisResponse } from '../types';
 
@@ -29,13 +30,41 @@ interface HydrologicalAnalyticsProps {
   lake: LakeInfo;
   timeline: TimelineEntry[];
   sarAnalysis: SARAnalysisResponse | null;
+  selectedLakeId?: string;
+  setSelectedLakeId?: (id: string) => void;
+  lakes?: LakeInfo[];
 }
 
 export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
   lake,
   timeline,
-  sarAnalysis
+  sarAnalysis,
+  selectedLakeId,
+  setSelectedLakeId
 }) => {
+  const lakePills = [
+    { id: 'lake-faverges', label: 'Lake Faverges (Plaine Morte)' },
+    { id: 'gornersee', label: 'Gornersee (Zermatt)' },
+    { id: 'lac-du-gietro', label: 'Lac du Giétro' },
+    { id: 'marjelensee', label: 'Märjelensee' },
+  ];
+
+  // Dynamic scientific subtitle based on the active lake
+  const lakeSubtitle = useMemo(() => {
+    switch (lake.id) {
+      case 'lake-faverges':
+        return "Multi-sensor retrospective tracking the catastrophic July 2018 subglacial drainage and 2020 trench mitigation.";
+      case 'gornersee':
+        return "Annual Gornersee drainage dynamics and supraglacial melt evolution threatening Zermatt.";
+      case 'lac-du-gietro':
+        return "Long-term Mauvoisin cryospheric catchment surveillance and moraine stability.";
+      case 'marjelensee':
+        return "Great Aletsch Glacier ice-dammed lake boundary tracking and drainage monitoring.";
+      default:
+        return `Multi-sensor retrospective tracking cryospheric evolution and moraine stability in ${lake.name}.`;
+    }
+  }, [lake.id, lake.name]);
+
   // Format timeline data for Recharts
   const chartData = useMemo(() => {
     return timeline.map(t => ({
@@ -76,6 +105,32 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Direct In-Page Lake Switcher Tabs */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-white border border-[#E5E0D8] shadow-sm">
+        <span className="text-xs font-mono text-[#6B665E] px-2.5 font-semibold flex items-center gap-1.5">
+          <Compass className="w-3.5 h-3.5 text-[#D96B43]" />
+          <span>ACTIVE LAKE:</span>
+        </span>
+        {lakePills.map((pill) => {
+          const isActive = (selectedLakeId ? selectedLakeId === pill.id : lake.id === pill.id);
+          return (
+            <button
+              key={pill.id}
+              onClick={() => {
+                if (setSelectedLakeId) setSelectedLakeId(pill.id);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-[#D96B43] text-white shadow-sm font-semibold'
+                  : 'bg-[#F4F0E8] text-[#2D2A26] hover:bg-[#EAE4D9] border border-[#E5E0D8]'
+              }`}
+            >
+              {pill.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Header Info Banner */}
       <div className="warm-card rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
@@ -97,7 +152,7 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
             <span className="text-[#D96B43] font-bold">{timeline.length} Observations</span>
           </div>
           <div className="px-3 py-1.5 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#DC2626] text-xs font-mono font-bold">
-            HISTORICAL BENCHMARK: 2018
+            {lake.id === 'lake-faverges' ? 'HISTORICAL BENCHMARK: 2018' : 'OPERATIONAL MONITORING: 2018–2026'}
           </div>
         </div>
       </div>
@@ -111,7 +166,7 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
               <span>Surface Area & Volume Expansion Trajectory (2018–2026)</span>
             </h3>
             <p className="text-xs text-[#6B665E] font-mono mt-0.5">
-              Highlighting the rapid summer melt expansion in Lake Faverges and July 2018 subglacial drainage
+              {lakeSubtitle}
             </p>
           </div>
           <div className="flex items-center gap-4 text-xs font-mono">
@@ -147,7 +202,12 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
                 contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E5E0D8', borderRadius: '10px', fontSize: '12px', fontFamily: 'monospace', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}
                 formatter={(value: any, name: any) => [value, name === 'surface_area' ? 'Surface Area (km²)' : 'Volume (MCM)']}
               />
-              <ReferenceLine x="2018" stroke="#DC2626" strokeWidth={2} strokeDasharray="4 4" label={{ value: 'JULY 2018 GLOF', fill: '#DC2626', fontSize: 10, position: 'top' }} />
+              {lake.id === 'lake-faverges' && (
+                <ReferenceLine x="2018" stroke="#DC2626" strokeWidth={2} strokeDasharray="4 4" label={{ value: 'JULY 2018 GLOF', fill: '#DC2626', fontSize: 10, position: 'top' }} />
+              )}
+              {lake.id === 'gornersee' && (
+                <ReferenceLine x="2020" stroke="#D97706" strokeWidth={2} strokeDasharray="4 4" label={{ value: 'SUBGLACIAL SURGE', fill: '#D97706', fontSize: 10, position: 'top' }} />
+              )}
               <Area yAxisId="left" type="monotone" dataKey="surface_area" stroke="#D96B43" strokeWidth={2.5} fillOpacity={1} fill="url(#areaGradient)" />
               <Area yAxisId="right" type="monotone" dataKey="volume" stroke="#2563EB" strokeWidth={2} fillOpacity={1} fill="url(#volGradient)" />
             </AreaChart>
@@ -274,7 +334,7 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
           <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
             <div className="text-[#DC2626] font-bold text-sm mb-1">3. Manning Flow Routing</div>
             <p className="text-[#6B665E] text-[11px] leading-relaxed">
-              D8 steepest descent extracts the continuous breach gorge. Downstream velocity is computed via Manning's formula: <span className="text-[#D96B43] font-bold">v = (1/n) · R^(2/3) · S^(1/2)</span>, solving normal depth and arrival times through the Trüebbach Gorge into Lenk.
+              D8 steepest descent extracts the continuous breach gorge. Downstream velocity is computed via Manning's formula: <span className="text-[#D96B43] font-bold">v = (1/n) · R^(2/3) · S^(1/2)</span>, solving normal depth and arrival times through the alpine outflow corridor into settlements.
             </p>
           </div>
         </div>

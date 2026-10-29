@@ -1,4 +1,4 @@
-export type DangerTier = 'Critical' | 'Elevated' | 'Stable';
+export type DangerTier = 'Critical' | 'Elevated' | 'Stable' | 'CRITICAL' | 'ELEVATED' | 'STABLE';
 
 export interface LakeRiskAssessment {
   lake_name: string;
@@ -48,6 +48,7 @@ export interface LakeInfo {
   nearest_settlement: string;
   distance_to_settlement_km: number;
   estimated_volume_mcm: number;
+  hazard_score?: number;
   breach_risk_score: number;
   historical_breach: string | null;
   summary: string;
