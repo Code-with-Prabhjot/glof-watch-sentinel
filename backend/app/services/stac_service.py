@@ -1,6 +1,7 @@
 """
 STAC Service: Query interface for Copernicus / Planetary Computer STAC API
 with resilient offline fallbacks and pre-cached multi-sensor historical telemetry (2018-2026).
+Calibrated for the Swiss Alps (Bernese and Valais Alps — Plaine Morte & Gorner Glacier basins).
 Guarantees 100% offline functionality during academic evaluations.
 """
 
@@ -33,24 +34,34 @@ class STACService:
     def get_lake_timeline(self, lake_id: str) -> List[Dict[str, Any]]:
         """Return historical multi-sensor surface area and volume time-series (2018-2026)."""
         filename_map = {
-            "south-lhonak": "south_lhonak_timeline.json",
-            "shako-cho": "shako_cho_timeline.json",
-            "imja-tsho": "imja_tsho_timeline.json",
-            "thorthormi": "thorthormi_timeline.json"
+            "lake-faverges": "faverges_timeline.json",
+            "gornersee": "gornersee_timeline.json",
+            "lac-du-gietro": "gietro_timeline.json",
+            "marjelensee": "marjelensee_timeline.json"
         }
         
-        target_file = filename_map.get(lake_id, "south_lhonak_timeline.json")
+        target_file = filename_map.get(lake_id, "faverges_timeline.json")
         path = DATA_DIR / target_file
         if path.exists():
             with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
         return []
 
-    def query_live_stac(self, bbox: List[float], datetime_range: str, collections: List[str] = None) -> Dict[str, Any]:
+    def query_live_stac(
+        self,
+        bbox: Optional[List[float]] = None,
+        datetime_range: str = "2018-05-01/2026-10-01",
+        collections: Optional[List[str]] = None
+    ) -> Dict[str, Any]:
         """
         Attempts a live STAC query if Internet is accessible,
         gracefully falling back to pre-cached satellite assets.
+        Default bbox: Swiss Alps (Plaine Morte & Gorner glacier corridor: 7.3°E - 8.2°E, 45.9°N - 46.5°N).
         """
+        if bbox is None:
+            # Swiss Alps Bernese / Valais AOI
+            bbox = [7.30, 45.90, 8.20, 46.50]
+
         if collections is None:
             collections = ["sentinel-1-grd", "sentinel-2-l2a"]
 
@@ -74,7 +85,8 @@ class STACService:
                     "source": "live_planetary_computer",
                     "status": "online",
                     "count": len(features),
-                    "features": features
+                    "features": features,
+                    "target_region": "Swiss Alps (Bernese & Valais Alps)"
                 }
         except Exception:
             # Silent fallback to preserve 100% offline uptime
@@ -84,6 +96,7 @@ class STACService:
             "source": "offline_precached_sentinel_archive",
             "status": "cached_telemetry",
             "count": 10,
+            "target_region": "Swiss Alps (Bernese & Valais Alps — Plaine Morte AOI)",
             "message": "Live STAC query bypassed or offline; using validated pre-cached Sentinel-1/2 telemetry."
         }
 

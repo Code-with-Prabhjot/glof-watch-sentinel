@@ -1,5 +1,5 @@
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host " GLOF WATCH: HIMALAYAN GLACIAL LAKE SENTINEL (BACKEND)" -ForegroundColor White
+Write-Host " ALPS-SENTINEL: EUROPEAN ALPS GLACIAL LAKE SENTINEL (BACKEND)" -ForegroundColor White
 Write-Host " FastAPI Service • SAR Radar Forensics • D8 Manning Flow" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 

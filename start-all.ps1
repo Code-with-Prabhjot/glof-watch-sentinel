@@ -1,6 +1,6 @@
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host " LAUNCHING GLOF WATCH PLATFORM (FULL STACK)" -ForegroundColor White
-Write-Host " Teesta Basin & South Lhonak Glacial Lake Sentinel" -ForegroundColor Cyan
+Write-Host " LAUNCHING ALPS-SENTINEL PLATFORM (FULL STACK)" -ForegroundColor White
+Write-Host " European Alps: Plaine Morte & Lake Faverges Sentinel" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 # Launch backend in separate window

@@ -1,6 +1,7 @@
 """
 GLOF Watch API Endpoints
 Serves lake telemetry, SAR forensics, D8 hydrodynamic routing, and risk scoring.
+Calibrated for the European Alps (Bernese and Valais Alps, Switzerland).
 """
 
 from typing import List, Optional
@@ -12,18 +13,18 @@ from app.services.sar_processor import sar_processor
 from app.services.dem_router import dem_router
 from app.services.risk_scorer import risk_scorer
 
-router = APIRouter(prefix="/api", tags=["GLOF Forensics"])
+router = APIRouter(prefix="/api", tags=["Alpine GLOF Forensics"])
 
 class CustomBreachRequest(BaseModel):
-    lake_id: str = "south-lhonak"
-    breach_volume_mcm: float = Field(default=48.0, ge=5.0, le=150.0, description="Volume released in MCM")
+    lake_id: str = "lake-faverges"
+    breach_volume_mcm: float = Field(default=38.5, ge=5.0, le=100.0, description="Volume released in MCM")
     manning_roughness_n: float = Field(default=0.045, ge=0.02, le=0.09, description="Manning's roughness coefficient")
-    dam_slope_deg: Optional[float] = Field(default=19.8, ge=5.0, le=45.0, description="Dam breach notch slope in degrees")
+    dam_slope_deg: Optional[float] = Field(default=16.4, ge=5.0, le=45.0, description="Dam breach notch slope in degrees")
 
 @router.get("/lakes")
 def get_lakes():
     """
-    Returns list of all monitored Himalayan glacial lakes with updated composite hazard scores.
+    Returns list of all monitored European Alpine glacial lakes with updated composite hazard scores.
     """
     lakes = stac_service.get_all_lakes()
     enriched_lakes = []
@@ -34,8 +35,8 @@ def get_lakes():
             lake_name=lake["name"],
             growth_rate_pct=lake.get("growth_rate_pct", 10.0),
             dam_slope_deg=lake.get("dam_slope_deg", 18.0),
-            distance_to_settlement_km=lake.get("distance_to_settlement_km", 50.0),
-            estimated_volume_mcm=lake.get("estimated_volume_mcm", 40.0)
+            distance_to_settlement_km=lake.get("distance_to_settlement_km", 20.0),
+            estimated_volume_mcm=lake.get("estimated_volume_mcm", 35.0)
         )
         lake_copy = dict(lake)
         lake_copy["risk_assessment"] = risk_result
@@ -46,7 +47,7 @@ def get_lakes():
     return {
         "status": "success",
         "count": len(enriched_lakes),
-        "basin": "Himalayan Glacial Basins (Teesta / Koshi / Pho Chhu)",
+        "basin": "Swiss Alps Glacial Basins (Bernese & Valais Alps — Simmental / Mattertal / Bagnes)",
         "lakes": enriched_lakes
     }
 
@@ -63,8 +64,8 @@ def get_lake_detail(lake_id: str):
         lake_name=lake["name"],
         growth_rate_pct=lake.get("growth_rate_pct", 10.0),
         dam_slope_deg=lake.get("dam_slope_deg", 18.0),
-        distance_to_settlement_km=lake.get("distance_to_settlement_km", 50.0),
-        estimated_volume_mcm=lake.get("estimated_volume_mcm", 40.0)
+        distance_to_settlement_km=lake.get("distance_to_settlement_km", 20.0),
+        estimated_volume_mcm=lake.get("estimated_volume_mcm", 35.0)
     )
     return {
         "status": "success",
@@ -98,13 +99,13 @@ def get_flood_simulation(
 ):
     """
     Returns downstream breach corridor coordinates, wave arrival times,
-    and impacted towns (Chungthang Dam, Dikchu, Singtam, Rangpo).
+    and impacted checkpoints (Trüebbach Gorge, Lenk im Simmental, St. Stephan).
     """
     lake = stac_service.get_lake_by_id(lake_id)
     if not lake:
         raise HTTPException(status_code=404, detail=f"Lake '{lake_id}' not found")
 
-    target_vol = volume_mcm if volume_mcm is not None else lake.get("estimated_volume_mcm", 48.0)
+    target_vol = volume_mcm if volume_mcm is not None else lake.get("estimated_volume_mcm", 38.5)
     sim = dem_router.run_breach_simulation(
         lake_id=lake_id,
         breach_volume_mcm=target_vol,
@@ -135,7 +136,7 @@ def get_sar_analysis(lake_id: str):
 def get_d8_grid(lake_id: str):
     """
     Returns synthetic 30m resolution DEM topographic matrix,
-    D8 flow directions, and accumulation channels for the moraine breach gulley.
+    D8 flow directions, and accumulation channels for the breach gorge.
     """
     grid = dem_router.simulate_d8_grid(rows=16, cols=16)
     return {
@@ -171,7 +172,7 @@ def get_system_health():
         "sar_telemetry": "SYNCED",
         "stac_catalog": "OFFLINE_CACHE_ACTIVE",
         "dem_routing_engine": "D8_MANNING_ONLINE",
-        "target_basin": "Teesta River Basin - Sikkim Himalayas",
-        "monitored_region_bounds": [[88.1, 27.1], [88.7, 28.2]],
+        "target_basin": "Bernese & Valais Alps — Canton of Bern & Valais, Switzerland",
+        "monitored_region_bounds": [[7.1, 45.8], [8.3, 46.6]],
         "all_systems": "NOMINAL"
     }

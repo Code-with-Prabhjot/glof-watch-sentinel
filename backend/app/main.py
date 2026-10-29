@@ -1,5 +1,5 @@
 """
-GLOF Watch: Himalayan Glacial Lake Sentinel
+GLOF Watch: European Alps Glacial Lake Sentinel
 FastAPI Main Application Entry Point
 """
 
@@ -8,8 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.endpoints import router as api_router
 
 app = FastAPI(
-    title="GLOF Watch: Himalayan Glacial Lake Sentinel API",
-    description="Multi-sensor satellite forensics and 3D topographic inundation modeling platform for Himalayan Glacial Lake Outburst Floods (Teesta River Basin / South Lhonak Lake).",
+    title="GLOF Watch: European Alps Glacial Lake Sentinel API",
+    description="Multi-sensor satellite forensics and 3D topographic inundation modeling platform for European Alps Glacial Lake Outburst Floods (Lake Faverges / Plaine Morte Glacier & Simmental Valley).",
     version="1.0.0"
 )
 
@@ -33,19 +33,19 @@ app.include_router(api_router)
 @app.get("/")
 def root():
     return {
-        "name": "GLOF Watch: Himalayan Glacial Lake Sentinel",
+        "name": "GLOF Watch: European Alps Glacial Lake Sentinel",
         "version": "1.0.0",
-        "target_basin": "Teesta River Basin - Sikkim Himalayas",
+        "target_basin": "Bernese & Valais Alps — Canton of Bern & Valais, Switzerland",
         "status": "ALL SYSTEMS NOMINAL / SAR TELEMETRY SYNCED",
         "docs_url": "/docs",
-        "monitored_lakes": ["South Lhonak", "Shako Cho", "Imja Tsho", "Thorthormi"]
+        "monitored_lakes": ["Lake Faverges", "Gornersee", "Lac du Giétro", "Märjelensee"]
     }
 
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy",
-        "system": "GLOF Watch Backend",
+        "system": "GLOF Watch Alpine Backend",
         "telemetry": "synced"
     }
 

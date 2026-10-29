@@ -1,0 +1,229 @@
+{
+  "type": "FeatureCollection",
+  "basin": "Simmental Valley Basin - Bernese Alps, Switzerland",
+  "metadata": {
+    "source_lake": "Lake Faverges (Lac des Faverges) - Plaine Morte Glacier",
+    "breach_elevation_m": 2750,
+    "total_corridor_length_km": 35.0,
+    "simulation_model": "D8 Kinematic Flow + Manning Hydrodynamic Breach Routing",
+    "manning_roughness_n": 0.045
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2018-baseline",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2018,
+        "area_sqkm": 0.85,
+        "label": "2018 Baseline Boundary"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [7.495, 46.378],
+            [7.502, 46.384],
+            [7.509, 46.386],
+            [7.512, 46.382],
+            [7.508, 46.376],
+            [7.500, 46.375],
+            [7.495, 46.378]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2018-pre",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2018,
+        "area_sqkm": 1.42,
+        "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [7.488, 46.375],
+            [7.496, 46.386],
+            [7.508, 46.390],
+            [7.518, 46.387],
+            [7.516, 46.377],
+            [7.506, 46.372],
+            [7.494, 46.371],
+            [7.488, 46.375]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2018-post",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2018,
+        "area_sqkm": 0.32,
+        "label": "July 2018 Post-Drainage Residual Basin"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [7.499, 46.379],
+            [7.503, 46.383],
+            [7.507, 46.382],
+            [7.506, 46.378],
+            [7.501, 46.377],
+            [7.499, 46.379]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake-boundary-2026-current",
+      "properties": {
+        "type": "lake_polygon",
+        "year": 2026,
+        "area_sqkm": 1.42,
+        "label": "2026 Current Monitored Extent"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [7.489, 46.375],
+            [7.497, 46.386],
+            [7.507, 46.389],
+            [7.517, 46.386],
+            [7.515, 46.377],
+            [7.505, 46.372],
+            [7.494, 46.372],
+            [7.489, 46.375]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "glacier-outflow-notch",
+      "properties": {
+        "type": "breach_point",
+        "name": "Plaine Morte Glacier Notch / Trüebbach Intake",
+        "elevation_m": 2750,
+        "breach_width_m": 42,
+        "breach_depth_m": 18,
+        "peak_discharge_m3s": 3850
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.508, 46.386]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "simmental-flood-path",
+      "properties": {
+        "type": "flowline",
+        "name": "Trüebbach Gorge to Simme River Flood Wave Path",
+        "avg_gradient_pct": 5.3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [7.508, 46.386],
+          [7.512, 46.395],
+          [7.514, 46.402],
+          [7.502, 46.418],
+          [7.484, 46.431],
+          [7.464, 46.442],
+          [7.451, 46.450],
+          [7.442, 46.458],
+          [7.435, 46.475],
+          [7.424, 46.495],
+          [7.412, 46.512],
+          [7.398, 46.535],
+          [7.382, 46.554]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-truebbach",
+      "properties": {
+        "type": "impact_checkpoint",
+        "station_id": "stn-2",
+        "name": "Trüebbach Gorge Outflow Choke",
+        "chainage_km": 3.8,
+        "elevation_m": 2180,
+        "arrival_time_min": 11.0,
+        "peak_depth_m": 14.2,
+        "velocity_ms": 13.8,
+        "threat_level": "Severe"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.514, 46.402]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-lenk-outskirts",
+      "properties": {
+        "type": "impact_checkpoint",
+        "station_id": "stn-3",
+        "name": "Lenk im Simmental Outskirts & Campsite",
+        "chainage_km": 9.2,
+        "elevation_m": 1120,
+        "arrival_time_min": 26.0,
+        "peak_depth_m": 6.8,
+        "velocity_ms": 9.4,
+        "threat_level": "High"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.464, 46.442]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-lenk-town",
+      "properties": {
+        "type": "impact_checkpoint",
+        "station_id": "stn-4",
+        "name": "Lenk Town Center & Simmenfälle Bridge",
+        "chainage_km": 14.5,
+        "elevation_m": 1068,
+        "arrival_time_min": 42.0,
+        "peak_depth_m": 4.1,
+        "velocity_ms": 6.8,
+        "threat_level": "Moderate"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.442, 46.458]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "checkpoint-st-stephan",
+      "properties": {
+        "type": "impact_checkpoint",
+        "station_id": "stn-5",
+        "name": "St. Stephan Valley Basin",
+        "chainage_km": 24.1,
+        "elevation_m": 880,
+        "arrival_time_min": 71.0,
+        "peak_depth_m": 2.8,
+        "velocity_ms": 4.9,
+        "threat_level": "Elevated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.412, 46.512]
+      }
+    }
+  ]
+}
