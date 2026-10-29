@@ -8,10 +8,7 @@ import {
   Activity, 
   MapPin, 
   Cpu, 
-  ExternalLink,
-  GraduationCap,
-  Calendar,
-  AlertTriangle
+  GraduationCap
 } from 'lucide-react';
 
 interface LandingPageProps {
@@ -31,12 +28,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
         {/* Title */}
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#2D2A26] leading-[1.15]">
-          GLOF Watch: <span className="text-[#D96B43]">Himalayan Glacial Lake Sentinel</span>
+          GLOF Watch: <span className="text-[#D96B43]">European Alps Glacial Lake Sentinel</span>
         </h1>
 
         {/* Subtitle */}
-        <p className="text-base sm:text-lg text-[#6B665E] max-w-2xl mx-auto leading-relaxed">
-          Autonomous multi-sensor satellite forensics (Sentinel-1 SAR + Sentinel-2) and 3D topographic inundation modeling calibrated to the October 2023 South Lhonak Lake breach and Teesta River Basin.
+        <p className="text-base sm:text-lg text-[#6B665E] max-w-3xl mx-auto leading-relaxed">
+          Autonomous multi-sensor satellite forensics (Sentinel-1 SAR + Sentinel-2) and 3D topographic inundation modeling calibrated to Lake Faverges on the Plaine Morte Glacier and the downstream Simmental Valley.
         </p>
 
         {/* Action CTAs */}
@@ -64,27 +61,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="warm-card rounded-xl p-6 transition-all hover:border-[#D96B43]/40">
           <div className="flex items-center justify-between text-xs font-mono text-[#6B665E] mb-3">
-            <span>HIGH-RISK BASINS</span>
+            <span>MONITORED ALPINE BASINS</span>
             <MapPin className="w-4 h-4 text-[#D96B43]" />
           </div>
           <div className="text-3xl font-bold text-[#2D2A26]">
             4 <span className="text-sm font-normal text-[#6B665E]">Basins</span>
           </div>
           <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">
-            South Lhonak, Shako Cho, Imja Tsho, and Thorthormi monitored.
+            Lake Faverges, Gornersee, Lac du Giétro, and Märjelensee monitored.
           </p>
         </div>
 
         <div className="warm-card rounded-xl p-6 transition-all hover:border-[#D96B43]/40">
           <div className="flex items-center justify-between text-xs font-mono text-[#6B665E] mb-3">
-            <span>CORRIDOR LENGTH</span>
+            <span>MONITORED CORRIDOR</span>
             <Waves className="w-4 h-4 text-[#2563EB]" />
           </div>
           <div className="text-3xl font-bold text-[#2D2A26]">
-            156 <span className="text-sm font-normal text-[#6B665E]">km</span>
+            35 <span className="text-sm font-normal text-[#6B665E]">km</span>
           </div>
           <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">
-            Teesta valley routing from 5,200m notch down to Rangpo border.
+            Simme River routing from 2,750m glacier notch down to St. Stephan.
           </p>
         </div>
 
@@ -103,14 +100,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
         <div className="warm-card rounded-xl p-6 transition-all hover:border-[#D96B43]/40">
           <div className="flex items-center justify-between text-xs font-mono text-[#6B665E] mb-3">
-            <span>HISTORICAL SURGE</span>
+            <span>EMPIRICAL CALIBRATION</span>
             <Activity className="w-4 h-4 text-[#DC2626]" />
           </div>
           <div className="text-3xl font-bold text-[#DC2626]">
-            44.8 <span className="text-sm font-normal text-[#6B665E]">MCM</span>
+            FOEN <span className="text-sm font-normal text-[#6B665E]">Ground Truth</span>
           </div>
           <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">
-            Oct 2023 breach volume released into Chungthang in 22 mins.
+            Calibrated against Lenk hydrometric station discharge records.
           </p>
         </div>
       </section>
@@ -135,7 +132,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 All-Weather SAR Radar Forensics
               </h3>
               <p className="text-xs text-[#6B665E] leading-relaxed">
-                Penetrates persistent Himalayan monsoonal cloud decks using Sentinel-1 C-Band synthetic aperture radar (5.405 GHz). Deterministic Otsu thresholding extracts specular calm water where backscatter is &lt; -18.4 dB, cross-validated with optical Sentinel-2 MNDWI.
+                Penetrates persistent Alpine cloud and snow decks using Sentinel-1 C-Band synthetic aperture radar (5.405 GHz). Deterministic Otsu thresholding extracts specular calm water where backscatter is &lt; -17.8 dB, cross-validated with optical Sentinel-2 MNDWI.
               </p>
             </div>
             <div className="pt-2 border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#D96B43] font-medium">
@@ -159,11 +156,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 3D Topographic Cirque Mesh
               </h3>
               <p className="text-xs text-[#6B665E] leading-relaxed">
-                Visualizes high-altitude terminal moraine relief and lateral amphitheater geometry. Interactive multi-year time-slider (2018–2026) models dynamic lake boundary expansion, pre-breach volume swelling, and catastrophic drainage.
+                Visualizes high-altitude Plaine Morte glacial plateau relief (2,750m AMSL) and Trüebbach headwall geometry. Interactive multi-year time-slider (2018–2026) models dynamic lake boundary expansion, pre-drainage volume swelling, and subglacial drainage.
               </p>
             </div>
             <div className="pt-2 border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#2563EB] font-medium">
-              <span>5,200m Elevation Model</span>
+              <span>2,750m Elevation Model</span>
               <button 
                 onClick={() => onNavigate('explorer')}
                 className="hover:underline flex items-center gap-1 cursor-pointer"
@@ -183,7 +180,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 Downstream Manning Inundation
               </h3>
               <p className="text-xs text-[#6B665E] leading-relaxed">
-                Solves open-channel Manning flow equations <code>v = (1/n) · R^(2/3) · S^(1/2)</code> down the Teesta gorge. Accurately predicts flood wave crest velocities and arrival times at Chungthang Dam (22m), Dikchu (58m), Singtam (94m), and Rangpo (118m).
+                Solves open-channel Manning flow equations <code>v = (1/n) · R^(2/3) · S^(1/2)</code> down the Trüebbach gorge. Accurately predicts flood wave crest velocities and arrival times at Trüebbach Choke (11m), Lenk Outskirts (26m), Lenk Town Center (42m), and St. Stephan (71m).
               </p>
             </div>
             <div className="pt-2 border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#DC2626] font-medium">
@@ -199,21 +196,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 4. Case Study Callout Box (South Lhonak Breach Calibration) */}
+      {/* 4. Case Study Callout Box (Lake Faverges Drainage Benchmark) */}
       <section className="warm-card rounded-xl p-6 border-l-4 border-l-[#D96B43] bg-gradient-to-r from-white via-white to-[#FAF6F2]">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA]">
-                HISTORICAL BENCHMARK: OCT 3–4, 2023
+                HISTORICAL BENCHMARK: JULY 2018
               </span>
-              <span className="text-xs text-[#6B665E] font-mono">Teesta River Basin Flash Flood</span>
+              <span className="text-xs text-[#6B665E] font-mono">Plaine Morte Glacier / Simmental Valley</span>
             </div>
             <h3 className="text-lg font-bold text-[#2D2A26]">
-              Ground-Truth Forensic Verification on South Lhonak Lake
+              Ground-Truth Forensic Verification on Lake Faverges
             </h3>
             <p className="text-xs text-[#6B665E] max-w-3xl leading-relaxed">
-              An ice-rock avalanche into South Lhonak triggered the breach of its moraine dam. The 1,200 MW Chungthang Dam was swept away in 22 minutes. GLOF Watch demonstrates deterministic hazard detection and early warning propagation for this exact incident.
+              In late July 2018, Lake Faverges on the Plaine Morte glacier reached critical hydrostatic pressure, lifted its ice floor, and drained over 2.0 million cubic meters of meltwater into the Trüebbach Gorge within hours, inundating Lenk im Simmental. GLOF Watch demonstrates deterministic hazard detection and early warning propagation for this exact Swiss benchmark.
             </p>
           </div>
 
@@ -221,7 +218,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('simulator')}
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#D96B43] hover:bg-[#C45A32] text-white font-medium text-xs whitespace-nowrap transition-colors cursor-pointer"
           >
-            <span>Simulate Oct 2023 Breach</span>
+            <span>Simulate July 2018 Breach</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -236,7 +233,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
           RV College of Engineering (RVCE), Bengaluru • Experiential Learning Capstone 2026
         </div>
         <div className="text-[11px] text-[#9E988F] pt-1">
-          Ground-truth telemetry referenced from Copernicus Sentinel Open Access Hub, ISRO NRSC Glacial Reports, and CWC Hydrological Bulletins.
+          Ground-truth telemetry referenced from Swiss Federal Office for the Environment (FOEN / BAFU), GLAMOS (Glacier Monitoring Switzerland), and Copernicus Sentinel Data Space.
         </div>
       </footer>
     </div>

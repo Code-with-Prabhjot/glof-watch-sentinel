@@ -21,7 +21,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   lake,
   onOpenAlertModal
 }) => {
-  const [volumeMcm, setVolumeMcm] = useState<number>(48.0);
+  const [volumeMcm, setVolumeMcm] = useState<number>(38.5);
   const [manningN, setManningN] = useState<number>(0.045);
   const [simData, setSimData] = useState<FloodSimulationResponse | null>(null);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
@@ -50,11 +50,11 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
     if (isSimulating) {
       animId = setInterval(() => {
         setCurrentSimTimeMin((prev) => {
-          if (prev >= 130) {
+          if (prev >= 85) {
             setIsSimulating(false);
-            return 130;
+            return 85;
           }
-          return prev + 1.5;
+          return prev + 1.0;
         });
       }, 100);
     }
@@ -93,10 +93,10 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
                 </span>
               </div>
               <h2 className="text-xl font-bold text-[#2D2A26] mt-1">
-                Downstream Wave Inundation & Civil Evacuation Simulator
+                Simmental Valley Wave Inundation & Civil Defense Simulator
               </h2>
               <p className="text-xs text-[#6B665E] font-mono mt-0.5 max-w-3xl leading-relaxed">
-                Simulates catastrophic breach pulse from <strong className="text-[#2D2A26]">{lake.name} (5,200m)</strong> descending through the Teesta River gorge. Tracks kinematic wave crest, stage depth, and arrival windows at Chungthang Dam, Dikchu, Singtam, and Rangpo.
+                Simulates catastrophic breach pulse from <strong className="text-[#2D2A26]">{lake.name} (2,750m AMSL)</strong> on Plaine Morte Glacier descending through the Trüebbach Gorge into the Simme River Valley. Tracks kinematic wave crest, stage depth, and arrival windows at Trüebbach Outflow Choke, Lenk Campsite, Lenk Town Center, and St. Stephan.
               </p>
             </div>
           </div>
@@ -133,28 +133,28 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
               <span>Elapsed Breach Time: <strong className="text-[#D96B43]">{Math.round(currentSimTimeMin)} minutes</strong></span>
             </span>
             <span className="text-[#D97706] font-medium">
-              {currentSimTimeMin >= 118 ? 'Wave Inundating Rangpo Border Hub' :
-               currentSimTimeMin >= 94 ? 'Wave Passing Singtam Town' :
-               currentSimTimeMin >= 58 ? 'Wave Passing Dikchu Settlement' :
-               currentSimTimeMin >= 22 ? 'BREACH WAVE OVERTOPPING CHUNGTHANG DAM' :
-               'Torrent Rushing Through Upper Lhonak Canyon'}
+              {currentSimTimeMin >= 71 ? 'Wave Inundating St. Stephan Valley Basin' :
+               currentSimTimeMin >= 42 ? 'Wave Passing Lenk Town Center & Simmenfälle Bridge' :
+               currentSimTimeMin >= 26 ? 'Wave Reaching Lenk Outskirts & Campsite' :
+               currentSimTimeMin >= 11 ? 'BREACH TORRENT INUNDATING TRÜEBBACH GORGE CHOKE' :
+               'Torrent Rushing Down Trüebbach Headwall Gorge'}
             </span>
           </div>
 
           <div className="w-full bg-[#E5E0D8] rounded-full h-3 overflow-hidden p-0.5 relative">
             <div 
               className="bg-gradient-to-r from-[#D96B43] via-[#D97706] to-[#2563EB] h-full rounded-full transition-all duration-150"
-              style={{ width: `${Math.min(100, (currentSimTimeMin / 125) * 100)}%` }}
+              style={{ width: `${Math.min(100, (currentSimTimeMin / 80) * 100)}%` }}
             />
           </div>
 
           {/* Key milestone ticks */}
           <div className="flex justify-between text-[11px] font-mono text-[#6B665E] mt-2 px-1">
             <span>Breach (0m)</span>
-            <span className={currentSimTimeMin >= 22 ? 'text-[#DC2626] font-bold' : ''}>Chungthang (22m)</span>
-            <span className={currentSimTimeMin >= 58 ? 'text-[#DC2626] font-bold' : ''}>Dikchu (58m)</span>
-            <span className={currentSimTimeMin >= 94 ? 'text-[#D97706] font-bold' : ''}>Singtam (94m)</span>
-            <span className={currentSimTimeMin >= 118 ? 'text-[#2563EB] font-bold' : ''}>Rangpo (118m)</span>
+            <span className={currentSimTimeMin >= 11 ? 'text-[#DC2626] font-bold' : ''}>Trüebbach Choke (11m)</span>
+            <span className={currentSimTimeMin >= 26 ? 'text-[#DC2626] font-bold' : ''}>Lenk Campsite (26m)</span>
+            <span className={currentSimTimeMin >= 42 ? 'text-[#D97706] font-bold' : ''}>Lenk Town (42m)</span>
+            <span className={currentSimTimeMin >= 71 ? 'text-[#2563EB] font-bold' : ''}>St. Stephan (71m)</span>
           </div>
         </div>
       </div>
@@ -181,17 +181,17 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             </div>
             <input
               type="range"
-              min={10}
-              max={90}
-              step={1}
+              min={5}
+              max={50}
+              step={0.5}
               value={volumeMcm}
               onChange={(e) => setVolumeMcm(parseFloat(e.target.value))}
               className="w-full h-2 bg-[#E5E0D8] rounded-lg appearance-none cursor-pointer accent-[#D96B43]"
             />
             <div className="flex justify-between text-[10px] font-mono text-[#6B665E]">
-              <span>10 MCM</span>
-              <span>48 MCM (Oct 2023)</span>
-              <span>90 MCM</span>
+              <span>5.0 MCM</span>
+              <span>38.5 MCM (Baseline)</span>
+              <span>50.0 MCM</span>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             </div>
             <input
               type="range"
-              min={0.030}
+              min={0.025}
               max={0.070}
               step={0.005}
               value={manningN}
@@ -211,9 +211,9 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
               className="w-full h-2 bg-[#E5E0D8] rounded-lg appearance-none cursor-pointer accent-[#D97706]"
             />
             <div className="flex justify-between text-[10px] font-mono text-[#6B665E]">
-              <span>0.030 (Smoother Rock)</span>
+              <span>0.025 (Smooth Riverbed)</span>
               <span>0.045 (Boulder Gorge)</span>
-              <span>0.070</span>
+              <span>0.070 (Debris Torrent)</span>
             </div>
           </div>
 
@@ -223,15 +223,15 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] space-y-1.5 text-[11px]">
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Initial Peak Discharge:</span>
-                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s || 7850} m³/s</span>
+                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s || 3850} m³/s</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B665E]">Corridor Fall (Drop):</span>
-                <span className="text-[#2563EB] font-bold">4,900 meters</span>
+                <span className="text-[#6B665E]">Corridor Elevation Drop:</span>
+                <span className="text-[#2563EB] font-bold">1,870 meters</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Average Wave Velocity:</span>
-                <span className="text-[#D97706] font-bold">12.8 m/s (~46 km/h)</span>
+                <span className="text-[#D97706] font-bold">10.6 m/s (~38 km/h)</span>
               </div>
             </div>
           </div>
@@ -252,7 +252,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <div>
               <h3 className="text-sm font-bold text-[#2D2A26] flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#D96B43]" />
-                <span>Downstream Impact Checkpoints (Teesta Valley Corridor)</span>
+                <span>Downstream Impact Checkpoints (Simmental Valley Corridor)</span>
               </h3>
               <p className="text-xs text-[#6B665E] font-mono mt-0.5">
                 Wave arrival times, stage depth, and civil defense priority

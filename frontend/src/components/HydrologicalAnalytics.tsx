@@ -52,15 +52,15 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
   // Radar chart data for composite hazard breakdown
   const radarData = useMemo(() => {
     const raw = lake.risk_assessment?.normalized_components || {
-      expansion_velocity_score: 85.0,
-      dam_slope_score: 79.2,
-      proximity_penalty_score: 95.0,
-      lake_volume_score: 58.4
+      expansion_velocity_score: 83.9,
+      dam_slope_score: 45.6,
+      proximity_penalty_score: 98.2,
+      lake_volume_score: 35.0
     };
 
     return [
       { subject: 'Expansion Velocity (dA/dt)', score: raw.expansion_velocity_score, fullMark: 100 },
-      { subject: 'Moraine Dam Slope (α_dam)', score: raw.dam_slope_score, fullMark: 100 },
+      { subject: 'Dam Slope (α_dam)', score: raw.dam_slope_score, fullMark: 100 },
       { subject: 'Settlement Proximity (1/D)', score: raw.proximity_penalty_score, fullMark: 100 },
       { subject: 'Lake Impounded Volume (V)', score: raw.lake_volume_score, fullMark: 100 },
     ];
@@ -97,7 +97,7 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
             <span className="text-[#D96B43] font-bold">{timeline.length} Observations</span>
           </div>
           <div className="px-3 py-1.5 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#DC2626] text-xs font-mono font-bold">
-            BREACH YEAR: 2023
+            HISTORICAL BENCHMARK: 2018
           </div>
         </div>
       </div>
@@ -111,7 +111,7 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
               <span>Surface Area & Volume Expansion Trajectory (2018–2026)</span>
             </h3>
             <p className="text-xs text-[#6B665E] font-mono mt-0.5">
-              Highlighting the sudden pre-breach volume spike in South Lhonak and October 2023 moraine drainage
+              Highlighting the rapid summer melt expansion in Lake Faverges and July 2018 subglacial drainage
             </p>
           </div>
           <div className="flex items-center gap-4 text-xs font-mono">
@@ -142,12 +142,12 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
               <CartesianGrid strokeDasharray="3 3" stroke="#F0ECE1" />
               <XAxis dataKey="year" stroke="#9E988F" tick={{ fill: '#6B665E', fontSize: 11, fontFamily: 'monospace' }} />
               <YAxis yAxisId="left" stroke="#D96B43" tick={{ fill: '#D96B43', fontSize: 11, fontFamily: 'monospace' }} domain={[0, 2.0]} label={{ value: 'Area (km²)', angle: -90, position: 'insideLeft', fill: '#D96B43', fontSize: 10 }} />
-              <YAxis yAxisId="right" orientation="right" stroke="#2563EB" tick={{ fill: '#2563EB', fontSize: 11, fontFamily: 'monospace' }} domain={[0, 80]} label={{ value: 'Volume (MCM)', angle: 90, position: 'insideRight', fill: '#2563EB', fontSize: 10 }} />
+              <YAxis yAxisId="right" orientation="right" stroke="#2563EB" tick={{ fill: '#2563EB', fontSize: 11, fontFamily: 'monospace' }} domain={[0, 60]} label={{ value: 'Volume (MCM)', angle: 90, position: 'insideRight', fill: '#2563EB', fontSize: 10 }} />
               <Tooltip 
                 contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E5E0D8', borderRadius: '10px', fontSize: '12px', fontFamily: 'monospace', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}
                 formatter={(value: any, name: any) => [value, name === 'surface_area' ? 'Surface Area (km²)' : 'Volume (MCM)']}
               />
-              <ReferenceLine x="2023" stroke="#DC2626" strokeWidth={2} strokeDasharray="4 4" label={{ value: 'OCT 2023 BREACH', fill: '#DC2626', fontSize: 10, position: 'top' }} />
+              <ReferenceLine x="2018" stroke="#DC2626" strokeWidth={2} strokeDasharray="4 4" label={{ value: 'JULY 2018 GLOF', fill: '#DC2626', fontSize: 10, position: 'top' }} />
               <Area yAxisId="left" type="monotone" dataKey="surface_area" stroke="#D96B43" strokeWidth={2.5} fillOpacity={1} fill="url(#areaGradient)" />
               <Area yAxisId="right" type="monotone" dataKey="volume" stroke="#2563EB" strokeWidth={2} fillOpacity={1} fill="url(#volGradient)" />
             </AreaChart>
@@ -210,7 +210,7 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
                 <span>Deterministic Otsu Radar Thresholding</span>
               </h3>
               <p className="text-xs text-[#6B665E] font-mono mt-0.5">
-                Sentinel-1 Backscatter showing calm specular water &lt; -18 dB
+                Sentinel-1 Backscatter showing calm specular water &lt; -17.8 dB
               </p>
             </div>
             <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#D1FAE5] text-[#059669] border border-[#A7F3D0] font-medium">
@@ -237,13 +237,13 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
           <div className="grid grid-cols-2 gap-2.5 mt-2 pt-3 border-t border-[#E5E0D8] text-xs font-mono">
             <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E5E0D8]">
               <span className="text-[#2563EB] font-medium">Calm Water Signature</span>
-              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: -22.6 dB</div>
+              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: -22.6 dB (&lt; -17.8 dB)</div>
               <div className="text-[10px] text-[#6B665E]">Specular microwave reflection</div>
             </div>
             <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E5E0D8]">
-              <span className="text-[#6B665E] font-medium">Moraine / Ice Terminus</span>
-              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: -9.3 dB</div>
-              <div className="text-[10px] text-[#6B665E]">Rough volume scattering</div>
+              <span className="text-[#6B665E] font-medium">Crystalline Ice / Moraine</span>
+              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: -9.3 dB (&gt; -9.5 dB)</div>
+              <div className="text-[10px] text-[#6B665E]">Rough diffuse volume scattering</div>
             </div>
           </div>
         </div>
@@ -260,21 +260,21 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
           <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
             <div className="text-[#D96B43] font-bold text-sm mb-1">1. SAR Radar Thresholding</div>
             <p className="text-[#6B665E] text-[11px] leading-relaxed">
-              Sentinel-1 dual-polarization (VV/VH) microwaves penetrate monsoon clouds. Deterministic Otsu thresholding maximizes variance between specular water (&lt; -18 dB) and high-roughness moraines (&gt; -12 dB).
+              Sentinel-1 dual-polarization (VV/VH) microwaves penetrate cloud decks and precipitation. Deterministic Otsu thresholding maximizes variance between specular water (&lt; -17.8 dB) and high-roughness glacier ice and moraines (&gt; -9.5 dB).
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
             <div className="text-[#2563EB] font-bold text-sm mb-1">2. Optical MNDWI Validation</div>
             <p className="text-[#6B665E] text-[11px] leading-relaxed">
-              Modified Normalized Difference Water Index utilizes Sentinel-2 Green (B3, 560nm) and SWIR-1 (B11, 1610nm). High green reflectance and total SWIR absorption provides an independent 94.1% IoU cross-check.
+              Modified Normalized Difference Water Index utilizes Sentinel-2 Green (B3, 560nm) and SWIR-1 (B11, 1610nm). High green reflectance and total SWIR absorption provides an independent 94.1% IoU cross-check during cloudless passes.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
             <div className="text-[#DC2626] font-bold text-sm mb-1">3. Manning Flow Routing</div>
             <p className="text-[#6B665E] text-[11px] leading-relaxed">
-              D8 steepest descent extracts the continuous breach gulley. Downstream velocity is computed via Manning's formula: <span className="text-[#D96B43] font-bold">v = (1/n) · R^(2/3) · S^(1/2)</span>, solving normal depth and arrival times.
+              D8 steepest descent extracts the continuous breach gorge. Downstream velocity is computed via Manning's formula: <span className="text-[#D96B43] font-bold">v = (1/n) · R^(2/3) · S^(1/2)</span>, solving normal depth and arrival times through the Trüebbach Gorge into Lenk.
             </p>
           </div>
         </div>

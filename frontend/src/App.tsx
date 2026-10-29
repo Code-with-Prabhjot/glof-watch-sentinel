@@ -12,7 +12,7 @@ import { Radio, ShieldCheck } from 'lucide-react';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>('landing');
-  const [selectedBasin, setSelectedBasin] = useState<string>("Teesta River Basin - Sikkim Himalayas");
+  const [selectedBasin, setSelectedBasin] = useState<string>("Bernese & Valais Alps — Swiss Alps");
   const [lakes, setLakes] = useState<LakeInfo[]>([]);
   const [selectedLake, setSelectedLake] = useState<LakeInfo | null>(null);
   const [timeline, setTimeline] = useState<TimelineEntry[]>([]);
@@ -28,8 +28,8 @@ export function App() {
       const lakesData = await fetchLakes();
       if (isMounted && lakesData.length > 0) {
         setLakes(lakesData);
-        // Default to South Lhonak Lake (primary focus)
-        const defaultLake = lakesData.find(l => l.id === 'south-lhonak') || lakesData[0];
+        // Default to Lake Faverges (primary focus)
+        const defaultLake = lakesData.find(l => l.id === 'lake-faverges') || lakesData[0];
         setSelectedLake(defaultLake);
       }
       if (isMounted) setLoading(false);
@@ -147,9 +147,9 @@ export function App() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#059669]" />
-            <span className="font-semibold text-[#2D2A26]">GLOF Watch: Himalayan Glacial Lake Sentinel</span>
+            <span className="font-semibold text-[#2D2A26]">GLOF Watch: European Alps Glacial Lake Sentinel</span>
             <span className="text-[#D5CEC4]">|</span>
-            <span className="text-[#D96B43]">Teesta River Basin Forensic Deployment</span>
+            <span className="text-[#D96B43]">Bernese & Valais Alps Forensic Deployment</span>
           </div>
 
           <div className="flex items-center gap-4 text-[11px]">
@@ -159,7 +159,7 @@ export function App() {
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D96B43]" />
-              Otsu &lt; -18 dB Calibrated
+              Otsu &lt; -17.8 dB Calibrated
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />

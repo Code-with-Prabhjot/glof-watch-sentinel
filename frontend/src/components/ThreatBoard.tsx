@@ -60,12 +60,12 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* 1. Four KPI Summary Cards at Top (Generous p-6 padding) */}
+      {/* 1. Four KPI Summary Cards at Top */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1 */}
         <div className="warm-card rounded-xl p-6 transition-all hover:border-[#D96B43]/50">
           <div className="flex items-center justify-between text-[#6B665E] mb-2 text-xs font-mono">
-            <span>MONITORED GLACIAL LAKES</span>
+            <span>MONITORED ALPINE LAKES</span>
             <Compass className="w-4 h-4 text-[#D96B43]" />
           </div>
           <div className="text-3xl font-bold text-[#2D2A26] font-mono tracking-tight">
@@ -73,7 +73,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
           </div>
           <div className="mt-2 text-[11px] font-mono text-[#D96B43] flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#D96B43]" />
-            <span>Sikkim, Khumbu & Lunana Sectors</span>
+            <span>Bernese, Valais & Aletsch Sectors</span>
           </div>
         </div>
 
@@ -88,7 +88,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
           </div>
           <div className="mt-2 text-[11px] font-mono text-[#DC2626] flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
-            <span>Moraine Slope &gt; 18° + Near Towns</span>
+            <span>Dam Slope &gt; 16° + Near Settlements</span>
           </div>
         </div>
 
@@ -103,7 +103,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
           </div>
           <div className="mt-2 text-[11px] font-mono text-[#059669] flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-            <span>290.9M m³ Hydrostatic Potential</span>
+            <span>Hydrostatic Alpine Reservoir Head</span>
           </div>
         </div>
 
@@ -114,16 +114,16 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
             <TrendingUp className="w-4 h-4 text-[#D97706]" />
           </div>
           <div className="text-xl font-bold text-[#2D2A26] font-mono tracking-tight truncate">
-            {fastestLake?.name || "South Lhonak"}
+            {fastestLake?.name || "Lake Faverges"}
           </div>
           <div className="mt-2 text-[11px] font-mono text-[#D97706] flex items-center gap-1.5">
             <span className="font-bold">+{fastestLake?.growth_rate_pct.toFixed(1)}%</span>
-            <span className="text-[#6B665E]">Annual Growth Rate</span>
+            <span className="text-[#6B665E]">Expansion Velocity</span>
           </div>
         </div>
       </div>
 
-      {/* 2. Priority Incident Callout (South Lhonak Calibration) */}
+      {/* 2. Priority Incident Callout (Plaine Morte / Lake Faverges Calibration) */}
       <div className="warm-card rounded-xl p-5 border-l-4 border-l-[#DC2626] bg-[#FFFBFB] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="p-2.5 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#DC2626] mt-0.5">
@@ -132,27 +132,27 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-[#2D2A26] font-bold text-sm md:text-base">
-                ACTIVE SURVEILLANCE PRIORITY: SOUTH LHONAK LAKE (OCT 2023 BREACH BENCHMARK)
+                ACTIVE SURVEILLANCE PRIORITY: PLAINE MORTE / LAKE FAVERGES CIRQUE (SWITZERLAND)
               </h2>
               <span className="text-[10px] font-mono bg-[#DC2626] text-white font-bold px-1.5 py-0.5 rounded">
                 CALIBRATED
               </span>
             </div>
             <p className="text-[#6B665E] text-xs mt-1 leading-relaxed max-w-3xl">
-              Moraine dam breach released ~44.8 MCM flood wave down the Teesta gorge in under 3 hours, destroying the Chungthang Hydro Dam (68 km downstream in 22 mins). Active Sentinel-1 SAR telemetry tracks remnant basin deformation.
+              Subglacial lake drainage released &gt;2.0 MCM flood wave down the Trüebbach Gorge in under 4 hours, flooding Lenk im Simmental (9.2 km downstream in 26 mins). Active Sentinel-1 SAR telemetry tracks glacier basin re-expansion and artificial relief trench efficiency.
             </p>
           </div>
         </div>
 
         <button
           onClick={() => {
-            const southLhonak = lakes.find(l => l.id === 'south-lhonak') || lakes[0];
-            if (southLhonak) onNavigateToSimulator(southLhonak);
+            const faverges = lakes.find(l => l.id === 'lake-faverges') || lakes[0];
+            if (faverges) onNavigateToSimulator(faverges);
           }}
           className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D96B43] hover:bg-[#C45A32] text-white font-medium text-xs whitespace-nowrap shadow-sm transition-all cursor-pointer"
         >
           <Waves className="w-4 h-4" />
-          <span>Launch Teesta Sim</span>
+          <span>Launch Simmental Sim</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -163,14 +163,14 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
           <div>
             <h3 className="text-base font-bold text-[#2D2A26] flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-[#D96B43]" />
-              <span>Himalayan Glacial Lake Threat Matrix</span>
+              <span>European Alps Glacial Lake Threat Matrix</span>
             </h3>
             <p className="text-xs text-[#6B665E] font-mono mt-0.5">
               Ranked multi-sensor composite hazard evaluation (R_GLOF = w1·dA/dt + w2·α_dam + w3·(1/D) + w4·V_lake)
             </p>
           </div>
           <div className="text-xs font-mono text-[#059669] bg-[#D1FAE5] px-2.5 py-1 rounded-md border border-[#A7F3D0]">
-            TELEMETRY REFRESHED
+            FOEN TELEMETRY REFRESHED
           </div>
         </div>
 
@@ -210,7 +210,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
                         }`} />
                         <div>
                           <div className="font-semibold text-[#2D2A26]">{lake.name}</div>
-                          <div className="text-[10px] text-[#6B665E] font-normal">{lake.region} • {lake.elevation_m}m</div>
+                          <div className="text-[10px] text-[#6B665E] font-normal">{lake.region} • {lake.elevation_m}m AMSL</div>
                         </div>
                       </div>
                     </td>
@@ -322,7 +322,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs font-mono">
             <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
-              <div className="text-[#6B665E]">Moraine Dam Geomorphology</div>
+              <div className="text-[#6B665E]">Glacial Dam Geomorphology</div>
               <div className="text-[#2D2A26] font-bold mt-1 text-sm">{selectedLake.dam_type}</div>
               <div className="text-[#6B665E] mt-1">Slope Angle: <span className="text-[#D97706] font-medium">{selectedLake.dam_slope_deg}°</span></div>
               <div className="text-[#6B665E]">Terminus Elevation: <span className="text-[#2D2A26] font-medium">{selectedLake.elevation_m}m AMSL</span></div>
@@ -339,7 +339,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
               <div className="text-[#6B665E]">Downstream Risk Corridor</div>
               <div className="text-[#DC2626] font-bold mt-1 text-sm">{selectedLake.nearest_settlement}</div>
               <div className="text-[#6B665E] mt-1">Valley Distance: <span className="text-[#2D2A26] font-medium">{selectedLake.distance_to_settlement_km} km</span></div>
-              <div className="text-[#6B665E]">Recorded Breach: <span className="text-[#2D2A26] font-medium">{selectedLake.historical_breach || 'None Recorded'}</span></div>
+              <div className="text-[#6B665E]">Recorded Drainage: <span className="text-[#2D2A26] font-medium">{selectedLake.historical_breach || 'None Recorded'}</span></div>
             </div>
           </div>
 

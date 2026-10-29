@@ -39,9 +39,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const basins = [
-    "Teesta River Basin - Sikkim Himalayas",
-    "Dudh Koshi Basin - Khumbu Nepal",
-    "Pho Chhu Basin - Lunana Bhutan"
+    "Bernese & Valais Alps — Swiss Alps",
+    "Simmental Valley / Plaine Morte",
+    "Mattertal Valley / Gorner Glacier"
   ];
 
   const navItems = [
@@ -68,31 +68,31 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-bold tracking-tight text-[#2D2A26] text-base">
-                  GLOF WATCH
+                  ALPS-SENTINEL
                 </span>
                 <span className="text-[#D96B43] font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FBF2ED] border border-[#F4D3C5]">
-                  SENTINEL
+                  SWISS ALPS
                 </span>
               </div>
               <p className="text-[11px] text-[#6B665E] font-mono tracking-tight flex items-center gap-1.5">
-                <span>Himalayan Glacial Lake Forensics</span>
+                <span>Alpine Glacial Lake Forensics</span>
                 <span className="text-[#D96B43]">•</span>
-                <span className="text-[#059669] font-medium">SAR RADAR SYNCED</span>
+                <span className="text-[#059669] font-medium">ESA SAR C-BAND SYNCED</span>
               </p>
             </div>
           </button>
         </div>
 
-        {/* Telemetry Status, Basin Selector & Emergency Dispatch */}
+        {/* Telemetry Status, Catchment Selector & Emergency Dispatch */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Target Basin Selector */}
+          {/* Catchment Selector */}
           <div className="relative group">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FBF9F6] border border-[#E5E0D8] hover:border-[#D96B43]/50 transition-colors cursor-pointer text-xs font-mono text-[#2D2A26]">
               <Satellite className="w-3.5 h-3.5 text-[#D96B43]" />
               <span className="max-w-[200px] sm:max-w-none truncate">{selectedBasin}</span>
               <ChevronDown className="w-3.5 h-3.5 text-[#6B665E]" />
             </div>
-            <div className="absolute right-0 mt-1 w-72 hidden group-hover:block bg-white border border-[#E5E0D8] rounded-xl shadow-lg p-1.5 z-50 text-xs">
+            <div className="absolute right-0 mt-1 w-80 hidden group-hover:block bg-white border border-[#E5E0D8] rounded-xl shadow-lg p-1.5 z-50 text-xs">
               {basins.map((b) => (
                 <button
                   key={b}
@@ -120,13 +120,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             {timeStr}
           </div>
 
-          {/* Emergency Alert Button */}
+          {/* FOEN Breach Protocol Action Button */}
           <button
             onClick={onOpenAlertModal}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FEE2E2] hover:bg-[#FECDCD] border border-[#FECACA] text-[#DC2626] font-mono text-xs font-semibold transition-all cursor-pointer shadow-sm"
           >
             <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626]" />
-            <span>BREACH DISPATCH</span>
+            <span>FOEN BREACH PROTOCOL</span>
           </button>
         </div>
       </div>
