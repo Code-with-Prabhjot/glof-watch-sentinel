@@ -4,7 +4,10 @@
     "name": "Lake Faverges (Lac des Faverges)",
     "basin": "Simmental Valley Basin",
     "region": "Bernese & Valais Alps, Switzerland",
-    "coordinates": [7.502, 46.381],
+    "coordinates": [
+      7.502,
+      46.381
+    ],
     "elevation_m": 2750,
     "current_area_sqkm": 1.42,
     "initial_area_2018_sqkm": 0.85,
@@ -14,20 +17,23 @@
     "dam_slope_deg": 18.2,
     "nearest_settlement": "Lenk im Simmental",
     "distance_to_settlement_km": 9.2,
-    "estimated_volume_mcm": 38.5,
-    "hazard_score": 89.4,
-    "breach_risk_score": 89.4,
+    "estimated_volume_mcm": 1.72,
+    "hazard_score": 85.3,
+    "breach_risk_score": 85.3,
     "historical_breach": "2018-07-27",
-    "summary": "Supraglacial lake on Plaine Morte glacier plateau. Sudden englacial drainage in July 2018 released over 2.0M m³ into Trüebbach Gorge, flooding Lenk im Simmental. Monitored post-drainage channel excavation by FOEN."
+    "summary": "Supraglacial lake on Plaine Morte glacier plateau. Sudden englacial drainage in July 2018 released over 2.0M m\u00b3 into Tr\u00fcebbach Gorge, flooding Lenk im Simmental. Monitored post-drainage channel excavation by FOEN."
   },
   {
     "id": "gornersee",
     "name": "Gornersee (Gorner Lake)",
     "basin": "Mattertal Valley Basin",
     "region": "Zermatt, Valais Alps, Switzerland",
-    "coordinates": [7.768, 45.967],
+    "coordinates": [
+      7.768,
+      45.967
+    ],
     "elevation_m": 2530,
-    "current_area_sqkm": 0.95,
+    "current_area_sqkm": 0.78,
     "initial_area_2018_sqkm": 0.62,
     "growth_rate_pct": 53.2,
     "danger_tier": "ELEVATED",
@@ -35,18 +41,21 @@
     "dam_slope_deg": 21.2,
     "nearest_settlement": "Zermatt Municipality",
     "distance_to_settlement_km": 12.4,
-    "estimated_volume_mcm": 42.0,
-    "hazard_score": 76.2,
-    "breach_risk_score": 76.2,
+    "estimated_volume_mcm": 1.03,
+    "hazard_score": 72.4,
+    "breach_risk_score": 72.4,
     "historical_breach": "2004-07-05",
     "summary": "Formed at the confluence of Gorner and Grenz glaciers above Zermatt. Seasonally fills and empties via subglacial conduits, generating peak surges along Gornera and Mattervispa rivers."
   },
   {
     "id": "lac-du-gietro",
-    "name": "Lac du Giétro",
+    "name": "Lac du Gi\u00e9tro",
     "basin": "Bagnes Valley Basin",
     "region": "Mauvoisin, Valais Alps, Switzerland",
-    "coordinates": [7.348, 45.998],
+    "coordinates": [
+      7.348,
+      45.998
+    ],
     "elevation_m": 2580,
     "current_area_sqkm": 1.18,
     "initial_area_2018_sqkm": 1.02,
@@ -60,14 +69,17 @@
     "hazard_score": 63.4,
     "breach_risk_score": 63.4,
     "historical_breach": "1818-06-16",
-    "summary": "Historical GLOF benchmark dammed by Giétro glacier tongue. Present-day risk managed by Mauvoisin dam reservoir and continuous cryospheric permafrost telemetry."
+    "summary": "Historical GLOF benchmark dammed by Gi\u00e9tro glacier tongue. Present-day risk managed by Mauvoisin dam reservoir and continuous cryospheric permafrost telemetry."
   },
   {
     "id": "marjelensee",
-    "name": "Märjelensee (Märjelen Lake)",
+    "name": "M\u00e4rjelensee (M\u00e4rjelen Lake)",
     "basin": "Great Aletsch Glacier Basin",
     "region": "Fieschertal, Valais Alps, Switzerland",
-    "coordinates": [8.106, 46.442],
+    "coordinates": [
+      8.106,
+      46.442
+    ],
     "elevation_m": 2360,
     "current_area_sqkm": 0.78,
     "initial_area_2018_sqkm": 0.69,

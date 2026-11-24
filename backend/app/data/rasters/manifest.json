@@ -1,0 +1,137 @@
+{
+  "target_crs": "EPSG:32632",
+  "dem": {
+    "faverges_corridor": "rasters/faverges_dem_corridor.tif",
+    "faverges_lake": "rasters/faverges_dem_lake.tif",
+    "gornersee_corridor": "rasters/gornersee_dem_corridor.tif",
+    "gornersee_lake": "rasters/gornersee_dem_lake.tif"
+  },
+  "faverges": {
+    "s1_scenes": {
+      "2018_predrainage": {
+        "scene_id": "S1A_IW_GRDH_1SDV_20180726T054328_20180726T054353_022961_027DE2",
+        "date": "2018-07-26",
+        "platform": "SENTINEL-1A",
+        "orbit_state": "descending",
+        "rel_orbit": 139,
+        "vv": "rasters/faverges_s1_2018_predrainage_vv.tif",
+        "vh": "rasters/faverges_s1_2018_predrainage_vh.tif"
+      },
+      "2018_postdrainage": {
+        "scene_id": "S1B_IW_GRDH_1SDV_20180728T172234_20180728T172259_012014_0161E3",
+        "date": "2018-07-28",
+        "platform": "SENTINEL-1B",
+        "orbit_state": "ascending",
+        "rel_orbit": 88,
+        "vv": "rasters/faverges_s1_2018_postdrainage_vv.tif",
+        "vh": "rasters/faverges_s1_2018_postdrainage_vh.tif"
+      },
+      "2018_minimum": {
+        "scene_id": "S1A_IW_GRDH_1SDV_20180803T172321_20180803T172346_023085_0281B1",
+        "date": "2018-08-03",
+        "platform": "SENTINEL-1A",
+        "orbit_state": "ascending",
+        "rel_orbit": 88,
+        "vv": "rasters/faverges_s1_2018_minimum_vv.tif",
+        "vh": "rasters/faverges_s1_2018_minimum_vh.tif"
+      },
+      "2020_summer": {
+        "scene_id": "S1A_IW_GRDH_1SDV_20200816T172335_20200816T172400_033935_03EFD4",
+        "date": "2020-08-16",
+        "platform": "SENTINEL-1A",
+        "orbit_state": "ascending",
+        "rel_orbit": 88,
+        "vv": "rasters/faverges_s1_2020_summer_vv.tif",
+        "vh": "rasters/faverges_s1_2020_summer_vh.tif"
+      },
+      "2024_summer": {
+        "scene_id": "S1A_IW_GRDH_1SDV_20240811T054341_20240811T054406_055161_06B8F1",
+        "date": "2024-08-11",
+        "platform": "SENTINEL-1A",
+        "orbit_state": "descending",
+        "rel_orbit": 139,
+        "vv": "rasters/faverges_s1_2024_summer_vv.tif",
+        "vh": "rasters/faverges_s1_2024_summer_vh.tif"
+      }
+    },
+    "s2_scenes": {
+      "2018_predrainage": {
+        "scene_id": "S2B_MSIL2A_20180709T103019_R108_T32TLS_20201011T135436",
+        "date": "2018-07-09",
+        "cloud_cover_pct": 2.4,
+        "b03": "rasters/faverges_s2_20180709_b03.tif",
+        "b11": "rasters/faverges_s2_20180709_b11.tif"
+      },
+      "2018_postdrainage": {
+        "scene_id": "S2B_MSIL2A_20180729T103019_R108_T32TLS_20201011T212821",
+        "date": "2018-07-29",
+        "cloud_cover_pct": 1.6,
+        "b03": "rasters/faverges_s2_20180729_b03.tif",
+        "b11": "rasters/faverges_s2_20180729_b11.tif"
+      },
+      "2018_validation": {
+        "scene_id": "S2B_MSIL2A_20180729T103019_R108_T32TLS_20201011T212821",
+        "date": "2018-07-29",
+        "cloud_cover_pct": 1.6,
+        "b03": "rasters/faverges_s2_20180729_b03.tif",
+        "b11": "rasters/faverges_s2_20180729_b11.tif"
+      }
+    }
+  },
+  "gornersee": {
+    "s1_scenes": {
+      "2018_summer": {
+        "scene_id": "S1A_IW_GRDH_1SDV_20180815T172322_20180815T172347_023260_028751",
+        "date": "2018-08-15",
+        "platform": "SENTINEL-1A",
+        "orbit_state": "ascending",
+        "rel_orbit": 88,
+        "vv": "rasters/gornersee_s1_2018_summer_vv.tif",
+        "vh": "rasters/gornersee_s1_2018_summer_vh.tif"
+      },
+      "2020_summer": {
+        "scene_id": "S1A_IW_GRDH_1SDV_20200815T053530_20200815T053555_033913_03EF0C",
+        "date": "2020-08-15",
+        "platform": "SENTINEL-1A",
+        "orbit_state": "descending",
+        "rel_orbit": 66,
+        "vv": "rasters/gornersee_s1_2020_summer_vv.tif",
+        "vh": "rasters/gornersee_s1_2020_summer_vh.tif"
+      },
+      "2023_summer": {
+        "scene_id": "S1A_IW_GRDH_1SDV_20230812T053546_20230812T053611_049838_05FE67",
+        "date": "2023-08-12",
+        "platform": "SENTINEL-1A",
+        "orbit_state": "descending",
+        "rel_orbit": 66,
+        "vv": "rasters/gornersee_s1_2023_summer_vv.tif",
+        "vh": "rasters/gornersee_s1_2023_summer_vh.tif"
+      },
+      "2025_summer": {
+        "scene_id": "S1C_IW_GRDH_1SDV_20250815T171428_20250815T171453_003686_0075E1",
+        "date": "2025-08-15",
+        "platform": "SENTINEL-1C",
+        "orbit_state": "ascending",
+        "rel_orbit": 15,
+        "vv": "rasters/gornersee_s1_2025_summer_vv.tif",
+        "vh": "rasters/gornersee_s1_2025_summer_vh.tif"
+      }
+    },
+    "s2_scenes": {
+      "2018_summer": {
+        "scene_id": "S2B_MSIL2A_20180815T102019_R065_T32TMS_20201011T021525",
+        "date": "2018-08-15",
+        "cloud_cover_pct": 5.4,
+        "b03": "rasters/gornersee_s2_20180815_b03.tif",
+        "b11": "rasters/gornersee_s2_20180815_b11.tif"
+      },
+      "2018_validation": {
+        "scene_id": "S2B_MSIL2A_20180815T102019_R065_T32TMS_20201011T021525",
+        "date": "2018-08-15",
+        "cloud_cover_pct": 5.4,
+        "b03": "rasters/gornersee_s2_20180815_b03.tif",
+        "b11": "rasters/gornersee_s2_20180815_b11.tif"
+      }
+    }
+  }
+}

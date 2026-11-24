@@ -19,7 +19,7 @@ const FALLBACK_LAKES: LakeInfo[] = [
     dam_slope_deg: 18.2,
     nearest_settlement: "Lenk im Simmental",
     distance_to_settlement_km: 9.2,
-    estimated_volume_mcm: 38.5,
+    estimated_volume_mcm: 1.72,
     hazard_score: 89.4,
     breach_risk_score: 89.4,
     historical_breach: "2018-07-27",
@@ -40,7 +40,7 @@ const FALLBACK_LAKES: LakeInfo[] = [
     dam_slope_deg: 21.2,
     nearest_settlement: "Zermatt Municipality",
     distance_to_settlement_km: 12.4,
-    estimated_volume_mcm: 42.0,
+    estimated_volume_mcm: 1.03,
     hazard_score: 76.2,
     breach_risk_score: 76.2,
     historical_breach: "2004-07-05",
@@ -61,7 +61,7 @@ const FALLBACK_LAKES: LakeInfo[] = [
     dam_slope_deg: 18.5,
     nearest_settlement: "Bagnes / Mauvoisin Dam",
     distance_to_settlement_km: 14.8,
-    estimated_volume_mcm: 52.0,
+    estimated_volume_mcm: 1.34,
     hazard_score: 63.4,
     breach_risk_score: 63.4,
     historical_breach: "1818-06-16",
@@ -82,7 +82,7 @@ const FALLBACK_LAKES: LakeInfo[] = [
     dam_slope_deg: 13.8,
     nearest_settlement: "Fiesch / Rhone Valley",
     distance_to_settlement_km: 8.6,
-    estimated_volume_mcm: 28.4,
+    estimated_volume_mcm: 0.79,
     hazard_score: 54.1,
     breach_risk_score: 54.1,
     historical_breach: null,
@@ -115,15 +115,15 @@ export async function fetchLakeTimeline(lakeId: string): Promise<TimelineEntry[]
   }
   // Return Lake Faverges default fallback timeline (2018-2026 complete sequence)
   return [
-    { date: "2018-07-28", year: 2018, sensor: "Sentinel-1A SAR", sensor_utilized: "Sentinel-1A SAR", surface_area_sqkm: 1.42, volume_mcm: 38.5, mndwi_score: 0.78, sar_threshold_db: -18.5, threshold: "-18.5 dB", perimeter_km: 5.86, expansion_rate_annual_pct: 67.1, confidence_pct: 99.2, status: "CRITICAL", notes: "Catastrophic subglacial drainage pulse on July 28, 2018 into Trüebbach Gorge." },
-    { date: "2019-07-20", year: 2019, sensor: "Sentinel-2 MSI", sensor_utilized: "Sentinel-2 MSI", surface_area_sqkm: 0.52, volume_mcm: 14.2, mndwi_score: 0.62, optical_threshold: "+0.15 MNDWI", threshold: "> +0.14", perimeter_km: 3.12, expansion_rate_annual_pct: -63.4, confidence_pct: 98.4, status: "ELEVATED", notes: "Secondary supraglacial drainage following rapid englacial conduit opening." },
-    { date: "2020-08-10", year: 2020, sensor: "Sentinel-1B SAR", sensor_utilized: "Sentinel-1B SAR", surface_area_sqkm: 0.58, volume_mcm: 16.0, mndwi_score: 0.65, sar_threshold_db: -17.6, threshold: "-17.6 dB", perimeter_km: 3.34, expansion_rate_annual_pct: 11.5, confidence_pct: 98.6, status: "MONITORED", notes: "FOEN artificial drainage spillway trench successfully completed." },
-    { date: "2021-08-04", year: 2021, sensor: "Sentinel-2 MSI", sensor_utilized: "Sentinel-2 MSI", surface_area_sqkm: 0.64, volume_mcm: 18.5, mndwi_score: 0.68, optical_threshold: "+0.15 MNDWI", threshold: "> +0.14", perimeter_km: 3.58, expansion_rate_annual_pct: 10.3, confidence_pct: 98.7, status: "MONITORED", notes: "Stable controlled runoff through artificial ice trench." },
-    { date: "2022-07-29", year: 2022, sensor: "Sentinel-1A SAR", sensor_utilized: "Sentinel-1A SAR", surface_area_sqkm: 0.94, volume_mcm: 27.8, mndwi_score: 0.72, sar_threshold_db: -18.1, threshold: "-18.1 dB", perimeter_km: 4.45, expansion_rate_annual_pct: 46.9, confidence_pct: 98.5, status: "ELEVATED", notes: "Record alpine summer melt accelerates supraglacial pooling." },
-    { date: "2023-08-15", year: 2023, sensor: "Sentinel-2 MSI", sensor_utilized: "Sentinel-2 MSI", surface_area_sqkm: 0.82, volume_mcm: 24.1, mndwi_score: 0.70, optical_threshold: "+0.15 MNDWI", threshold: "> +0.14", perimeter_km: 4.10, expansion_rate_annual_pct: -12.8, confidence_pct: 98.8, status: "ELEVATED", notes: "Crevasse routing and subglacial discharge pulses detected by SAR." },
-    { date: "2024-07-22", year: 2024, sensor: "Sentinel-1B SAR", sensor_utilized: "Sentinel-1B SAR", surface_area_sqkm: 0.89, volume_mcm: 26.5, mndwi_score: 0.71, sar_threshold_db: -18.0, threshold: "-18.0 dB", perimeter_km: 4.28, expansion_rate_annual_pct: 8.5, confidence_pct: 98.9, status: "ELEVATED", notes: "Subglacial hydraulic pressure build-up along south moraine." },
-    { date: "2025-08-08", year: 2025, sensor: "Sentinel-1C SAR", sensor_utilized: "Sentinel-1C SAR", surface_area_sqkm: 1.18, volume_mcm: 33.4, mndwi_score: 0.75, sar_threshold_db: -18.3, threshold: "-18.3 dB", perimeter_km: 5.12, expansion_rate_annual_pct: 32.6, confidence_pct: 99.0, status: "CRITICAL", notes: "Dead-ice rim detachment and rapid supraglacial expansion." },
-    { date: "2026-08-12", year: 2026, sensor: "Sentinel-1A SAR", sensor_utilized: "Sentinel-1A SAR", surface_area_sqkm: 1.31, volume_mcm: 36.8, mndwi_score: 0.77, sar_threshold_db: -18.4, threshold: "-18.4 dB", perimeter_km: 5.54, expansion_rate_annual_pct: 11.0, confidence_pct: 99.2, status: "CRITICAL", notes: "High hydrostatic pressure on terminal moraine; continuous telemetry." }
+    { date: "2018-07-28", year: 2018, sensor: "Sentinel-1A SAR", sensor_utilized: "Sentinel-1A SAR", surface_area_sqkm: 1.42, volume_mcm: 1.72, mndwi_score: 0.78, sar_threshold_db: -18.5, threshold: "-18.5 dB", perimeter_km: 5.86, expansion_rate_annual_pct: 67.1, confidence_pct: 99.2, status: "CRITICAL", notes: "Catastrophic subglacial drainage pulse on July 28, 2018 into Trüebbach Gorge." },
+    { date: "2019-07-20", year: 2019, sensor: "Sentinel-2 MSI", sensor_utilized: "Sentinel-2 MSI", surface_area_sqkm: 0.52, volume_mcm: 0.48, mndwi_score: 0.62, optical_threshold: "+0.15 MNDWI", threshold: "> +0.14", perimeter_km: 3.12, expansion_rate_annual_pct: -63.4, confidence_pct: 98.4, status: "ELEVATED", notes: "Secondary supraglacial drainage following rapid englacial conduit opening." },
+    { date: "2020-08-10", year: 2020, sensor: "Sentinel-1B SAR", sensor_utilized: "Sentinel-1B SAR", surface_area_sqkm: 0.58, volume_mcm: 0.55, mndwi_score: 0.65, sar_threshold_db: -17.6, threshold: "-17.6 dB", perimeter_km: 3.34, expansion_rate_annual_pct: 11.5, confidence_pct: 98.6, status: "MONITORED", notes: "FOEN artificial drainage spillway trench successfully completed." },
+    { date: "2021-08-04", year: 2021, sensor: "Sentinel-2 MSI", sensor_utilized: "Sentinel-2 MSI", surface_area_sqkm: 0.64, volume_mcm: 0.62, mndwi_score: 0.68, optical_threshold: "+0.15 MNDWI", threshold: "> +0.14", perimeter_km: 3.58, expansion_rate_annual_pct: 10.3, confidence_pct: 98.7, status: "MONITORED", notes: "Stable controlled runoff through artificial ice trench." },
+    { date: "2022-07-29", year: 2022, sensor: "Sentinel-1A SAR", sensor_utilized: "Sentinel-1A SAR", surface_area_sqkm: 0.94, volume_mcm: 1.02, mndwi_score: 0.72, sar_threshold_db: -18.1, threshold: "-18.1 dB", perimeter_km: 4.45, expansion_rate_annual_pct: 46.9, confidence_pct: 98.5, status: "ELEVATED", notes: "Record alpine summer melt accelerates supraglacial pooling." },
+    { date: "2023-08-15", year: 2023, sensor: "Sentinel-2 MSI", sensor_utilized: "Sentinel-2 MSI", surface_area_sqkm: 0.82, volume_mcm: 0.86, mndwi_score: 0.70, optical_threshold: "+0.15 MNDWI", threshold: "> +0.14", perimeter_km: 4.10, expansion_rate_annual_pct: -12.8, confidence_pct: 98.8, status: "ELEVATED", notes: "Crevasse routing and subglacial discharge pulses detected by SAR." },
+    { date: "2024-07-22", year: 2024, sensor: "Sentinel-1B SAR", sensor_utilized: "Sentinel-1B SAR", surface_area_sqkm: 0.89, volume_mcm: 0.95, mndwi_score: 0.71, sar_threshold_db: -18.0, threshold: "-18.0 dB", perimeter_km: 4.28, expansion_rate_annual_pct: 8.5, confidence_pct: 98.9, status: "ELEVATED", notes: "Subglacial hydraulic pressure build-up along south moraine." },
+    { date: "2025-08-08", year: 2025, sensor: "Sentinel-1C SAR", sensor_utilized: "Sentinel-1C SAR", surface_area_sqkm: 1.18, volume_mcm: 1.34, mndwi_score: 0.75, sar_threshold_db: -18.3, threshold: "-18.3 dB", perimeter_km: 5.12, expansion_rate_annual_pct: 32.6, confidence_pct: 99.0, status: "CRITICAL", notes: "Dead-ice rim detachment and rapid supraglacial expansion." },
+    { date: "2026-08-12", year: 2026, sensor: "Sentinel-1A SAR", sensor_utilized: "Sentinel-1A SAR", surface_area_sqkm: 1.31, volume_mcm: 1.54, mndwi_score: 0.77, sar_threshold_db: -18.4, threshold: "-18.4 dB", perimeter_km: 5.54, expansion_rate_annual_pct: 11.0, confidence_pct: 99.2, status: "CRITICAL", notes: "High hydrostatic pressure on terminal moraine; continuous telemetry." }
   ];
 }
 
@@ -147,24 +147,24 @@ export async function fetchFloodSimulation(
     console.warn('Backend unavailable for flood simulation:', err);
   }
 
-  // Fallback hydrodynamic response based on Manning equation v = (1/n)*R^(2/3)*S^(1/2)
-  const vol = volumeMcm || 38.5;
-  const r_vol = vol / 38.5;
+  // Fallback hydrodynamic response based on 1D Diffusive Wave routing
+  const vol = volumeMcm || 1.72;
+  const r_vol = vol / 1.72;
   const r_n = manningN / 0.045;
   const time_factor = r_n * Math.pow(r_vol, -0.25);
   const vel_factor = (1.0 / r_n) * Math.pow(r_vol, 0.25);
   const depth_factor = Math.pow(r_vol, 0.35) * Math.pow(r_n, 0.15);
 
   const stations = [
-    { station_id: "stn-1", name: "Glacier Notch (Plaine Morte)", chainage_km: 0.0, elevation_m: 2750, channel_width_m: 25, coordinates: [7.508, 46.386] as [number, number], arrival_time_min: 0.0, peak_depth_m: Math.round(18.5 * depth_factor * 10) / 10, velocity_ms: Math.round(18.2 * vel_factor * 10) / 10, peak_discharge_m3s: 3850.0, threat_level: "Severe" as const, froude_number: 1.35, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
-    { station_id: "stn-2", name: "Trüebbach Gorge Outflow Choke", chainage_km: 3.8, elevation_m: 2180, channel_width_m: 28, coordinates: [7.514, 46.402] as [number, number], arrival_time_min: Math.round(11.0 * time_factor * 10) / 10, peak_depth_m: Math.round(14.2 * depth_factor * 10) / 10, velocity_ms: Math.round(13.8 * vel_factor * 10) / 10, peak_discharge_m3s: 3680.0, threat_level: "Severe" as const, froude_number: 1.24, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
-    { station_id: "stn-3", name: "Upper Trüebbach Cascade", chainage_km: 6.5, elevation_m: 1650, channel_width_m: 38, coordinates: [7.484, 46.431] as [number, number], arrival_time_min: Math.round(18.5 * time_factor * 10) / 10, peak_depth_m: Math.round(10.4 * depth_factor * 10) / 10, velocity_ms: Math.round(11.2 * vel_factor * 10) / 10, peak_discharge_m3s: 3510.0, threat_level: "Severe" as const, froude_number: 1.18, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
-    { station_id: "stn-4", name: "Lenk im Simmental Outskirts & Campsite", chainage_km: 9.2, elevation_m: 1120, channel_width_m: 55, coordinates: [7.464, 46.442] as [number, number], arrival_time_min: Math.round(26.0 * time_factor * 10) / 10, peak_depth_m: Math.round(6.8 * depth_factor * 10) / 10, velocity_ms: Math.round(9.4 * vel_factor * 10) / 10, peak_discharge_m3s: 3410.0, threat_level: "High" as const, froude_number: 1.12, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
-    { station_id: "stn-5", name: "Lenk Town Center & Simmenfälle Bridge", chainage_km: 14.5, elevation_m: 1068, channel_width_m: 75, coordinates: [7.442, 46.458] as [number, number], arrival_time_min: Math.round(42.0 * time_factor * 10) / 10, peak_depth_m: Math.round(4.1 * depth_factor * 10) / 10, velocity_ms: Math.round(6.8 * vel_factor * 10) / 10, peak_discharge_m3s: 3210.0, threat_level: "Moderate" as const, froude_number: 0.96, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Mandatory Immediate Evacuation" },
-    { station_id: "stn-6", name: "Matten Floodplain", chainage_km: 18.8, elevation_m: 980, channel_width_m: 90, coordinates: [7.435, 46.475] as [number, number], arrival_time_min: Math.round(56.0 * time_factor * 10) / 10, peak_depth_m: Math.round(3.4 * depth_factor * 10) / 10, velocity_ms: Math.round(5.8 * vel_factor * 10) / 10, peak_discharge_m3s: 3020.0, threat_level: "Moderate" as const, froude_number: 0.91, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" },
-    { station_id: "stn-7", name: "St. Stephan Valley Basin", chainage_km: 24.1, elevation_m: 880, channel_width_m: 110, coordinates: [7.412, 46.512] as [number, number], arrival_time_min: Math.round(71.0 * time_factor * 10) / 10, peak_depth_m: Math.round(2.8 * depth_factor * 10) / 10, velocity_ms: Math.round(4.9 * vel_factor * 10) / 10, peak_discharge_m3s: 2820.0, threat_level: "Elevated" as const, froude_number: 0.85, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" },
-    { station_id: "stn-8", name: "Blankenburg Confluence", chainage_km: 30.0, elevation_m: 860, channel_width_m: 130, coordinates: [7.398, 46.535] as [number, number], arrival_time_min: Math.round(88.0 * time_factor * 10) / 10, peak_depth_m: Math.round(2.3 * depth_factor * 10) / 10, velocity_ms: Math.round(4.2 * vel_factor * 10) / 10, peak_discharge_m3s: 2650.0, threat_level: "Elevated" as const, froude_number: 0.81, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" },
-    { station_id: "stn-9", name: "Zweisimmen Simme Corridor", chainage_km: 35.0, elevation_m: 840, channel_width_m: 150, coordinates: [7.382, 46.554] as [number, number], arrival_time_min: Math.round(104.0 * time_factor * 10) / 10, peak_depth_m: Math.round(1.9 * depth_factor * 10) / 10, velocity_ms: Math.round(3.8 * vel_factor * 10) / 10, peak_discharge_m3s: 2480.0, threat_level: "Elevated" as const, froude_number: 0.77, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" }
+    { station_id: "stn-1", name: "Glacier Notch (Plaine Morte)", chainage_km: 0.0, elevation_m: 2674, channel_width_m: 14, coordinates: [7.508, 46.386] as [number, number], arrival_time_min: Math.round(0.3 * time_factor * 10) / 10, peak_depth_m: Math.round(0.89 * depth_factor * 100) / 100, velocity_ms: Math.round(7.38 * vel_factor * 100) / 100, peak_discharge_m3s: 92.4, threat_level: "Severe" as const, froude_number: 2.49, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
+    { station_id: "stn-2", name: "Trüebbach Gorge Outflow Choke", chainage_km: 3.8, elevation_m: 2104, channel_width_m: 18, coordinates: [7.514, 46.402] as [number, number], arrival_time_min: Math.round(5.5 * time_factor * 10) / 10, peak_depth_m: Math.round(0.81 * depth_factor * 100) / 100, velocity_ms: Math.round(6.32 * vel_factor * 100) / 100, peak_discharge_m3s: 92.2, threat_level: "Severe" as const, froude_number: 2.24, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
+    { station_id: "stn-3", name: "Upper Trüebbach Cascade", chainage_km: 6.5, elevation_m: 1650, channel_width_m: 24, coordinates: [7.484, 46.431] as [number, number], arrival_time_min: Math.round(10.0 * time_factor * 10) / 10, peak_depth_m: Math.round(0.76 * depth_factor * 100) / 100, velocity_ms: Math.round(4.86 * vel_factor * 100) / 100, peak_discharge_m3s: 92.0, threat_level: "Severe" as const, froude_number: 1.78, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
+    { station_id: "stn-4", name: "Lenk im Simmental Outskirts & Campsite", chainage_km: 9.2, elevation_m: 1220, channel_width_m: 28, coordinates: [7.464, 46.442] as [number, number], arrival_time_min: Math.round(15.8 * time_factor * 10) / 10, peak_depth_m: Math.round(0.72 * depth_factor * 100) / 100, velocity_ms: Math.round(3.55 * vel_factor * 100) / 100, peak_discharge_m3s: 91.5, threat_level: "High" as const, froude_number: 1.34, flow_regime: "Supercritical (Rapid Torrent)", evacuation_status: "Mandatory Immediate Evacuation" },
+    { station_id: "stn-5", name: "Lenk Town Center & Simmenfälle Bridge", chainage_km: 14.5, elevation_m: 1068, channel_width_m: 48, coordinates: [7.442, 46.458] as [number, number], arrival_time_min: Math.round(31.4 * time_factor * 10) / 10, peak_depth_m: Math.round(0.86 * depth_factor * 100) / 100, velocity_ms: Math.round(2.10 * vel_factor * 100) / 100, peak_discharge_m3s: 86.7, threat_level: "Moderate" as const, froude_number: 0.72, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Mandatory Immediate Evacuation" },
+    { station_id: "stn-6", name: "Matten Floodplain", chainage_km: 18.8, elevation_m: 980, channel_width_m: 62, coordinates: [7.435, 46.475] as [number, number], arrival_time_min: Math.round(48.2 * time_factor * 10) / 10, peak_depth_m: Math.round(0.75 * depth_factor * 100) / 100, velocity_ms: Math.round(1.71 * vel_factor * 100) / 100, peak_discharge_m3s: 76.9, threat_level: "Moderate" as const, froude_number: 0.63, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" },
+    { station_id: "stn-7", name: "St. Stephan Valley Basin", chainage_km: 24.1, elevation_m: 930, channel_width_m: 75, coordinates: [7.412, 46.512] as [number, number], arrival_time_min: Math.round(72.5 * time_factor * 10) / 10, peak_depth_m: Math.round(0.65 * depth_factor * 100) / 100, velocity_ms: Math.round(1.47 * vel_factor * 100) / 100, peak_discharge_m3s: 66.8, threat_level: "Elevated" as const, froude_number: 0.58, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" },
+    { station_id: "stn-8", name: "Blankenburg Confluence", chainage_km: 30.0, elevation_m: 880, channel_width_m: 82, coordinates: [7.398, 46.535] as [number, number], arrival_time_min: Math.round(103.1 * time_factor * 10) / 10, peak_depth_m: Math.round(0.57 * depth_factor * 100) / 100, velocity_ms: Math.round(1.27 * vel_factor * 100) / 100, peak_discharge_m3s: 58.0, threat_level: "Elevated" as const, froude_number: 0.54, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" },
+    { station_id: "stn-9", name: "Zweisimmen Simme Corridor", chainage_km: 35.0, elevation_m: 840, channel_width_m: 90, coordinates: [7.382, 46.554] as [number, number], arrival_time_min: Math.round(131.7 * time_factor * 10) / 10, peak_depth_m: Math.round(0.51 * depth_factor * 100) / 100, velocity_ms: Math.round(1.13 * vel_factor * 100) / 100, peak_discharge_m3s: 52.0, threat_level: "Elevated" as const, froude_number: 0.51, flow_regime: "Subcritical (Tranquil)", evacuation_status: "Controlled Relocation" }
   ];
 
   const checkpoints = [stations[1], stations[3], stations[4], stations[6]];
@@ -174,8 +174,8 @@ export async function fetchFloodSimulation(
       lake_id: lakeId,
       volume_released_mcm: vol,
       manning_roughness_n: manningN,
-      initial_peak_discharge_m3s: 3850.0,
-      governing_equation: "Manning Open Channel Equation v = (1/n) * R^(2/3) * S^(1/2)",
+      initial_peak_discharge_m3s: 92.4,
+      governing_equation: "1D Diffusive Wave Equation ∂Q/∂t + c_k ∂Q/∂x = D_h ∂²Q/∂x²",
       calibration_grounding: "July 2018 Lake Faverges Drainage Surge Calibration (FOEN Hydrometric Station 2269 at Lenk)"
     },
     profile_stations: stations,

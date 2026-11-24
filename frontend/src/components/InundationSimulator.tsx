@@ -27,7 +27,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   selectedLakeId,
   setSelectedLakeId
 }) => {
-  const [volumeMcm, setVolumeMcm] = useState<number>(lake.estimated_volume_mcm || 38.5);
+  const [volumeMcm, setVolumeMcm] = useState<number>(lake.estimated_volume_mcm || 1.72);
   const [manningN, setManningN] = useState<number>(0.045);
   const [simData, setSimData] = useState<FloodSimulationResponse | null>(null);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
@@ -227,17 +227,17 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             </div>
             <input
               type="range"
-              min={5}
-              max={50}
-              step={0.5}
+              min={0.2}
+              max={5.0}
+              step={0.1}
               value={volumeMcm}
               onChange={(e) => setVolumeMcm(parseFloat(e.target.value))}
               className="w-full h-2 bg-[#E5E0D8] rounded-lg appearance-none cursor-pointer accent-[#D96B43]"
             />
             <div className="flex justify-between text-[10px] font-mono text-[#6B665E]">
+              <span>0.2 MCM</span>
+              <span>1.72 MCM (Baseline)</span>
               <span>5.0 MCM</span>
-              <span>38.5 MCM (Baseline)</span>
-              <span>50.0 MCM</span>
             </div>
           </div>
 
@@ -269,7 +269,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] space-y-1.5 text-[11px]">
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Initial Peak Discharge:</span>
-                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s || 3850} m³/s</span>
+                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s || 92.4} m³/s</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Corridor Elevation Drop:</span>

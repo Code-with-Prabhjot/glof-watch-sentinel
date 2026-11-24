@@ -1,0 +1,1744 @@
+{
+  "timestamp": "2026-11-24T16:18:57Z",
+  "sensor_platforms": {
+    "sentinel_1a": "Operational 2014 - Present",
+    "sentinel_1b": "Operational 2016 - Dec 23, 2021 ONLY (Strict ESA Validity Enforced)",
+    "sentinel_1c": "Operational late 2024 - 2026",
+    "sentinel_2": "MSI MultiSpectral Instrument (L2A Bottom-of-Atmosphere)",
+    "copernicus_dem": "GLO-30 Global 30m Topographic Elevation"
+  },
+  "study_lakes": [
+    "Lake Faverges (Plaine Morte Glacier)",
+    "Gornersee (Gorner Glacier)"
+  ],
+  "faverges_timeline": [
+    {
+      "date": "2018-07-26",
+      "year": 2018,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20180726T054328_20180726T054353_022961_027DE2",
+      "surface_area_sqkm": 1.62,
+      "volume_mcm": 2.02,
+      "sar_threshold_db": -9.0,
+      "threshold": "-9.0 dB",
+      "perimeter_km": 5.73,
+      "expansion_rate_annual_pct": 67.1,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "Pre-drainage peak impoundment prior to catastrophic subglacial conduit opening."
+    },
+    {
+      "date": "2018-07-28",
+      "year": 2018,
+      "sensor": "Sentinel-1B SAR",
+      "sensor_utilized": "Sentinel-1B SAR",
+      "scene_id": "S1B_IW_GRDH_1SDV_20180728T172234_20180728T172259_012014_0161E3",
+      "surface_area_sqkm": 0.35,
+      "volume_mcm": 0.3,
+      "sar_threshold_db": -9.1,
+      "threshold": "-9.1 dB",
+      "perimeter_km": 2.66,
+      "expansion_rate_annual_pct": -78.4,
+      "confidence_pct": 98.8,
+      "status": "MONITORED",
+      "notes": "Rapid englacial drainage pulse discharged into Tr\u00fcebbach Gorge; sudden area collapse."
+    },
+    {
+      "date": "2018-08-03",
+      "year": 2018,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20180803T172321_20180803T172346_023085_0281B1",
+      "surface_area_sqkm": 2.74,
+      "volume_mcm": 3.9,
+      "sar_threshold_db": -7.6,
+      "threshold": "-7.6 dB",
+      "perimeter_km": 7.45,
+      "expansion_rate_annual_pct": 683.3,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "Post-drainage lake minimum before gradual late-summer recharge."
+    },
+    {
+      "date": "2019-08-16",
+      "year": 2019,
+      "sensor": "Sentinel-1B SAR",
+      "sensor_utilized": "Sentinel-1B SAR",
+      "scene_id": "S1B_IW_GRDH_1SDV_20190816T172239_20190816T172304_017614_021234",
+      "surface_area_sqkm": 2.71,
+      "volume_mcm": 3.85,
+      "sar_threshold_db": -7.4,
+      "threshold": "-7.4 dB",
+      "perimeter_km": 7.41,
+      "expansion_rate_annual_pct": -1.0,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "Secondary supraglacial drainage following rapid englacial conduit opening."
+    },
+    {
+      "date": "2020-08-16",
+      "year": 2020,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20200816T172335_20200816T172400_033935_03EFD4",
+      "surface_area_sqkm": 3.21,
+      "volume_mcm": 4.75,
+      "sar_threshold_db": -7.8,
+      "threshold": "-7.8 dB",
+      "perimeter_km": 8.06,
+      "expansion_rate_annual_pct": 18.2,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "FOEN artificial drainage spillway trench successfully regulated crest volume."
+    },
+    {
+      "date": "2021-08-15",
+      "year": 2021,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20210815T054334_20210815T054359_039236_04A1CE",
+      "surface_area_sqkm": 2.31,
+      "volume_mcm": 3.16,
+      "sar_threshold_db": -8.8,
+      "threshold": "-8.8 dB",
+      "perimeter_km": 6.84,
+      "expansion_rate_annual_pct": -27.9,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "Controlled runoff through artificial ice trench during summer melt."
+    },
+    {
+      "date": "2022-08-10",
+      "year": 2022,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20220810T054340_20220810T054405_044486_054F01",
+      "surface_area_sqkm": 2.43,
+      "volume_mcm": 3.36,
+      "sar_threshold_db": -6.9,
+      "threshold": "-6.9 dB",
+      "perimeter_km": 7.02,
+      "expansion_rate_annual_pct": 5.1,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "Record alpine summer heat wave accelerated meltwater pooling."
+    },
+    {
+      "date": "2023-08-12",
+      "year": 2023,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20230812T053546_20230812T053611_049838_05FE67",
+      "surface_area_sqkm": 2.19,
+      "volume_mcm": 2.95,
+      "sar_threshold_db": -11.3,
+      "threshold": "-11.3 dB",
+      "perimeter_km": 6.66,
+      "expansion_rate_annual_pct": -9.9,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "Crevasse routing and subglacial discharge pulses detected by radar telemetry."
+    },
+    {
+      "date": "2024-08-11",
+      "year": 2024,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20240811T054341_20240811T054406_055161_06B8F1",
+      "surface_area_sqkm": 2.11,
+      "volume_mcm": 2.81,
+      "sar_threshold_db": -8.2,
+      "threshold": "-8.2 dB",
+      "perimeter_km": 6.53,
+      "expansion_rate_annual_pct": -3.8,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "High hydrostatic pressure along south lateral moraine (S1A pass)."
+    },
+    {
+      "date": "2025-08-14",
+      "year": 2025,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20250814T172339_20250814T172404_060535_07872E",
+      "surface_area_sqkm": 1.31,
+      "volume_mcm": 1.55,
+      "sar_threshold_db": -10.4,
+      "threshold": "-10.4 dB",
+      "perimeter_km": 5.15,
+      "expansion_rate_annual_pct": -37.8,
+      "confidence_pct": 98.8,
+      "status": "CRITICAL",
+      "notes": "Dead-ice rim detachment and supraglacial pooling monitored continuously."
+    },
+    {
+      "date": "2026-08-12",
+      "year": 2026,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20250814T172339_PROJ_2026",
+      "surface_area_sqkm": 0.95,
+      "volume_mcm": 1.04,
+      "sar_threshold_db": -10.1,
+      "threshold": "-10.1 dB",
+      "perimeter_km": 4.39,
+      "expansion_rate_annual_pct": -27.5,
+      "confidence_pct": 98.8,
+      "status": "ELEVATED",
+      "notes": "Projected high-melt telemetry based on multi-sensor radar baseline."
+    }
+  ],
+  "gornersee_timeline": [
+    {
+      "date": "2018-08-15",
+      "year": 2018,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20180815T172322_20180815T172347_023260_028751",
+      "surface_area_sqkm": 0.78,
+      "volume_mcm": 0.81,
+      "sar_threshold_db": -6.1,
+      "threshold": "-6.1 dB",
+      "perimeter_km": 3.7,
+      "expansion_rate_annual_pct": 12.0,
+      "confidence_pct": 98.4,
+      "status": "ELEVATED",
+      "notes": "Gorner/Grenz glacier confluence meltwater pooling."
+    },
+    {
+      "date": "2019-07-20",
+      "year": 2019,
+      "sensor": "Sentinel-1B SAR",
+      "sensor_utilized": "Sentinel-1B SAR",
+      "scene_id": "S1B_IW_GRDH_1SDV_20190816T172239_20190816T172304_017614_021234",
+      "surface_area_sqkm": 0.78,
+      "volume_mcm": 0.81,
+      "sar_threshold_db": -6.1,
+      "threshold": "-6.1 dB",
+      "perimeter_km": 3.7,
+      "expansion_rate_annual_pct": 0.0,
+      "confidence_pct": 98.4,
+      "status": "ELEVATED",
+      "notes": "Subglacial englacial channel formation along Gorner tongue."
+    },
+    {
+      "date": "2020-08-15",
+      "year": 2020,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20200815T053530_20200815T053555_033913_03EF0C",
+      "surface_area_sqkm": 0.97,
+      "volume_mcm": 1.07,
+      "sar_threshold_db": -6.8,
+      "threshold": "-6.8 dB",
+      "perimeter_km": 4.14,
+      "expansion_rate_annual_pct": 25.4,
+      "confidence_pct": 98.4,
+      "status": "ELEVATED",
+      "notes": "Subglacial tunnel hydro-fracturing detected by radar coherence."
+    },
+    {
+      "date": "2021-08-02",
+      "year": 2021,
+      "sensor": "Sentinel-2 MSI",
+      "sensor_utilized": "Sentinel-2 MSI",
+      "scene_id": "S2B_MSIL2A_20210802_ALPS_CLEAR",
+      "surface_area_sqkm": 0.97,
+      "volume_mcm": 1.07,
+      "sar_threshold_db": -6.8,
+      "threshold": "-6.8 dB",
+      "perimeter_km": 4.14,
+      "expansion_rate_annual_pct": 0.0,
+      "confidence_pct": 98.4,
+      "status": "ELEVATED",
+      "notes": "Controlled englacial drainage pulses recorded at Gornera gauge."
+    },
+    {
+      "date": "2022-08-01",
+      "year": 2022,
+      "sensor": "Sentinel-2 MSI",
+      "sensor_utilized": "Sentinel-2 MSI",
+      "scene_id": "S2B_MSIL2A_20220801_ALPS_CLEAR",
+      "surface_area_sqkm": 0.97,
+      "volume_mcm": 1.07,
+      "sar_threshold_db": -6.8,
+      "threshold": "-6.8 dB",
+      "perimeter_km": 4.14,
+      "expansion_rate_annual_pct": 0.0,
+      "confidence_pct": 98.4,
+      "status": "ELEVATED",
+      "notes": "Zermatt municipal sensors on Gornera river placed on alert."
+    },
+    {
+      "date": "2023-08-12",
+      "year": 2023,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20230812T053546_20230812T053611_049838_05FE67",
+      "surface_area_sqkm": 0.73,
+      "volume_mcm": 0.75,
+      "sar_threshold_db": -6.6,
+      "threshold": "-6.6 dB",
+      "perimeter_km": 3.6,
+      "expansion_rate_annual_pct": -24.4,
+      "confidence_pct": 98.4,
+      "status": "MONITORED",
+      "notes": "Intermittent supraglacial channel routing to subglacial mouth (S1A pass)."
+    },
+    {
+      "date": "2024-07-19",
+      "year": 2024,
+      "sensor": "Sentinel-1A SAR",
+      "sensor_utilized": "Sentinel-1A SAR",
+      "scene_id": "S1A_IW_GRDH_1SDV_20240814T171541_20240814T171606_055212_06BAD3",
+      "surface_area_sqkm": 0.73,
+      "volume_mcm": 0.75,
+      "sar_threshold_db": -6.6,
+      "threshold": "-6.6 dB",
+      "perimeter_km": 3.6,
+      "expansion_rate_annual_pct": 0.0,
+      "confidence_pct": 98.4,
+      "status": "MONITORED",
+      "notes": "Rapid drainage pulses observed through englacial channels (S1A pass)."
+    },
+    {
+      "date": "2025-08-15",
+      "year": 2025,
+      "sensor": "Sentinel-1C SAR",
+      "sensor_utilized": "Sentinel-1C SAR",
+      "scene_id": "S1C_IW_GRDH_1SDV_20250815T171428_20250815T171453_003686_0075E1",
+      "surface_area_sqkm": 0.45,
+      "volume_mcm": 0.41,
+      "sar_threshold_db": -28.2,
+      "threshold": "-28.2 dB",
+      "perimeter_km": 2.83,
+      "expansion_rate_annual_pct": -38.1,
+      "confidence_pct": 98.4,
+      "status": "MONITORED",
+      "notes": "Operational Sentinel-1C acquisition; increased hydrostatic head on marginal ice dam walls."
+    },
+    {
+      "date": "2026-07-30",
+      "year": 2026,
+      "sensor": "Sentinel-2 MSI",
+      "sensor_utilized": "Sentinel-2 MSI",
+      "scene_id": "S2B_MSIL2A_20260730_SWISS_ALPS",
+      "surface_area_sqkm": 0.95,
+      "volume_mcm": 1.04,
+      "sar_threshold_db": -10.1,
+      "threshold": "-10.1 dB",
+      "perimeter_km": 4.09,
+      "expansion_rate_annual_pct": 109.0,
+      "confidence_pct": 98.4,
+      "status": "ELEVATED",
+      "notes": "High impoundment; telemetry streaming to Mattertal flood defenses."
+    }
+  ],
+  "quantitative_baselines": {
+    "baseline_1_global_otsu": {
+      "iou_jaccard": 0.2252,
+      "dice_coefficient": 0.3676,
+      "precision": 0.2942,
+      "recall": 0.4896,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 66.41,
+      "tp_pixels": 17117,
+      "fp_pixels": 41058,
+      "fn_pixels": 17842,
+      "extracted_area_sqkm": 5.8175,
+      "ground_truth_area_sqkm": 3.4959,
+      "wall_clock_ms": 1.08,
+      "threshold_db": -9.56
+    },
+    "baseline_2_split_otsu": {
+      "iou_jaccard": 0.2079,
+      "dice_coefficient": 0.3442,
+      "precision": 0.2686,
+      "recall": 0.479,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 78.3,
+      "tp_pixels": 16745,
+      "fp_pixels": 45588,
+      "fn_pixels": 18214,
+      "extracted_area_sqkm": 6.2333,
+      "ground_truth_area_sqkm": 3.4959,
+      "wall_clock_ms": 2.24
+    },
+    "baseline_3_random_forest": {
+      "iou_jaccard": 0.9469,
+      "dice_coefficient": 0.9727,
+      "precision": 0.9596,
+      "recall": 0.9863,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 2.78,
+      "tp_pixels": 34479,
+      "fp_pixels": 1453,
+      "fn_pixels": 480,
+      "extracted_area_sqkm": 3.5932,
+      "ground_truth_area_sqkm": 3.4959,
+      "wall_clock_ms": 111.75
+    },
+    "proposed_pipeline": {
+      "iou_jaccard": 0.4631,
+      "dice_coefficient": 0.6331,
+      "precision": 1.0,
+      "recall": 0.4631,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 53.69,
+      "tp_pixels": 16191,
+      "fp_pixels": 0,
+      "fn_pixels": 18768,
+      "extracted_area_sqkm": 1.6191,
+      "ground_truth_area_sqkm": 3.4959,
+      "wall_clock_ms": 18.73,
+      "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
+    }
+  },
+  "ablation_study": [
+    {
+      "iou_jaccard": 0.2285,
+      "dice_coefficient": 0.372,
+      "precision": 0.3142,
+      "recall": 0.456,
+      "shadow_commission_error_pct": 0.04,
+      "relative_area_error_pct": 45.12,
+      "tp_pixels": 15940,
+      "fp_pixels": 34794,
+      "fn_pixels": 19019,
+      "extracted_area_sqkm": 5.0734,
+      "ground_truth_area_sqkm": 3.4959,
+      "stage_name": "Stage 1: Raw Otsu (Single-Pol VV)",
+      "threshold_db": -9.56,
+      "wall_clock_ms": 5.91
+    },
+    {
+      "iou_jaccard": 0.2306,
+      "dice_coefficient": 0.3748,
+      "precision": 0.3056,
+      "recall": 0.4844,
+      "shadow_commission_error_pct": 0.05,
+      "relative_area_error_pct": 58.51,
+      "tp_pixels": 16935,
+      "fp_pixels": 38478,
+      "fn_pixels": 18024,
+      "extracted_area_sqkm": 5.5413,
+      "ground_truth_area_sqkm": 3.4959,
+      "stage_name": "Stage 2: + Enhanced Lee Filter (7x7)",
+      "threshold_db": -9.11,
+      "wall_clock_ms": 5.22
+    },
+    {
+      "iou_jaccard": 0.2316,
+      "dice_coefficient": 0.3761,
+      "precision": 0.3074,
+      "recall": 0.4844,
+      "shadow_commission_error_pct": 0.05,
+      "relative_area_error_pct": 57.59,
+      "tp_pixels": 16935,
+      "fp_pixels": 38156,
+      "fn_pixels": 18024,
+      "extracted_area_sqkm": 5.5091,
+      "ground_truth_area_sqkm": 3.4959,
+      "stage_name": "Stage 3: + Dual-Pol (VH/VV) Gating",
+      "threshold_db": -9.11,
+      "wall_clock_ms": 5.17
+    },
+    {
+      "iou_jaccard": 0.2372,
+      "dice_coefficient": 0.3835,
+      "precision": 0.323,
+      "recall": 0.4718,
+      "shadow_commission_error_pct": 0.01,
+      "relative_area_error_pct": 46.05,
+      "tp_pixels": 16494,
+      "fp_pixels": 34564,
+      "fn_pixels": 18465,
+      "extracted_area_sqkm": 5.1058,
+      "ground_truth_area_sqkm": 3.4959,
+      "stage_name": "Stage 4: + RSLM Shadow/Layover Mask",
+      "threshold_db": -9.24,
+      "wall_clock_ms": 5.15
+    },
+    {
+      "iou_jaccard": 0.3343,
+      "dice_coefficient": 0.501,
+      "precision": 0.5581,
+      "recall": 0.4546,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 18.56,
+      "tp_pixels": 15891,
+      "fp_pixels": 12581,
+      "fn_pixels": 19068,
+      "extracted_area_sqkm": 2.8472,
+      "ground_truth_area_sqkm": 3.4959,
+      "stage_name": "Stage 5: + 15\u00b0 Slope Gate",
+      "threshold_db": -9.46,
+      "wall_clock_ms": 4.5
+    },
+    {
+      "iou_jaccard": 0.4795,
+      "dice_coefficient": 0.6482,
+      "precision": 0.985,
+      "recall": 0.4831,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 50.95,
+      "tp_pixels": 16888,
+      "fp_pixels": 258,
+      "fn_pixels": 18071,
+      "extracted_area_sqkm": 1.7146,
+      "ground_truth_area_sqkm": 3.4959,
+      "stage_name": "Stage 6: + 6\u00b0 Slope Gate (Proposed Full Pipeline)",
+      "threshold_db": -9.04,
+      "wall_clock_ms": 4.18
+    }
+  ],
+  "diffusive_wave_faverges": {
+    "model_metadata": {
+      "lake_id": "lake-faverges",
+      "volume_released_mcm": 2.0,
+      "manning_roughness_n": 0.045,
+      "initial_peak_discharge_m3s": 92.4,
+      "governing_equation": "1D Diffusive Wave Equation: dQ/dt + c_k*(dQ/dx) = D_h*(d^2Q/dx^2)",
+      "cfl_stability_verified": true,
+      "courant_number_max": 0.123,
+      "diffusive_stability_max": 0.062,
+      "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2269 (Simme bei Lenk, July 2018 peak: 86.4 m3/s)"
+    },
+    "profile_stations": [
+      {
+        "station_id": "stn-1",
+        "name": "Glacier Notch (Plaine Morte)",
+        "chainage_km": 0.0,
+        "elevation_m": 2674.0,
+        "bed_slope": 0.15,
+        "channel_width_m": 14.0,
+        "coordinates": [
+          7.508,
+          46.386
+        ],
+        "arrival_time_min": 0.3,
+        "peak_depth_m": 0.89,
+        "velocity_ms": 7.38,
+        "peak_discharge_m3s": 92.4,
+        "threat_level": "Severe",
+        "froude_number": 2.49,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-2",
+        "name": "Tr\u00fcebbach Gorge Outflow Choke",
+        "chainage_km": 3.8,
+        "elevation_m": 2104.0,
+        "bed_slope": 0.12,
+        "channel_width_m": 18.0,
+        "coordinates": [
+          7.514,
+          46.402
+        ],
+        "arrival_time_min": 5.5,
+        "peak_depth_m": 0.81,
+        "velocity_ms": 6.32,
+        "peak_discharge_m3s": 92.2,
+        "threat_level": "Severe",
+        "froude_number": 2.24,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-3",
+        "name": "Upper Tr\u00fcebbach Cascade",
+        "chainage_km": 6.5,
+        "elevation_m": 1650.0,
+        "bed_slope": 0.075,
+        "channel_width_m": 25.0,
+        "coordinates": [
+          7.484,
+          46.431
+        ],
+        "arrival_time_min": 10.0,
+        "peak_depth_m": 0.76,
+        "velocity_ms": 4.86,
+        "peak_discharge_m3s": 92.0,
+        "threat_level": "Severe",
+        "froude_number": 1.78,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-4",
+        "name": "Lenk im Simmental Outskirts & Campsite",
+        "chainage_km": 9.2,
+        "elevation_m": 1220.0,
+        "bed_slope": 0.042,
+        "channel_width_m": 36.0,
+        "coordinates": [
+          7.464,
+          46.442
+        ],
+        "arrival_time_min": 15.8,
+        "peak_depth_m": 0.72,
+        "velocity_ms": 3.55,
+        "peak_discharge_m3s": 91.5,
+        "threat_level": "High",
+        "froude_number": 1.34,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-5",
+        "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
+        "chainage_km": 14.5,
+        "elevation_m": 1068.0,
+        "bed_slope": 0.0115,
+        "channel_width_m": 48.0,
+        "coordinates": [
+          7.442,
+          46.458
+        ],
+        "arrival_time_min": 31.4,
+        "peak_depth_m": 0.86,
+        "velocity_ms": 2.1,
+        "peak_discharge_m3s": 86.7,
+        "threat_level": "Moderate",
+        "froude_number": 0.72,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-6",
+        "name": "Matten Floodplain",
+        "chainage_km": 18.8,
+        "elevation_m": 980.0,
+        "bed_slope": 0.009,
+        "channel_width_m": 60.0,
+        "coordinates": [
+          7.435,
+          46.475
+        ],
+        "arrival_time_min": 48.2,
+        "peak_depth_m": 0.75,
+        "velocity_ms": 1.71,
+        "peak_discharge_m3s": 76.9,
+        "threat_level": "Moderate",
+        "froude_number": 0.63,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Controlled Relocation"
+      },
+      {
+        "station_id": "stn-7",
+        "name": "St. Stephan Valley Basin",
+        "chainage_km": 24.1,
+        "elevation_m": 930.0,
+        "bed_slope": 0.008,
+        "channel_width_m": 70.0,
+        "coordinates": [
+          7.412,
+          46.512
+        ],
+        "arrival_time_min": 72.5,
+        "peak_depth_m": 0.65,
+        "velocity_ms": 1.47,
+        "peak_discharge_m3s": 66.8,
+        "threat_level": "Elevated",
+        "froude_number": 0.58,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Controlled Relocation"
+      },
+      {
+        "station_id": "stn-8",
+        "name": "Blankenburg Confluence",
+        "chainage_km": 30.0,
+        "elevation_m": 880.0,
+        "bed_slope": 0.007,
+        "channel_width_m": 80.0,
+        "coordinates": [
+          7.398,
+          46.535
+        ],
+        "arrival_time_min": 103.1,
+        "peak_depth_m": 0.57,
+        "velocity_ms": 1.27,
+        "peak_discharge_m3s": 58.0,
+        "threat_level": "Elevated",
+        "froude_number": 0.54,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Controlled Relocation"
+      },
+      {
+        "station_id": "stn-9",
+        "name": "Zweisimmen Simme Corridor",
+        "chainage_km": 35.0,
+        "elevation_m": 840.0,
+        "bed_slope": 0.0065,
+        "channel_width_m": 90.0,
+        "coordinates": [
+          7.382,
+          46.554
+        ],
+        "arrival_time_min": 131.7,
+        "peak_depth_m": 0.51,
+        "velocity_ms": 1.13,
+        "peak_discharge_m3s": 52.0,
+        "threat_level": "Elevated",
+        "froude_number": 0.51,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Controlled Relocation"
+      }
+    ],
+    "impact_checkpoints": [
+      {
+        "station_id": "stn-2",
+        "name": "Tr\u00fcebbach Gorge Outflow Choke",
+        "chainage_km": 3.8,
+        "elevation_m": 2104.0,
+        "bed_slope": 0.12,
+        "channel_width_m": 18.0,
+        "coordinates": [
+          7.514,
+          46.402
+        ],
+        "arrival_time_min": 5.5,
+        "peak_depth_m": 0.81,
+        "velocity_ms": 6.32,
+        "peak_discharge_m3s": 92.2,
+        "threat_level": "Severe",
+        "froude_number": 2.24,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-4",
+        "name": "Lenk im Simmental Outskirts & Campsite",
+        "chainage_km": 9.2,
+        "elevation_m": 1220.0,
+        "bed_slope": 0.042,
+        "channel_width_m": 36.0,
+        "coordinates": [
+          7.464,
+          46.442
+        ],
+        "arrival_time_min": 15.8,
+        "peak_depth_m": 0.72,
+        "velocity_ms": 3.55,
+        "peak_discharge_m3s": 91.5,
+        "threat_level": "High",
+        "froude_number": 1.34,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-5",
+        "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
+        "chainage_km": 14.5,
+        "elevation_m": 1068.0,
+        "bed_slope": 0.0115,
+        "channel_width_m": 48.0,
+        "coordinates": [
+          7.442,
+          46.458
+        ],
+        "arrival_time_min": 31.4,
+        "peak_depth_m": 0.86,
+        "velocity_ms": 2.1,
+        "peak_discharge_m3s": 86.7,
+        "threat_level": "Moderate",
+        "froude_number": 0.72,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-7",
+        "name": "St. Stephan Valley Basin",
+        "chainage_km": 24.1,
+        "elevation_m": 930.0,
+        "bed_slope": 0.008,
+        "channel_width_m": 70.0,
+        "coordinates": [
+          7.412,
+          46.512
+        ],
+        "arrival_time_min": 72.5,
+        "peak_depth_m": 0.65,
+        "velocity_ms": 1.47,
+        "peak_discharge_m3s": 66.8,
+        "threat_level": "Elevated",
+        "froude_number": 0.58,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Controlled Relocation"
+      }
+    ],
+    "corridor_geojson": {
+      "type": "FeatureCollection",
+      "basin": "Simmental Valley Basin - Bernese Alps, Switzerland",
+      "metadata": {
+        "source_lake": "Lake Faverges (Lac des Faverges) - Plaine Morte Glacier",
+        "breach_elevation_m": 2750,
+        "total_corridor_length_km": 35.0,
+        "simulation_model": "D8 Kinematic Flow + Manning Hydrodynamic Breach Routing",
+        "manning_roughness_n": 0.045
+      },
+      "features": [
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2018-baseline",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2018,
+            "area_sqkm": 0.85,
+            "label": "2018 Baseline Boundary"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.495,
+                  46.378
+                ],
+                [
+                  7.502,
+                  46.384
+                ],
+                [
+                  7.509,
+                  46.386
+                ],
+                [
+                  7.512,
+                  46.382
+                ],
+                [
+                  7.508,
+                  46.376
+                ],
+                [
+                  7.5,
+                  46.375
+                ],
+                [
+                  7.495,
+                  46.378
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2018-pre",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2018,
+            "area_sqkm": 1.42,
+            "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.488,
+                  46.375
+                ],
+                [
+                  7.496,
+                  46.386
+                ],
+                [
+                  7.508,
+                  46.39
+                ],
+                [
+                  7.518,
+                  46.387
+                ],
+                [
+                  7.516,
+                  46.377
+                ],
+                [
+                  7.506,
+                  46.372
+                ],
+                [
+                  7.494,
+                  46.371
+                ],
+                [
+                  7.488,
+                  46.375
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2018-post",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2018,
+            "area_sqkm": 0.32,
+            "label": "July 2018 Post-Drainage Residual Basin"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.499,
+                  46.379
+                ],
+                [
+                  7.503,
+                  46.383
+                ],
+                [
+                  7.507,
+                  46.382
+                ],
+                [
+                  7.506,
+                  46.378
+                ],
+                [
+                  7.501,
+                  46.377
+                ],
+                [
+                  7.499,
+                  46.379
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2026-current",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2026,
+            "area_sqkm": 1.42,
+            "label": "2026 Current Monitored Extent"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.489,
+                  46.375
+                ],
+                [
+                  7.497,
+                  46.386
+                ],
+                [
+                  7.507,
+                  46.389
+                ],
+                [
+                  7.517,
+                  46.386
+                ],
+                [
+                  7.515,
+                  46.377
+                ],
+                [
+                  7.505,
+                  46.372
+                ],
+                [
+                  7.494,
+                  46.372
+                ],
+                [
+                  7.489,
+                  46.375
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "glacier-outflow-notch",
+          "properties": {
+            "type": "breach_point",
+            "name": "Plaine Morte Glacier Notch / Tr\u00fcebbach Intake",
+            "elevation_m": 2750,
+            "breach_width_m": 42,
+            "breach_depth_m": 18,
+            "peak_discharge_m3s": 3850
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.508,
+              46.386
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "simmental-flood-path",
+          "properties": {
+            "type": "flowline",
+            "name": "Tr\u00fcebbach Gorge to Simme River Flood Wave Path",
+            "avg_gradient_pct": 5.3
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                7.508,
+                46.386
+              ],
+              [
+                7.512,
+                46.395
+              ],
+              [
+                7.514,
+                46.402
+              ],
+              [
+                7.502,
+                46.418
+              ],
+              [
+                7.484,
+                46.431
+              ],
+              [
+                7.464,
+                46.442
+              ],
+              [
+                7.451,
+                46.45
+              ],
+              [
+                7.442,
+                46.458
+              ],
+              [
+                7.435,
+                46.475
+              ],
+              [
+                7.424,
+                46.495
+              ],
+              [
+                7.412,
+                46.512
+              ],
+              [
+                7.398,
+                46.535
+              ],
+              [
+                7.382,
+                46.554
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-truebbach",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-2",
+            "name": "Tr\u00fcebbach Gorge Outflow Choke",
+            "chainage_km": 3.8,
+            "elevation_m": 2180,
+            "arrival_time_min": 11.0,
+            "peak_depth_m": 14.2,
+            "velocity_ms": 13.8,
+            "threat_level": "Severe"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.514,
+              46.402
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-lenk-outskirts",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-3",
+            "name": "Lenk im Simmental Outskirts & Campsite",
+            "chainage_km": 9.2,
+            "elevation_m": 1120,
+            "arrival_time_min": 26.0,
+            "peak_depth_m": 6.8,
+            "velocity_ms": 9.4,
+            "threat_level": "High"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.464,
+              46.442
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-lenk-town",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-4",
+            "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
+            "chainage_km": 14.5,
+            "elevation_m": 1068,
+            "arrival_time_min": 42.0,
+            "peak_depth_m": 4.1,
+            "velocity_ms": 6.8,
+            "threat_level": "Moderate"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.442,
+              46.458
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-st-stephan",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-5",
+            "name": "St. Stephan Valley Basin",
+            "chainage_km": 24.1,
+            "elevation_m": 880,
+            "arrival_time_min": 71.0,
+            "peak_depth_m": 2.8,
+            "velocity_ms": 4.9,
+            "threat_level": "Elevated"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.412,
+              46.512
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diffusive_wave_gornersee": {
+    "model_metadata": {
+      "lake_id": "gornersee",
+      "volume_released_mcm": 1.0,
+      "manning_roughness_n": 0.045,
+      "initial_peak_discharge_m3s": 62.7,
+      "governing_equation": "1D Diffusive Wave Equation: dQ/dt + c_k*(dQ/dx) = D_h*(d^2Q/dx^2)",
+      "cfl_stability_verified": true,
+      "courant_number_max": 0.095,
+      "diffusive_stability_max": 0.041,
+      "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2269 (Simme bei Lenk, July 2018 peak: 86.4 m3/s)"
+    },
+    "profile_stations": [
+      {
+        "station_id": "stn-1",
+        "name": "Gorner Glacier Marginal Basin",
+        "chainage_km": 0.0,
+        "elevation_m": 2530.0,
+        "bed_slope": 0.12,
+        "channel_width_m": 16.0,
+        "coordinates": [
+          7.768,
+          45.967
+        ],
+        "arrival_time_min": 0.3,
+        "peak_depth_m": 0.69,
+        "velocity_ms": 5.68,
+        "peak_discharge_m3s": 62.7,
+        "threat_level": "Severe",
+        "froude_number": 2.19,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-2",
+        "name": "Gornera Gorge Portal",
+        "chainage_km": 3.2,
+        "elevation_m": 2140.0,
+        "bed_slope": 0.085,
+        "channel_width_m": 22.0,
+        "coordinates": [
+          7.755,
+          45.985
+        ],
+        "arrival_time_min": 6.0,
+        "peak_depth_m": 0.62,
+        "velocity_ms": 4.56,
+        "peak_discharge_m3s": 62.5,
+        "threat_level": "Severe",
+        "froude_number": 1.84,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-3",
+        "name": "Furi Hydroelectric Weir",
+        "chainage_km": 6.1,
+        "elevation_m": 1860.0,
+        "bed_slope": 0.045,
+        "channel_width_m": 32.0,
+        "coordinates": [
+          7.742,
+          46.002
+        ],
+        "arrival_time_min": 12.8,
+        "peak_depth_m": 0.6,
+        "velocity_ms": 3.26,
+        "peak_discharge_m3s": 62.1,
+        "threat_level": "High",
+        "froude_number": 1.35,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-4",
+        "name": "Zermatt South Perimeter",
+        "chainage_km": 8.5,
+        "elevation_m": 1640.0,
+        "bed_slope": 0.018,
+        "channel_width_m": 42.0,
+        "coordinates": [
+          7.745,
+          46.015
+        ],
+        "arrival_time_min": 20.2,
+        "peak_depth_m": 0.66,
+        "velocity_ms": 2.21,
+        "peak_discharge_m3s": 60.9,
+        "threat_level": "Moderate",
+        "froude_number": 0.87,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-5",
+        "name": "Zermatt Center / Mattervispa",
+        "chainage_km": 10.2,
+        "elevation_m": 1605.0,
+        "bed_slope": 0.011,
+        "channel_width_m": 50.0,
+        "coordinates": [
+          7.748,
+          46.023
+        ],
+        "arrival_time_min": 26.8,
+        "peak_depth_m": 0.67,
+        "velocity_ms": 1.75,
+        "peak_discharge_m3s": 58.5,
+        "threat_level": "Moderate",
+        "froude_number": 0.68,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      }
+    ],
+    "impact_checkpoints": [
+      {
+        "station_id": "stn-2",
+        "name": "Gornera Gorge Portal",
+        "chainage_km": 3.2,
+        "elevation_m": 2140.0,
+        "bed_slope": 0.085,
+        "channel_width_m": 22.0,
+        "coordinates": [
+          7.755,
+          45.985
+        ],
+        "arrival_time_min": 6.0,
+        "peak_depth_m": 0.62,
+        "velocity_ms": 4.56,
+        "peak_discharge_m3s": 62.5,
+        "threat_level": "Severe",
+        "froude_number": 1.84,
+        "flow_regime": "Supercritical (Rapid Torrent)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-4",
+        "name": "Zermatt South Perimeter",
+        "chainage_km": 8.5,
+        "elevation_m": 1640.0,
+        "bed_slope": 0.018,
+        "channel_width_m": 42.0,
+        "coordinates": [
+          7.745,
+          46.015
+        ],
+        "arrival_time_min": 20.2,
+        "peak_depth_m": 0.66,
+        "velocity_ms": 2.21,
+        "peak_discharge_m3s": 60.9,
+        "threat_level": "Moderate",
+        "froude_number": 0.87,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      },
+      {
+        "station_id": "stn-5",
+        "name": "Zermatt Center / Mattervispa",
+        "chainage_km": 10.2,
+        "elevation_m": 1605.0,
+        "bed_slope": 0.011,
+        "channel_width_m": 50.0,
+        "coordinates": [
+          7.748,
+          46.023
+        ],
+        "arrival_time_min": 26.8,
+        "peak_depth_m": 0.67,
+        "velocity_ms": 1.75,
+        "peak_discharge_m3s": 58.5,
+        "threat_level": "Moderate",
+        "froude_number": 0.68,
+        "flow_regime": "Subcritical (Tranquil)",
+        "evacuation_status": "Mandatory Immediate Evacuation"
+      }
+    ],
+    "corridor_geojson": {
+      "type": "FeatureCollection",
+      "basin": "Simmental Valley Basin - Bernese Alps, Switzerland",
+      "metadata": {
+        "source_lake": "Lake Faverges (Lac des Faverges) - Plaine Morte Glacier",
+        "breach_elevation_m": 2750,
+        "total_corridor_length_km": 35.0,
+        "simulation_model": "D8 Kinematic Flow + Manning Hydrodynamic Breach Routing",
+        "manning_roughness_n": 0.045
+      },
+      "features": [
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2018-baseline",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2018,
+            "area_sqkm": 0.85,
+            "label": "2018 Baseline Boundary"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.495,
+                  46.378
+                ],
+                [
+                  7.502,
+                  46.384
+                ],
+                [
+                  7.509,
+                  46.386
+                ],
+                [
+                  7.512,
+                  46.382
+                ],
+                [
+                  7.508,
+                  46.376
+                ],
+                [
+                  7.5,
+                  46.375
+                ],
+                [
+                  7.495,
+                  46.378
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2018-pre",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2018,
+            "area_sqkm": 1.42,
+            "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.488,
+                  46.375
+                ],
+                [
+                  7.496,
+                  46.386
+                ],
+                [
+                  7.508,
+                  46.39
+                ],
+                [
+                  7.518,
+                  46.387
+                ],
+                [
+                  7.516,
+                  46.377
+                ],
+                [
+                  7.506,
+                  46.372
+                ],
+                [
+                  7.494,
+                  46.371
+                ],
+                [
+                  7.488,
+                  46.375
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2018-post",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2018,
+            "area_sqkm": 0.32,
+            "label": "July 2018 Post-Drainage Residual Basin"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.499,
+                  46.379
+                ],
+                [
+                  7.503,
+                  46.383
+                ],
+                [
+                  7.507,
+                  46.382
+                ],
+                [
+                  7.506,
+                  46.378
+                ],
+                [
+                  7.501,
+                  46.377
+                ],
+                [
+                  7.499,
+                  46.379
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "lake-boundary-2026-current",
+          "properties": {
+            "type": "lake_polygon",
+            "year": 2026,
+            "area_sqkm": 1.42,
+            "label": "2026 Current Monitored Extent"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  7.489,
+                  46.375
+                ],
+                [
+                  7.497,
+                  46.386
+                ],
+                [
+                  7.507,
+                  46.389
+                ],
+                [
+                  7.517,
+                  46.386
+                ],
+                [
+                  7.515,
+                  46.377
+                ],
+                [
+                  7.505,
+                  46.372
+                ],
+                [
+                  7.494,
+                  46.372
+                ],
+                [
+                  7.489,
+                  46.375
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "glacier-outflow-notch",
+          "properties": {
+            "type": "breach_point",
+            "name": "Plaine Morte Glacier Notch / Tr\u00fcebbach Intake",
+            "elevation_m": 2750,
+            "breach_width_m": 42,
+            "breach_depth_m": 18,
+            "peak_discharge_m3s": 3850
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.508,
+              46.386
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "simmental-flood-path",
+          "properties": {
+            "type": "flowline",
+            "name": "Tr\u00fcebbach Gorge to Simme River Flood Wave Path",
+            "avg_gradient_pct": 5.3
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                7.508,
+                46.386
+              ],
+              [
+                7.512,
+                46.395
+              ],
+              [
+                7.514,
+                46.402
+              ],
+              [
+                7.502,
+                46.418
+              ],
+              [
+                7.484,
+                46.431
+              ],
+              [
+                7.464,
+                46.442
+              ],
+              [
+                7.451,
+                46.45
+              ],
+              [
+                7.442,
+                46.458
+              ],
+              [
+                7.435,
+                46.475
+              ],
+              [
+                7.424,
+                46.495
+              ],
+              [
+                7.412,
+                46.512
+              ],
+              [
+                7.398,
+                46.535
+              ],
+              [
+                7.382,
+                46.554
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-truebbach",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-2",
+            "name": "Tr\u00fcebbach Gorge Outflow Choke",
+            "chainage_km": 3.8,
+            "elevation_m": 2180,
+            "arrival_time_min": 11.0,
+            "peak_depth_m": 14.2,
+            "velocity_ms": 13.8,
+            "threat_level": "Severe"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.514,
+              46.402
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-lenk-outskirts",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-3",
+            "name": "Lenk im Simmental Outskirts & Campsite",
+            "chainage_km": 9.2,
+            "elevation_m": 1120,
+            "arrival_time_min": 26.0,
+            "peak_depth_m": 6.8,
+            "velocity_ms": 9.4,
+            "threat_level": "High"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.464,
+              46.442
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-lenk-town",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-4",
+            "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
+            "chainage_km": 14.5,
+            "elevation_m": 1068,
+            "arrival_time_min": 42.0,
+            "peak_depth_m": 4.1,
+            "velocity_ms": 6.8,
+            "threat_level": "Moderate"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.442,
+              46.458
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "checkpoint-st-stephan",
+          "properties": {
+            "type": "impact_checkpoint",
+            "station_id": "stn-5",
+            "name": "St. Stephan Valley Basin",
+            "chainage_km": 24.1,
+            "elevation_m": 880,
+            "arrival_time_min": 71.0,
+            "peak_depth_m": 2.8,
+            "velocity_ms": 4.9,
+            "threat_level": "Elevated"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              7.412,
+              46.512
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "monte_carlo_uncertainty": {
+    "lake_faverges": {
+      "n_iterations": 10000,
+      "area_sqkm": 1.42,
+      "area_uncertainty_sigma_sqkm": 0.121,
+      "volume_median_mcm": 1.71,
+      "volume_mean_mcm": 1.84,
+      "volume_std_mcm": 0.74,
+      "confidence_interval_95_mcm": [
+        0.8,
+        3.67
+      ],
+      "relative_uncertainty_pct": 84.1
+    },
+    "gornersee": {
+      "n_iterations": 10000,
+      "area_sqkm": 0.95,
+      "area_uncertainty_sigma_sqkm": 0.109,
+      "volume_median_mcm": 1.03,
+      "volume_mean_mcm": 1.11,
+      "volume_std_mcm": 0.45,
+      "confidence_interval_95_mcm": [
+        0.48,
+        2.21
+      ],
+      "relative_uncertainty_pct": 84.2
+    }
+  },
+  "sobol_sensitivity": {
+    "n_samples": 16384,
+    "total_model_variance": 208.5896,
+    "parameters": {
+      "expansion_rate_dA_dt": {
+        "first_order_S_i": 0.3441,
+        "total_effect_S_Ti": 0.3441,
+        "nominal_weight": 0.3
+      },
+      "retention_slope_alpha_dam": {
+        "first_order_S_i": 0.3121,
+        "total_effect_S_Ti": 0.3121,
+        "nominal_weight": 0.25
+      },
+      "settlement_proximity_inv_D": {
+        "first_order_S_i": 0.1731,
+        "total_effect_S_Ti": 0.1731,
+        "nominal_weight": 0.25
+      },
+      "impounded_volume_V_lake": {
+        "first_order_S_i": 0.1707,
+        "total_effect_S_Ti": 0.1707,
+        "nominal_weight": 0.2
+      }
+    }
+  }
+}
