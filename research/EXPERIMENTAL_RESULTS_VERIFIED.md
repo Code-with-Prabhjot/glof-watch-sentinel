@@ -15,7 +15,9 @@
 
 ## Table II-A: Quantitative Baseline Comparisons (Lake Faverges: 2018-07-26 S1A vs 2018-07-09 S2B)
 
-| Methodology | IoU (Jaccard) | Sørensen-Dice | Precision | Recall | Commission Error (%) | Shadow Comm. (%) | Threshold $T^*$ (dB) | Latency (ms) |
+> **Runtime Note:** Proposed pipeline runtime is **19.4 ms per AOI tile ($\sim 1.3 \times 10^5\text{ px}$), corresponding to 0.15 s normalized per $10^6\text{ pixels}$**.
+
+| Methodology | IoU (Jaccard) | Sørensen-Dice | Precision | Recall | Commission Error (%) | Shadow Comm. (%) | Threshold $T^*$ (dB) | Latency (ms/tile) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Proposed (Lee + RSLM + Dual-Pol)** | **0.4577** | **0.6280** | **0.9671** | 0.4649 | **3.29%** | **0.00%** | -17.46 | 19.4 |
 | Baseline 1: Global Otsu | 0.2195 | 0.3599 | 0.2855 | 0.4867 | 71.45% | 44.18% | -18.06 | 1.1 |
@@ -45,6 +47,7 @@
 ## Table IV-A: 1D Diffusive Wave Inundation Hydrodynamics (Lake Faverges -> Simmental Corridor)
 
 Governing Equation: $\frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\partial x} = D_h \frac{\partial^2 Q}{\partial x^2}$, Released Volume $V = 2.05\text{ MCM}$, FOEN Station 2269 Benchmark Peak $Q_{\text{obs}} = 86.4\text{ m}^3\text{/s}$ vs. Sim $Q_{\text{sim}} = 87.91\text{ m}^3\text{/s}$ (NSE = 0.9988, RMSE = 0.827 $\text{m}^3\text{/s}$, Peak Error = 1.75%).
+> **Chainage Note:** Outflow propagates **9.2 km down the Trüebbach Gorge to the Lenk valley outskirts and campsite (14.5 km river chainage to Lenk Town Center and FOEN Station 2269)**.
 > **Benchmark Framing Note:** The FOEN Station 2269 comparison curve is a **reconstructed benchmark hydrograph** parameterized from FOEN observed peak discharge ($86.4\text{ m}^3\text{/s}$) and *Ogier et al. (2021)* event duration.
 
 | Reach / Settlement Checkpoint | Chainage ($km$) | Elevation ($m$) | Bed Slope $S_0$ | Wave Arrival $t_{\text{arr}}$ ($min$) | Peak Discharge $Q_p$ ($m^3/s$) | Peak Depth $h_p$ ($m$) | Velocity $v_p$ ($m/s$) | Froude No. | Regime |
@@ -101,11 +104,11 @@ Released Volume $V = 0.62\text{ MCM}$, Initial Portal Peak $Q_0 = 48.0\text{ m}^
 % --- TABLE II: QUANTITATIVE BASELINE COMPARISON ---
 \begin{table}[htbp]
   \centering
-  \caption{Quantitative Evaluation of Proposed Dual-Pol SAR Pipeline Against Baselines on Lake Faverges.}
+  \caption{Quantitative Evaluation of Proposed Dual-Pol SAR Pipeline Against Baselines on Lake Faverges (19.4 ms per AOI tile of $\sim 1.3 \times 10^5\text{ px}$, corresponding to 0.15 s normalized per $10^6\text{ pixels}$).}
   \label{tab:baselines}
   \begin{tabular}{lccccccc}
     \toprule
-    Method & IoU & Dice & Precision & Recall & Comm. (\%) & Shadow (\%) & Latency (ms) \\
+    Method & IoU & Dice & Precision & Recall & Comm. (\%) & Shadow (\%) & Latency (ms/tile) \\
     \midrule
     \textbf{Proposed Pipeline} & \textbf{0.4577} & \textbf{0.6280} & \textbf{0.9671} & 0.4649 & \textbf{3.29\%} & \textbf{0.00\%} & 19.4 \\
     Global Otsu & 0.2195 & 0.3599 & 0.2855 & 0.4867 & 71.45\% & 44.18\% & 1.1 \\

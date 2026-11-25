@@ -487,7 +487,7 @@ def build_pdf_with_reportlab():
         "Downstream flood propagation is routed through a continuous 1D Diffusive Wave finite-difference hydrodynamic cascade (Cr &le; 0.5) with Manning roughness sensitivity bounds (<i>n</i> &isin; {0.035, 0.045, 0.060} s/m<sup>1/3</sup>). "
         f"Calibrated against the historic July 28, 2018 Lake Faverges drainage event (<i>A</i> = {mc_fav['area_sqkm']:.2f} km<sup>2</sup>, <i>V</i><sub>med</sub> = {mc_fav['volume_median_mcm']:.2f} MCM) on Plaine Morte "
         "Glacier and evaluated against a reconstructed benchmark hydrograph parameterized from Swiss FOEN/BAFU Station 2269 observed peak discharge "
-        f"(<i>Q</i><sub>obs</sub> = {foen['peak_obs_m3s']:.1f} m<sup>3</sup>/s vs. <i>Q</i><sub>sim</sub> = {foen['peak_sim_m3s']:.2f} m<sup>3</sup>/s, NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m<sup>3</sup>/s) and Ogier et al. (2021) event duration, the framework delivers sub-second operational execution ({bp['wall_clock_ms']:.1f} ms/tile; {norm_tile_s:.2f} s per 10<sup>6</sup> px) with verifiable physical consistency.</b>"
+        f"(<i>Q</i><sub>obs</sub> = {foen['peak_obs_m3s']:.1f} m<sup>3</sup>/s vs. <i>Q</i><sub>sim</sub> = {foen['peak_sim_m3s']:.2f} m<sup>3</sup>/s, NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m<sup>3</sup>/s) and Ogier et al. (2021) event duration, the framework delivers sub-second operational execution ({bp['wall_clock_ms']:.1f} ms per AOI tile of ~1.3 &times; 10<sup>5</sup> px, corresponding to {norm_tile_s:.2f} s normalized per 10<sup>6</sup> pixels) with verifiable physical consistency.</b>"
     )
 
     keywords_text = (
@@ -547,7 +547,7 @@ def build_pdf_with_reportlab():
         "margin of the Plaine Morte Glacier plateau in the Bernese and Valais Alps, Switzerland (46.381&deg;N, 7.502&deg;E; elevation: ~2,750 m AMSL). "
         "Plaine Morte spans ~7.3 km<sup>2</sup> as the largest plateau glacier in the Alps. The lake impounds meltwater against the cold ice margin. "
         "Historically, Lake Faverges drains via subglacial conduits into the Tr&uuml;ebbach Gorge, cascading through 1,600 m of vertical relief over "
-        "9.2 km directly into the Simme River Valley and the municipality of Lenk im Simmental (1,068 m AMSL) [5, 13].",
+        "9.2 km down the Tr&uuml;ebbach Gorge to the Lenk valley outskirts and campsite (14.5 km river chainage to Lenk Town Center and FOEN Station 2269, 1,068 m AMSL), directly endangering Lenk im Simmental [5, 13].",
         body_style
     ))
 
@@ -664,7 +664,7 @@ def build_pdf_with_reportlab():
 
     # TABLE II-A Insertion: Baseline Comparisons (Lake Faverges)
     story.append(Spacer(1, 4))
-    story.append(Paragraph("<b>TABLE II-A: Quantitative Baseline Comparisons (Lake Faverges July 2018)</b>", table_title_style))
+    story.append(Paragraph("<b>TABLE II-A: Quantitative Baseline Comparisons (Lake Faverges July 2018; 19.4 ms/tile at ~1.3×10⁵ px = 0.15 s/10⁶ px)</b>", table_title_style))
     b1 = b["baseline_1_global_otsu"]
     b2 = b["baseline_2_split_otsu"]
     b3 = b["baseline_3_random_forest"]
@@ -850,19 +850,19 @@ def build_pdf_with_reportlab():
     # =========================================================================
     story.append(Paragraph("VI. COMPUTATIONAL EFFICIENCY, SENSITIVITY & DISCUSSION", sec_style))
     story.append(Paragraph(
-        f"Total runtime is strictly linear (<i>O</i>(<i>N</i>) for Otsu segmentation, <i>O</i>(<i>M</i>) for 1D routing), completing in {bp['wall_clock_ms']:.1f} ms per tile ({norm_tile_s:.2f} s normalized per 10<sup>6</sup> px) on consumer CPUs without GPU VRAM dependencies.",
+        f"Total runtime is strictly linear (<i>O</i>(<i>N</i>) for Otsu segmentation, <i>O</i>(<i>M</i>) for 1D routing), completing in {bp['wall_clock_ms']:.1f} ms per AOI tile (~1.3 &times; 10<sup>5</sup> px), corresponding to {norm_tile_s:.2f} s normalized per 10<sup>6</sup> pixels on consumer CPUs without GPU VRAM dependencies.",
         body_style
     ))
 
     # TABLE IV Insertion: Architecture Benchmarks
     story.append(Spacer(1, 4))
-    story.append(Paragraph("<b>TABLE IV: Architecture Benchmark vs. Vision Foundation Models</b>", table_title_style))
+    story.append(Paragraph(f"<b>TABLE IV: Architecture Benchmark vs. Vision Foundation Models ({bp['wall_clock_ms']:.1f} ms/tile = {norm_tile_s:.2f} s per 10⁶ px)</b>", table_title_style))
     data_t4 = [
         [Paragraph('<b>Parameter / Metric</b>', th_style), Paragraph('<b>SAM / ViT</b>', th_style), Paragraph('<b>Mask R-CNN</b>', th_style), Paragraph('<b>This Work</b>', th_style)],
         [Paragraph('Hardware Target', td_left), Paragraph('NVIDIA A100', td_style), Paragraph('RTX 4090', td_style), Paragraph('<b>Intel Core i5</b>', td_style)],
         [Paragraph('Required VRAM', td_left), Paragraph('16.2 GB', td_style), Paragraph('8.4 GB', td_style), Paragraph('<b>0 MB (Zero-GPU)</b>', td_style)],
         [Paragraph('Host System RAM', td_left), Paragraph('32 GB', td_style), Paragraph('16 GB', td_style), Paragraph('<b>< 200 MB</b>', td_style)],
-        [Paragraph('Tile Latency (10⁶ px)', td_left), Paragraph('4.82 s', td_style), Paragraph('1.64 s', td_style), Paragraph(f"<b>{norm_tile_s:.2f} s ({bp['wall_clock_ms']:.1f} ms)</b>", td_style)],
+        [Paragraph('Tile Latency (10⁶ px)', td_left), Paragraph('4.82 s', td_style), Paragraph('1.64 s', td_style), Paragraph(f"<b>{bp['wall_clock_ms']:.1f} ms/tile ({norm_tile_s:.2f} s/10⁶ px)</b>", td_style)],
         [Paragraph('Shadow Hallucination', td_left), Paragraph('> 18%', td_style), Paragraph('9%', td_style), Paragraph(f"<b>{bp['shadow_commission_error_pct']:.2f}% (Purged)</b>", td_style)],
         [Paragraph('Deterministic Audit', td_left), Paragraph('No (Stochastic)', td_style), Paragraph('No (Weights)', td_style), Paragraph('<b>Yes (Analytical)</b>', td_style)]
     ]

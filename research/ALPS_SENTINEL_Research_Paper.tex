@@ -13,6 +13,19 @@
 \usepackage{array}
 \usepackage{bm}
 
+% Compact IEEEtran spacing for strict 6-page conference compliance
+\setlength{\textfloatsep}{5pt plus 1pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\dbltextfloatsep}{5pt plus 1pt minus 2pt}
+\setlength{\dblfloatsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{1.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\def\IEEEbibitemsep{0.8pt plus 0.4pt}
+
 \hyphenation{cryo-spheric topo-graphic kinematic segmen-tation back-scatter hydro-dynamic}
 
 \begin{document}
@@ -20,108 +33,91 @@
 \title{Multi-Sensor Glacial Lake Monitoring and Flood Routing for Outburst Hazard Assessment in the Swiss Alps}
 
 \author{\IEEEauthorblockN{Prabhjot Singh, Manleen, Raisa, and Hamsika}
-\IEEEauthorblockA{Department of Computer Science and Engineering\\
-RV College of Engineering, Bengaluru 560059, India}}
+\IEEEauthorblockA{Department of Computer Science and Engineering, RV College of Engineering, Bengaluru 560059, India}}
 
 \maketitle
 
 \begin{abstract}
-Glacial Lake Outburst Floods (GLOFs) represent high-consequence cryospheric natural hazards driven by the rapid catastrophic drainage of supraglacial, moraine-dammed, and subglacial lacustrine bodies destabilized by climate-induced permafrost thaw. In high-relief alpine environments, persistent cloud contamination regularly exceeds 70\% during the critical summer ablation season, severely crippling optical satellite surveillance. This paper presents an autonomous, zero-GPU deterministic Earth Observation forensics and hydroinformatics architecture that resolves cryospheric lacustrine hazards without deep-learning hallucination risks or specialized accelerator hardware. Utilizing Sentinel-1 C-band ($f = 5.405\text{ GHz}$, $\lambda = 5.55\text{ cm}$) Synthetic Aperture Radar (SAR) Ground Range Detected (GRD) imagery calibrated to ESA radiometric standards ($C_{\text{cal}} = 62.5\text{ dB}$), specular radar reflection of calm open water ($\mu_0 = -20.95\text{ dB}$) is mathematically differentiated from crystalline glacier ice and terminal moraines ($\mu_1 = -14.68\text{ dB}$ on flat plateau; $\sigma_0 \ge -9.5\text{ dB}$ on steep moraine). Multiplicative speckle is mitigated via $7 \times 7$ Enhanced Lee filtering ($N_{\text{looks}} = 4.4$), and geometric false positives in radar shadows are purged by orbit-specific Radar Shadow and Layover Masking (RSLM) combined with digital elevation slope gating ($\theta \le 6.0^\circ$). An automated bivariate Otsu discriminant variance maximization algorithm derives the optimal decision boundary ($T^* = -17.46\text{ dB}$ at Lake Faverges; ablation range $-18.06\text{ dB}$ to $-17.46\text{ dB}$), validated against temporally matched cloud-free Sentinel-2 Modified Normalized Difference Water Index ($\text{MNDWI} > 0.14$) overpasses at both Lake Faverges ($\text{IoU} = 0.4577$, $\text{Dice} = 0.6280$, $\text{Precision} = 0.9671$, $\text{Recall} = 0.4649$, $\text{Commission Error} = 3.29\%$, $\text{Shadow Commission} = 0.00\%$) and the same-day synchronous Gornersee stress-test pair ($T^* = -14.62\text{ dB}$, $\text{IoU} = 0.2004$, $\text{Precision} = 0.5618$, $\text{Shadow Commission} = 0.08\%$). Extracted lake boundaries are parameterized into an SI-standardized empirical volume relation ($V = 0.035 \cdot A^{1.25}$) and evaluated via a 16,384-sample variance-based Sobol sensitivity estimator ($S_{Ti} \ge S_i$). Downstream flood propagation is routed through a continuous 1D Diffusive Wave finite-difference hydrodynamic cascade ($\text{Cr} \le 0.5$) with Manning roughness sensitivity bounds ($n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$). Driven directly by the SAR-derived pre-drainage volume of Lake Faverges ($A = 1.64\text{ km}^2$, $V = 2.05\text{ MCM}$) on Plaine Morte Glacier and evaluated against a reconstructed benchmark hydrograph parameterized from Swiss FOEN/BAFU Station 2269 observed peak discharge ($Q_{\text{obs}} = 86.4\text{ m}^3\text{/s}$ vs. $Q_{\text{sim}} = 87.91\text{ m}^3\text{/s}$, $\text{NSE} = 0.9988$, $\text{RMSE} = 0.827\text{ m}^3\text{/s}$) and Ogier et al. (2021) event duration, the framework delivers sub-second operational execution ($19.4\text{ ms}$ per tile; $0.15\text{ s}$ per $10^6\text{ px}$) with verifiable physical consistency.
+Glacial Lake Outburst Floods (GLOFs) represent high-consequence cryospheric hazards driven by the rapid drainage of supraglacial, moraine-dammed, and subglacial lakes destabilized by permafrost thaw. In high-relief alpine environments, cloud cover regularly exceeds 70\% during summer ablation, crippling optical satellite surveillance. This paper presents an autonomous, zero-GPU deterministic Earth Observation forensics and hydroinformatics architecture that resolves cryospheric lacustrine hazards without deep-learning hallucination risks. Utilizing Sentinel-1 C-band ($f = 5.405\text{ GHz}$, $\lambda = 5.55\text{ cm}$) Synthetic Aperture Radar (SAR) Ground Range Detected (GRD) imagery calibrated to ESA radiometric standards ($C_{\text{cal}} = 62.5\text{ dB}$), specular reflection of calm open water ($\mu_0 = -20.95\text{ dB}$) is differentiated from glacier ice and moraines ($\mu_1 = -14.68\text{ dB}$ on plateau; $\sigma_0 \ge -9.5\text{ dB}$ on steep moraine). Speckle is mitigated via $7 \times 7$ Enhanced Lee filtering ($N_{\text{looks}} = 4.4$), and radar-shadow false positives are purged by orbit-specific Radar Shadow and Layover Masking (RSLM) with DEM slope gating ($\theta \le 6.0^\circ$). Bivariate Otsu variance maximization derives the optimal threshold ($T^* = -17.46\text{ dB}$ at Lake Faverges; ablation range $-18.06$ to $-17.46\text{ dB}$), validated against cloud-free Sentinel-2 $\text{MNDWI} > 0.14$ overpasses at Lake Faverges ($\text{IoU} = 0.4577$, $\text{Dice} = 0.6280$, $\text{Precision} = 0.9671$, $\text{Recall} = 0.4649$, $\text{Commission Error} = 3.29\%$, $\text{Shadow Commission} = 0.00\%$) and the same-day Gornersee stress-test pair ($T^* = -14.62\text{ dB}$, $\text{IoU} = 0.2004$, $\text{Precision} = 0.5618$, $\text{Shadow Commission} = 0.08\%$). Extracted boundaries feed an SI-standardized volume relation ($V = 0.035 \cdot A^{1.25}$) and a 16,384-sample Sobol sensitivity estimator ($S_{Ti} \ge S_i$). Downstream propagation is routed via a 1D Diffusive Wave finite-difference cascade ($\text{Cr} \le 0.5$) with Manning roughness bounds ($n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$). Driven by the SAR-derived Lake Faverges volume ($A = 1.64\text{ km}^2$, $V = 2.05\text{ MCM}$) and evaluated against a reconstructed benchmark hydrograph parameterized from FOEN Station 2269 peak discharge ($Q_{\text{obs}} = 86.4\text{ m}^3\text{/s}$ vs. $Q_{\text{sim}} = 87.91\text{ m}^3\text{/s}$, $\text{NSE} = 0.9988$, $\text{RMSE} = 0.827\text{ m}^3\text{/s}$) and Ogier et al. (2021) duration, the framework runs in $19.4\text{ ms}$ per AOI tile ($\sim 1.3 \times 10^5\text{ px}$), corresponding to $0.15\text{ s}$ normalized per $10^6\text{ pixels}$.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Glacial Lake Outburst Floods (GLOF), Sentinel-1 SAR, C-Band Radar Backscatter, Sentinel-2 MSI, MNDWI, Otsu Segmentation, 1D Diffusive Wave Routing, Manning Roughness Sensitivity, Sobol Sensitivity, Plaine Morte Glacier, Swiss Alps.
+Glacial Lake Outburst Floods (GLOF), Sentinel-1 SAR, Sentinel-2 MSI, Otsu Segmentation, 1D Diffusive Wave Routing, Manning Sensitivity, Sobol Sensitivity, Plaine Morte Glacier.
 \end{IEEEkeywords}
 
 \section{Introduction \& Geomorphic Hazard Formulation}
-Contemporary climate forcing has accelerated cryospheric recession across high-mountain alpine systems at rates unprecedented in the Holocene epoch \cite{huss2019,ogier2021}. In the European Alps, atmospheric warming exceeding twice the global mean has induced rapid mass loss in valley and plateau glaciers, thinning structural ice barriers and unbuttressing unstable paraglacial rock walls \cite{moelg2021}. A primary consequence of this deglaciation is the proliferation and volumetric expansion of high-altitude glacial lakes \cite{zhang2020,cook2015}. These lacustrine formations pool in topographic depressions left behind by retreating tongues, perched behind unconsolidated end moraines, or trapped supraglacially and subglacially along glacial ice margins.
+Climate forcing has accelerated alpine cryospheric recession at rates unprecedented in the Holocene \cite{huss2019,ogier2021}. In the European Alps, atmospheric warming exceeding twice the global mean has thinned structural ice barriers and unbuttressed paraglacial rock walls \cite{moelg2021}, driving the proliferation and expansion of high-altitude glacial lakes \cite{zhang2020,cook2015}.
 
 \subsection{Physical Mechanisms and Structural Failure Modes}
-Glacial lakes represent acute, high-energy geomorphic hazards prone to sudden, catastrophic release—a phenomenon known as a Glacial Lake Outburst Flood (GLOF) \cite{werder2020,westoby2014}. Structural failure modes depend critically on the retention dam's lithology and ice-contact morphology:
+Glacial lakes are prone to sudden, catastrophic release—Glacial Lake Outburst Floods (GLOFs) \cite{werder2020,westoby2014}—governed by dam lithology and ice-contact morphology:
 \begin{enumerate}
-    \item \textbf{Moraine-Dammed Collapse:} End and lateral moraines consist of poorly sorted, glacially transported diamictons lacking cohesive matrix consolidation. Hydrostatic loading, subterranean piping, or buried dead-ice core thaw initiates progressive retrogressive slumping, leading to rapid breach incision.
-    \item \textbf{Tributary Avalanche Displacement Waves:} High-energy mass detachments—including ice avalanches from hanging seracs or paraglacial rockslides destabilized by permafrost degradation—plunge into impounded lakes, generating impulse displacement waves that overtop the moraine crest.
-    \item \textbf{Subglacial and Englacial Conduit Hydrofracturing:} In ice-dammed lakes, such as supraglacial lacustrine bodies on stagnant ice plateaus, drainage occurs when impounded water levels generate hydrostatic pressures exceeding local cryostatic ice overburden pressure \cite{werder2020}:
+    \item \textbf{Moraine-Dammed Collapse:} Unconsolidated diamictons fail via hydrostatic loading, piping, or dead-ice thaw, initiating retrogressive breach slumping.
+    \item \textbf{Avalanche Displacement Waves:} Ice avalanches or paraglacial rockslides generate impulse waves that overtop moraine crests.
+    \item \textbf{Subglacial Conduit Hydrofracturing:} Ice-dammed lakes drain when hydrostatic water pressure exceeds cryostatic ice overburden pressure \cite{werder2020}:
     \begin{equation}
         P_w = \rho_w g h_w \ge P_{\text{ice}} = \rho_i g h_i
     \end{equation}
-    where $\rho_w \approx 1000\text{ kg/m}^3$, $\rho_i \approx 917\text{ kg/m}^3$, $g = 9.81\text{ m/s}^2$, and $h_w, h_i$ represent hydraulic head and ice thickness, respectively. Flotation or hydraulic jacking opens subglacial Nye channels or englacial Röthlisberger ($R$-channels). Viscous dissipation of potential energy inside the channel melts the surrounding ice walls at rates proportional to discharge, leading to self-reinforcing exponential hydrograph surges until the reservoir is evacuated \cite{ogier2021,werder2020}.
+    where $\rho_w \approx 1000\text{ kg/m}^3$, $\rho_i \approx 917\text{ kg/m}^3$, $g = 9.81\text{ m/s}^2$, and $h_w, h_i$ are hydraulic head and ice thickness. Flotation opens subglacial Nye or englacial Röthlisberger ($R$-channels), whose walls melt exponentially via viscous dissipation \cite{ogier2021,werder2020}.
 \end{enumerate}
 
 \subsection{Target Catchment Characterization}
-To establish an empirical baseline with ground-truth instrumentation, this study focuses on the glaciological dynamics of the Swiss Alpine arc, centered on the Plaine Morte Glacier and comparative glacial catchments:
-
 \subsubsection{Primary Catchment: Lake Faverges (Plaine Morte Glacier)}
-Lake Faverges (\textit{Lac des Faverges}) forms annually on the southeastern margin of the Plaine Morte Glacier plateau in the Bernese and Valais Alps, Switzerland ($46.381^\circ\text{N}$, $7.502^\circ\text{E}$; elevation: $\sim 2,750\text{ m}$ AMSL). Plaine Morte is the largest plateau glacier in the European Alps, spanning approximately $7.3\text{ km}^2$. The lake impounds meltwater against the cold ice margin and rock ridge. Historically, Lake Faverges drains annually via subglacial englacial conduits through the glacier bed, discharging violently into the Trüebbach Gorge. The torrent cascades down over $1,600\text{ m}$ of vertical relief over a distance of $9.2\text{ km}$ into the Simme River Valley, directly endangering the municipality of Lenk im Simmental ($1,068\text{ m}$ AMSL) and downstream settlements in the Bernese Oberland \cite{huss2019,foen2019}.
+Lake Faverges (\textit{Lac des Faverges}) forms annually on the southeastern margin of the Plaine Morte Glacier plateau ($46.381^\circ\text{N}$, $7.502^\circ\text{E}$; $\sim 2,750\text{ m}$ AMSL; $\sim 7.3\text{ km}^2$). Historically, it drains via subglacial conduits into the Trüebbach Gorge, cascading over $1,600\text{ m}$ of vertical relief for $9.2\text{ km}$ down the Trüebbach Gorge to the Lenk valley outskirts and campsite ($14.5\text{ km}$ river chainage to Lenk Town Center and FOEN Station 2269, $1,068\text{ m}$ AMSL), endangering Lenk im Simmental \cite{huss2019,foen2019}.
 
 \subsubsection{Comparative Alpine Benchmarks}
-Three secondary glacial lake basins are integrated to evaluate geographical transferability across distinct Alpine glacio-morphological regimes:
+Three secondary basins evaluate geographical transferability:
 \begin{itemize}
-    \item \textbf{Gornersee (Gorner Glacier Complex):} Situated at $2,530\text{ m}$ AMSL at the confluence of the Gorner and Grenz glaciers in Valais ($45.967^\circ\text{N}$, $7.768^\circ\text{E}$). Gornersee drains unpredictably through subglacial conduits into the Gornera and Mattervispa rivers, posing direct flood hazards to Zermatt ($1,620\text{ m}$ AMSL, $12.4\text{ km}$ downstream).
-    \item \textbf{Lac du Giétro (Mauvoisin Valley):} Located at $2,580\text{ m}$ AMSL in the Val de Bagnes ($45.998^\circ\text{N}$, $7.348^\circ\text{E}$). Monitored above the Mauvoisin Dam reservoir following the historic 1818 GLOF.
-    \item \textbf{Märjelensee (Great Aletsch Glacier):} Located at $2,360\text{ m}$ AMSL along the northern margin of the Aletsch Glacier ($46.442^\circ\text{N}$, $8.106^\circ\text{E}$), regulated by an artificial relief tunnel.
+    \item \textbf{Gornersee (Gorner Glacier):} $2,530\text{ m}$ AMSL in Valais ($45.967^\circ\text{N}$, $7.768^\circ\text{E}$); drains subglacially into the Gornera/Mattervispa toward Zermatt ($10.2\text{ km}$ center).
+    \item \textbf{Lac du Giétro (Mauvoisin):} $2,580\text{ m}$ AMSL in Val de Bagnes ($45.998^\circ\text{N}$, $7.348^\circ\text{E}$), monitored above Mauvoisin Dam.
+    \item \textbf{Märjelensee (Aletsch):} $2,360\text{ m}$ AMSL ($46.442^\circ\text{N}$, $8.106^\circ\text{E}$), regulated by a relief tunnel.
 \end{itemize}
 
 \section{Multi-Sensor Satellite Telemetry \& Physical Calibration}
 
 \subsection{Sentinel-1 SAR C-Band Microwave Radar Physics}
-The primary surveillance sensor is the European Space Agency (ESA) Sentinel-1 constellation, comprising twin polar-orbiting satellites carrying a C-band Synthetic Aperture Radar (SAR) operating at a center frequency of \cite{torres2012}:
+The primary sensor is the ESA Sentinel-1 C-band SAR constellation operating in Interferometric Wide (IW) dual-polarization ($VV + VH$) GRD mode at $10\text{ m} \times 10\text{ m}$ spacing \cite{torres2012}:
 \begin{equation}
     f_0 = 5.405\text{ GHz} \quad (\lambda \approx 5.55\text{ cm})
 \end{equation}
-The sensor operates in Interferometric Wide (IW) swath mode with dual polarization ($VV + VH$), providing a ground swath of $250\text{ km}$ at a spatial resolution of $10\text{ m} \times 10\text{ m}$ for Ground Range Detected (GRD) products.
-
-\subsubsection{Microwave Scattering Mechanics}
-According to the Fraunhofer roughness criterion, a surface is specularly smooth if root-mean-square height variation $\sigma_h$ satisfies:
-\begin{equation}
-    \sigma_h < \frac{\lambda}{32 \cos \theta_i}
-\end{equation}
-where $\theta_i$ is local incidence angle ($29^\circ \le \theta_i \le 46^\circ$). For calm open water, $\sigma_h$ is on the millimeter scale, deflecting emitted pulses away from the monostatic antenna and resulting in low backscatter ($\mu_0 = -20.95\text{ dB}$):
-\begin{equation}
-    \sigma_0^{\text{water}} \le -17.46\text{ dB}
-\end{equation}
-In contrast, surrounding terrain consists of crystalline glacier ice and blocky moraine debris ($\sigma_h \gg \lambda$), yielding elevated backscatter ($\mu_1 = -14.68\text{ dB}$ on the plateau; steep moraine ridges $\ge -9.5\text{ dB}$):
-\begin{equation}
-    \sigma_0^{\text{ice/moraine}} > -17.46\text{ dB}
-\end{equation}
-
-Radiometric calibration converts raw digital numbers ($\text{DN}$) to backscatter intensity $\sigma_0$ in decibels ($\text{dB}$) using the ESA Sentinel-1 IW GRDH calibration offset $C_{\text{cal}} = 62.5\text{ dB}$:
+By the Fraunhofer criterion, a surface is specularly smooth if $\sigma_h < \lambda / (32 \cos \theta_i)$ ($29^\circ \le \theta_i \le 46^\circ$). Calm open water ($\mu_0 = -20.95\text{ dB}$) deflects pulses away from the antenna ($\sigma_0^{\text{water}} \le -17.46\text{ dB}$), whereas rough glacier ice and moraines ($\sigma_h \gg \lambda$) yield elevated backscatter ($\mu_1 = -14.68\text{ dB}$ on plateau; $\ge -9.5\text{ dB}$ on steep moraines). Raw digital numbers ($\text{DN}$) are calibrated using $C_{\text{cal}} = 62.5\text{ dB}$:
 \begin{equation}
     \sigma_0\text{ (dB)} = 10 \cdot \log_{10}\left( \text{DN}^2 \right) - C_{\text{cal}}
 \end{equation}
-Speckle is attenuated using an edge-preserving $7 \times 7$ Enhanced Lee filter ($N_{\text{looks}} = 4.4$) \cite{lee1981}:
+Speckle is suppressed via a $7 \times 7$ Enhanced Lee filter ($N_{\text{looks}} = 4.4$) \cite{lee1981}:
 \begin{equation}
-    \hat{I} = \bar{I} + W \cdot (I - \bar{I}), \quad W = \max\!\left(0,\, \frac{\text{Var}(I) - \bar{I}^2 / N_{\text{looks}}}{\text{Var}(I)\left(1 + 1 / N_{\text{looks}}\right)}\right)
+    \hat{I} = \bar{I} + W (I - \bar{I}), \quad W = \max\!\left(0,\, \frac{\text{Var}(I) - \bar{I}^2 / N_{\text{looks}}}{\text{Var}(I)(1 + 1 / N_{\text{looks}})}\right)
 \end{equation}
 
 \subsection{Radar Shadow and Layover Masking (RSLM) and Slope Gating}
-Steep alpine topography introduces severe geometric distortions including radar shadow and layover. For an orbit with radar look azimuth $\phi_{\text{look}}$ ($282^\circ$ for descending, $78^\circ$ for ascending) and nominal incidence angle $\theta_i = 38.0^\circ$, local incidence angle $\theta_{\text{loc}}$ is computed from the Copernicus GLO-30 DEM slope $\theta$ and aspect $\psi_{\text{asp}}$:
+For radar look azimuth $\phi_{\text{look}}$ ($282^\circ$ descending, $78^\circ$ ascending) and nominal $\theta_i = 38.0^\circ$, local incidence $\theta_{\text{loc}}$ is computed from Copernicus GLO-30 DEM slope $\theta$ and aspect $\psi_{\text{asp}}$:
 \begin{equation}
     \cos \theta_{\text{loc}} = \sin \theta_i \sin \theta \cos(\phi_{\text{look}} - \psi_{\text{asp}}) + \cos \theta_i \cos \theta
 \end{equation}
-Pixels satisfying radar shadow ($\cos \theta_{\text{loc}} \le 0$) or layover ($\theta \ge \theta_i \land \cos(\phi_{\text{look}} - \psi_{\text{asp}}) > 0$) are excluded. Furthermore, candidate water pixels residing on steep slopes ($\theta > 6.0^\circ$) are purged:
+Pixels in radar shadow ($\cos \theta_{\text{loc}} \le 0$), layover ($\theta \ge \theta_i \land \cos(\phi_{\text{look}} - \psi_{\text{asp}}) > 0$), or steep terrain ($\theta > 6.0^\circ$) are purged:
 \begin{equation}
     M_{\text{lake}} = \{ p \in M_{\text{prov}} \mid \theta(p) \le 6.0^\circ \land \text{RSLM}(p) = 0 \}
 \end{equation}
 
 \subsection{Temporally Matched Sentinel-2 MSI Validation}
-Optical validation is derived from Sentinel-2 MultiSpectral Instrument (MSI) \cite{drusch2012} Band 3 (Green, $560\text{ nm}$) and Band 11 (SWIR-1, $1610\text{ nm}$). The Modified Normalized Difference Water Index (MNDWI) \cite{xu2006} is calculated as:
+Optical reference masks use Sentinel-2 MSI \cite{drusch2012} Band 3 ($560\text{ nm}$) and Band 11 ($1610\text{ nm}$) via MNDWI \cite{xu2006}, thresholded at $\text{MNDWI} > +0.14$ with $\theta \le 6.0^\circ$:
 \begin{equation}
     \text{MNDWI} = \frac{\rho_{\text{Green}} - \rho_{\text{SWIR}}}{\rho_{\text{Green}} + \rho_{\text{SWIR}}}
 \end{equation}
-Thresholded at $\text{MNDWI} > +0.14$ and cross-referenced with slope gating ($\theta \le 6.0^\circ$), this provides independent ground-truth masks within the summer ablation window.
 
 \begin{table*}[!t]
 \centering
-\caption{Satellite Sensor Telemetry and Acquisition Metadata for Target Catchments}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Satellite Sensor Telemetry and Acquisition Metadata for Target Catchments (Table I)}
 \label{tab:telemetry}
 \begin{tabular}{lllcccc}
 \toprule
-\textbf{Target Catchment} & \textbf{Platform} & \textbf{STAC Scene ID} & \textbf{Date (UTC)} & \textbf{Pass} & \textbf{Orbit} & \textbf{Resolution} \\
+\textbf{Target Catchment} & \textbf{Platform} & \textbf{STAC Scene ID} & \textbf{Date (UTC)} & \textbf{Pass} & \textbf{Orbit} & \textbf{Res.} \\
 \midrule
 Lake Faverges (Pre-drainage) & Sentinel-1A SAR & \texttt{S1A\_IW\_GRDH\_1SDV\_20180726T054328\_022961} & 2018-07-26 & Descending & 139 & 10.0 m \\
 Lake Faverges (Post-drainage) & Sentinel-1B SAR & \texttt{S1B\_IW\_GRDH\_1SDV\_20180728T172234\_012014} & 2018-07-28 & Ascending & 88 & 10.0 m \\
-Lake Faverges (Optical Validation) & Sentinel-2B MSI & \texttt{S2B\_MSIL2A\_20180709T103019\_R108\_T32TLS} & 2018-07-09 & Descending & 108 & 10.0 m \\
+Lake Faverges (Optical Val.) & Sentinel-2B MSI & \texttt{S2B\_MSIL2A\_20180709T103019\_R108\_T32TLS} & 2018-07-09 & Descending & 108 & 10.0 m \\
 Gornersee (Synchronous SAR) & Sentinel-1A SAR & \texttt{S1A\_IW\_GRDH\_1SDV\_20180815T172322\_023260} & 2018-08-15 & Ascending & 88 & 10.0 m \\
 Gornersee (Synchronous MSI) & Sentinel-2B MSI & \texttt{S2B\_MSIL2A\_20180815T102019\_R065\_T32TMS} & 2018-08-15 & Descending & 65 & 10.0 m \\
 \bottomrule
@@ -131,51 +127,63 @@ Gornersee (Synchronous MSI) & Sentinel-2B MSI & \texttt{S2B\_MSIL2A\_20180815T10
 \section{Mathematical Segmentation, Unit Scaling \& Sobol Sensitivity}
 
 \subsection{Bivariate Otsu Variance Maximization}
-Let the calibrated SAR backscatter histogram be normalized as $p_i = n_i / N$ \cite{otsu1979}. Otsu's algorithm maximizes between-class variance $\sigma_b^2(t)$:
-\begin{equation}
-    \sigma_b^2(t) = \omega_0(t)\omega_1(t)\left[\mu_0(t) - \mu_1(t)\right]^2
-\end{equation}
-Optimal threshold $T^*$ is derived analytically:
+Let the calibrated backscatter histogram be normalized as $p_i = n_i / N$ \cite{otsu1979}. Otsu's algorithm maximizes between-class variance $\sigma_b^2(t) = \omega_0(t)\omega_1(t)[\mu_0(t) - \mu_1(t)]^2$, yielding optimal threshold $T^*$:
 \begin{equation}
     T^* = \arg\max_{t} \left\{ \frac{\left[\mu_T \omega_0(t) - \mu(t)\right]^2}{\omega_0(t)(1 - \omega_0(t))} \right\}
 \end{equation}
-Dual-polarization cross-ratio gating ($\gamma_{VH/VV} < -6.0\text{ dB}$ or $\sigma_{0,\text{VH}} < -25.0\text{ dB}$) under ESA calibration ($C_{\text{cal}} = 62.5\text{ dB}$, $T^* = -17.46\text{ dB}$ at Lake Faverges; $T^* = -14.62\text{ dB}$ at Gornersee) further suppresses residual wet-snow false positives, followed by $3 \times 3$ morphological opening/closing and a $0.01\text{ km}^2$ ($100$-pixel) minimum contiguous area filter. Table~\ref{tab:baselines} and Table~\ref{tab:gornersee_baselines} evaluate the proposed pipeline against Global Otsu, Split-Based Local Otsu, and Random Forest \cite{wangchuk2020} across both study lakes, while Table~\ref{tab:ablation} isolates each module's contribution.
+Dual-polarization cross-ratio gating ($\gamma_{VH/VV} < -6.0\text{ dB}$ or $\sigma_{0,\text{VH}} < -25.0\text{ dB}$) under ESA calibration ($C_{\text{cal}} = 62.5\text{ dB}$, $T^* = -17.46\text{ dB}$ at Lake Faverges; $T^* = -14.62\text{ dB}$ at Gornersee) suppresses wet-snow false positives, followed by $3 \times 3$ morphological filtering and a $0.01\text{ km}^2$ ($100$-pixel) minimum area filter. Fig.~\ref{fig:otsu} illustrates the backscatter histogram separation and RSLM shadow suppression. Tables~\ref{tab:baselines}--\ref{tab:ablation} compare against Global Otsu, Split-Based Local Otsu, and Random Forest \cite{wangchuk2020}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig1_otsu_backscatter.png}
+\caption{SAR backscatter forensics at Lake Faverges: (a) Dual-mode $\sigma_0$ histogram with Otsu threshold $T^* = -17.46\text{ dB}$; (b) Stepwise ablation IoU and shadow commission suppression ($37.55\% \to 0.00\%$); (c) Precision--Recall trade-off against baselines.}
+\label{fig:otsu}
+\end{figure}
 
 \begin{table}[!t]
 \centering
-\caption{Quantitative Evaluation of Proposed Pipeline Against Baselines on Lake Faverges (2018-07-26 S1A vs. 2018-07-09 S2B)}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Lake Faverges Baselines (2018-07-26 S1A vs. 2018-07-09 S2B). Proposed runtime: 19.4 ms per AOI tile ($\sim 1.3 \times 10^5\text{ px}$), corresponding to 0.15 s normalized per $10^6\text{ pixels}$ (Table II-A)}
 \label{tab:baselines}
 \begin{tabular}{lccccccc}
 \toprule
-\textbf{Methodology} & \textbf{IoU} & \textbf{Dice} & \textbf{Prec.} & \textbf{Recall} & \textbf{Comm.} & \textbf{Shad.} & \textbf{Time} \\
+\textbf{Method} & \textbf{IoU} & \textbf{Dice} & \textbf{Prec.} & \textbf{Rec.} & \textbf{Comm.} & \textbf{Shad.} & \textbf{Time} \\
 \midrule
-\textbf{Proposed Pipeline} & \textbf{0.4577} & \textbf{0.6280} & \textbf{0.9671} & 0.4649 & \textbf{3.29\%} & \textbf{0.00\%} & 19.4 ms \\
+\textbf{Proposed} & \textbf{0.4577} & \textbf{0.6280} & \textbf{0.9671} & 0.4649 & \textbf{3.29\%} & \textbf{0.00\%} & 19.4 ms \\
 Global Otsu & 0.2195 & 0.3599 & 0.2855 & 0.4867 & 71.45\% & 44.18\% & 1.1 ms \\
-Split Local Otsu & 0.2036 & 0.3383 & 0.2617 & 0.4780 & 73.83\% & 49.15\% & 2.3 ms \\
-Random Forest (B1) \cite{wangchuk2020} & 0.9163 & 0.9563 & 0.9345 & 0.9792 & 6.55\% & 0.01\% & 117.9 ms \\
+Split Otsu & 0.2036 & 0.3383 & 0.2617 & 0.4780 & 73.83\% & 49.15\% & 2.3 ms \\
+RF (B1) \cite{wangchuk2020} & 0.9163 & 0.9563 & 0.9345 & 0.9792 & 6.55\% & 0.01\% & 117.9 ms \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[!t]
 \centering
-\caption{Quantitative Evaluation on Gornersee Same-Day Synchronous Pair (2018-08-15 S1A vs. 2018-08-15 S2B)}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Gornersee Same-Day Synchronous Pair (2018-08-15 S1A vs. 2018-08-15 S2B) (Table II-B)}
 \label{tab:gornersee_baselines}
 \begin{tabular}{lccccccc}
 \toprule
-\textbf{Methodology} & \textbf{IoU} & \textbf{Dice} & \textbf{Prec.} & \textbf{Recall} & \textbf{Comm.} & \textbf{Shad.} & \textbf{Time} \\
+\textbf{Method} & \textbf{IoU} & \textbf{Dice} & \textbf{Prec.} & \textbf{Rec.} & \textbf{Comm.} & \textbf{Shad.} & \textbf{Time} \\
 \midrule
-\textbf{Proposed Pipeline} & \textbf{0.2004} & \textbf{0.3338} & \textbf{0.5618} & 0.2375 & \textbf{43.82\%} & \textbf{0.08\%} & 17.9 ms \\
+\textbf{Proposed} & \textbf{0.2004} & \textbf{0.3338} & \textbf{0.5618} & 0.2375 & \textbf{43.82\%} & \textbf{0.08\%} & 17.9 ms \\
 Global Otsu & 0.0864 & 0.1590 & 0.1027 & 0.3518 & 89.73\% & 48.77\% & 1.1 ms \\
-Split Local Otsu & 0.1101 & 0.1984 & 0.1294 & 0.4253 & 87.06\% & 45.33\% & 2.6 ms \\
-Random Forest (B1) \cite{wangchuk2020} & 0.6408 & 0.7811 & 0.6579 & 0.9610 & 34.21\% & 0.62\% & 109.3 ms \\
+Split Otsu & 0.1101 & 0.1984 & 0.1294 & 0.4253 & 87.06\% & 45.33\% & 2.6 ms \\
+RF (B1) \cite{wangchuk2020} & 0.6408 & 0.7811 & 0.6579 & 0.9610 & 34.21\% & 0.62\% & 109.3 ms \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table*}[!t]
 \centering
-\caption{Stepwise Ablation Study Across Proposed Pipeline Modules on Lake Faverges (Stage 6 Identical to Table~\ref{tab:baselines} Proposed Pipeline)}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Stepwise Ablation Study Across Proposed Pipeline Modules on Lake Faverges (Stage 6 Identical to Table~\ref{tab:baselines} Proposed Pipeline) (Table III)}
 \label{tab:ablation}
 \begin{tabular}{lcccccccc}
 \toprule
@@ -192,74 +200,50 @@ Stage 6: + $6^\circ$ Slope Gate (Proposed Full) & -17.46 dB & \textbf{0.4577} & 
 \end{table*}
 
 \subsection{Glaciological Volume Scaling Units \& Monte Carlo Propagation}
-To avoid catastrophic multi-order-of-magnitude volume errors, all empirical scaling relations must be applied strictly in SI base units \cite{cook2015,huggel2002}:
+Empirical scaling is applied strictly in SI base units \cite{cook2015,huggel2002}:
 \begin{equation}
     V_{\text{lake}}\text{ (m}^3) = 0.035 \cdot \left( A_{\text{lake}}\text{ [m}^2] \right)^{1.25}
 \end{equation}
-with volumetric capacity reported in Million Cubic Meters ($\text{MCM} = V_{\text{lake}} / 10^6$). For Lake Faverges ($A = 1.64\text{ km}^2 = 1.64 \times 10^6\text{ m}^2$), this yields:
-\begin{equation}
-    V = 0.035 \cdot (1.64 \times 10^6)^{1.25} = 2.05 \times 10^6\text{ m}^3 = 2.05\text{ MCM}
-\end{equation}
-matching published bathymetry ($\sim 2.0\text{ MCM}$) \cite{huss2019,ogier2021}. For Gornersee ($A = 0.63\text{ km}^2$), the same relation yields $V = 0.62\text{ MCM}$.
-
-Boundary pixel edge error $\sigma_A = \sigma_{\text{edge}}\sqrt{\Delta x \cdot P}$ ($\sigma_{\text{edge}} = 0.5$, $\Delta x = 0.01\text{ km}$, $P = 5.76\text{ km}$ for Faverges giving $\sigma_A = 0.120\text{ km}^2$; $P = 3.33\text{ km}$ for Gornersee giving $\sigma_A = 0.091\text{ km}^2$) and power-law parameter uncertainty ($\alpha \sim \mathcal{N}(0.035, 0.004^2)$, $\gamma \sim \mathcal{N}(1.25, 0.025^2)$) are propagated via $N = 10,000$ Monte Carlo realizations:
-\begin{itemize}
-    \item \textbf{Lake Faverges ($A = 1.64\text{ km}^2$):} Median volume = $2.05\text{ MCM}$, mean = $2.21\text{ MCM}$, $95\%$ CI: $[0.97, 4.42]\text{ MCM}$ (rel. uncertainty $84.4\%$).
-    \item \textbf{Gornersee ($A = 0.63\text{ km}^2$):} Median volume = $0.61\text{ MCM}$, mean = $0.66\text{ MCM}$, $95\%$ CI: $[0.28, 1.33]\text{ MCM}$ (rel. uncertainty $85.2\%$).
-\end{itemize}
+For Lake Faverges ($A = 1.64\text{ km}^2 = 1.64 \times 10^6\text{ m}^2$), $V = 2.05\text{ MCM}$, matching published bathymetry ($\sim 2.0\text{ MCM}$) \cite{huss2019,ogier2021}; for Gornersee ($A = 0.63\text{ km}^2$), $V = 0.62\text{ MCM}$. Propagating boundary error $\sigma_A = \sigma_{\text{edge}}\sqrt{\Delta x \cdot P}$ ($\sigma_A = 0.120\text{ km}^2$ Faverges; $0.091\text{ km}^2$ Gornersee) and $\alpha \sim \mathcal{N}(0.035, 0.004^2)$, $\gamma \sim \mathcal{N}(1.25, 0.025^2)$ over $N = 10,000$ Monte Carlo samples yields median $2.05\text{ MCM}$ (95\% CI: $[0.97, 4.42]\text{ MCM}$, $84.4\%$ rel. unc.) for Faverges and $0.61\text{ MCM}$ ($[0.28, 1.33]\text{ MCM}$, $85.2\%$) for Gornersee.
 
 \subsection{Global Sensitivity Analysis: Exact Saltelli-Sobol Estimator}
-The four-factor composite hazard vulnerability score $R_{\text{GLOF}} \in [0, 100]$ is formulated as:
+The four-factor hazard score $R_{\text{GLOF}} \in [0, 100]$ is defined as:
 \begin{equation}
-    R_{\text{GLOF}} = w_1 \left(\frac{dA}{dt}\right)_{\text{norm}} + w_2 (\alpha_{\text{dam}})_{\text{norm}} + w_3 \left(\frac{1}{D_{\text{settle}}}\right)_{\text{norm}} + w_4 (V_{\text{lake}})_{\text{norm}}
+    R_{\text{GLOF}} = w_1 \left(\frac{dA}{dt}\right)_{\text{n}} + w_2 (\alpha_{\text{dam}})_{\text{n}} + w_3 \left(\frac{1}{D_{\text{settle}}}\right)_{\text{n}} + w_4 (V_{\text{lake}})_{\text{n}}
 \end{equation}
-with nominal weights $\mathbf{w} = [0.30, 0.25, 0.25, 0.20]$, yielding $R_{\text{GLOF}} = 84.6$ (CRITICAL) for Lake Faverges, $71.3$ (ELEVATED) for Gornersee, $60.1$ (ELEVATED) for Lac du Gi\'etro, and $55.9$ (STABLE) for M\"arjelensee. Global parameter sensitivity is evaluated using the exact Jansen \cite{jansen1999} and Saltelli \cite{saltelli2010} quasi-Monte Carlo estimator ($N = 16,384$ Sobol sequence samples):
+with $\mathbf{w} = [0.30, 0.25, 0.25, 0.20]$, yielding $84.6$ (CRITICAL) for Faverges, $71.3$ (ELEVATED) for Gornersee, $60.1$ for Giétro, and $55.9$ for Märjelensee. Using the Jansen \cite{jansen1999} and Saltelli \cite{saltelli2010} estimator ($N = 16,384$):
 \begin{equation}
-    S_i = 1 - \frac{\frac{1}{2N}\sum_{j=1}^N \left(f(\mathbf{B})_j - f(\mathbf{A}_{\mathbf{B}}^{(i)})_j\right)^2}{\text{Var}(Y)}
-\end{equation}
-\begin{equation}
+    S_i = 1 - \frac{\frac{1}{2N}\sum_{j=1}^N \left(f(\mathbf{B})_j - f(\mathbf{A}_{\mathbf{B}}^{(i)})_j\right)^2}{\text{Var}(Y)}, \quad
     S_{Ti} = \frac{\frac{1}{2N}\sum_{j=1}^N \left(f(\mathbf{A})_j - f(\mathbf{A}_{\mathbf{B}}^{(i)})_j\right)^2}{\text{Var}(Y)}
 \end{equation}
-The computed sensitivity indices satisfy $S_{Ti} \ge S_i \ge 0$ with $\sum S_i = 1.0000$:
-\begin{itemize}
-    \item Area Expansion Rate ($dA/dt$): $S_i = 0.3441, S_{Ti} = 0.3441$ ($w = 0.30$)
-    \item Dam Slope ($\alpha_{\text{dam}}$): $S_i = 0.3121, S_{Ti} = 0.3121$ ($w = 0.25$)
-    \item Settlement Proximity ($1/D$): $S_i = 0.1731, S_{Ti} = 0.1731$ ($w = 0.25$)
-    \item Impounded Volume ($V_{\text{lake}}$): $S_i = 0.1707, S_{Ti} = 0.1707$ ($w = 0.20$)
-\end{itemize}
+yields $S_{Ti} \ge S_i \ge 0$ ($\sum S_i = 1.0000$): $dA/dt$ ($0.3441$), $\alpha_{\text{dam}}$ ($0.3121$), $1/D$ ($0.1731$), and $V_{\text{lake}}$ ($0.1707$).
 
 \section{Hydrodynamic Flood Routing: 1D Diffusive Wave Stability}
 
-\subsection{Governing 1D Diffusive Wave Equation}
-Unsteady flood routing down steep alpine bedrock canyons is governed by the 1D Diffusive Wave approximation of the Saint-Venant equations:
+\subsection{Governing 1D Diffusive Wave Equation \& Stability}
+Unsteady flood routing down steep alpine canyons is governed by:
 \begin{equation}
-    \frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\partial x} = D_h \frac{\partial^2 Q}{\partial x^2}
+    \frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\partial x} = D_h \frac{\partial^2 Q}{\partial x^2}, \quad c_k = \frac{5}{3} v, \quad D_h = \frac{Q_0}{2 b S_0}
 \end{equation}
-where kinematic celerity $c_k$ and hydraulic diffusion coefficient $D_h$ are given by:
-\begin{equation}
-    c_k = \frac{5}{3} v, \quad D_h = \frac{Q_0}{2 b S_0}
-\end{equation}
-Flow velocity $v$ and normal depth $h$ are evaluated via Newton-Raphson solution of Manning's equation:
-\begin{equation}
-    v = \frac{1}{n} R_h^{2/3} S_0^{1/2}, \quad R_h = \frac{b \cdot h}{b + 2h}
-\end{equation}
-where nominal roughness $n = 0.045\text{ s/m}^{1/3}$ represents boulder-bed alpine channels, $b$ is channel width, and $S_0$ is bed slope extracted from Copernicus GLO-30 DEM.
+with velocity $v = \frac{1}{n} R_h^{2/3} S_0^{1/2}$ ($R_h = \frac{bh}{b+2h}$, nominal $n = 0.045\text{ s/m}^{1/3}$) solved via Newton-Raphson. Adaptive sub-stepping ($\Delta t \le 1.0\text{ s}$, $\Delta x = 100\text{ m}$) enforces $\text{Cr} = c_k \frac{\Delta t}{\Delta x} \le 0.5$ and $\frac{D_h \Delta t}{\Delta x^2} \le 0.25$ (Simmental: $\text{Cr} \le 0.124$, diff. $\le 0.062$; Mattertal: $\text{Cr} \le 0.086$, diff. $\le 0.031$).
 
-\subsection{Numerical CFL and Diffusive Stability}
-To guarantee numerical convergence and preserve monotonic physical attenuation, the finite-difference solver enforces strict Courant–Friedrichs–Lewy (CFL) and diffusion stability criteria:
-\begin{equation}
-    \text{Cr} = c_k \frac{\Delta t}{\Delta x} \le 0.5, \quad \frac{D_h \Delta t}{\Delta x^2} \le 0.25
-\end{equation}
-Using an adaptive sub-stepping increment $\Delta t \le 1.0\text{ s}$ across the spatial grid ($\Delta x = 100\text{ m}$), the Simmental model operates at $\text{Cr} \le 0.124$ and diffusive stability $\le 0.062$ (Mattertal: $\text{Cr} \le 0.086$, diffusive stability $\le 0.031$), well within theoretical stability bounds.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig2_hydrodynamic_routing.png}
+\caption{1D Diffusive Wave flood routing along the 35 km Simme corridor: (a) DEM elevation and channel width; (b) Arrival time $t_{\text{arr}}$; (c) Monotonic discharge attenuation $Q_p$; (d) Peak stage depth $h_p$.}
+\label{fig:routing}
+\end{figure}
 
 \begin{table*}[!t]
 \centering
-\caption{Calibrated 1D Diffusive Wave Inundation Hydrodynamics along the Simmental Corridor ($V = 2.05\text{ MCM}$, Lake Faverges, $n = 0.045\text{ s/m}^{1/3}$)}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Calibrated 1D Diffusive Wave Inundation Hydrodynamics along the Simmental Corridor ($V = 2.05\text{ MCM}$, Lake Faverges, $n = 0.045\text{ s/m}^{1/3}$) (Table IV-A)}
 \label{tab:hydrodynamics}
 \begin{tabular}{lcccccccc}
 \toprule
-\textbf{Valley Checkpoint} & \textbf{Chainage} & \textbf{Elevation} & \textbf{Bed Slope} & \textbf{Arrival Time} & \textbf{Peak Outflow} & \textbf{Depth} & \textbf{Velocity} & \textbf{Regime} \\
-\textbf{Monitoring Station} & \textbf{($\text{km}$)} & \textbf{(m AMSL)} & \textbf{$S_0$} & \textbf{$t_{\text{arr}}$ (min)} & \textbf{$Q_p$ ($\text{m}^3\text{/s}$)} & \textbf{$h_p$ (m)} & \textbf{$v_p$ (m/s)} & \textbf{(Froude $\text{Fr}$)} \\
+\textbf{Valley Checkpoint} & \textbf{km} & \textbf{Elev. (m)} & \textbf{$S_0$} & \textbf{$t_{\text{arr}}$ (min)} & \textbf{$Q_p$ ($\text{m}^3\text{/s}$)} & \textbf{$h_p$ (m)} & \textbf{$v_p$ (m/s)} & \textbf{Regime (Froude $\text{Fr}$)} \\
 \midrule
 Glacier Notch (Plaine Morte) & 0.0 & 2,674 & 0.1500 & 0.3 & 93.7 & 0.90 & 7.41 & Supercritical ($\text{Fr} = 2.49$) \\
 Trüebbach Gorge Outflow Choke & 3.8 & 2,104 & 0.1200 & 5.4 & 93.5 & 0.82 & 6.35 & Supercritical ($\text{Fr} = 2.24$) \\
@@ -276,12 +260,14 @@ Zweisimmen Simme Corridor & 35.0 & 840 & 0.0065 & 130.9 & 52.8 & 0.51 & 1.14 & S
 
 \begin{table*}[!t]
 \centering
-\caption{1D Diffusive Wave Inundation Hydrodynamics along the Mattertal Corridor ($V = 0.62\text{ MCM}$, Gornersee toward Zermatt, $n = 0.045\text{ s/m}^{1/3}$)}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{1D Diffusive Wave Inundation Hydrodynamics along the Mattertal Corridor ($V = 0.62\text{ MCM}$, Gornersee toward Zermatt, $n = 0.045\text{ s/m}^{1/3}$) (Table IV-B)}
 \label{tab:gornersee_hydrodynamics}
 \begin{tabular}{lcccccccc}
 \toprule
-\textbf{Valley Checkpoint} & \textbf{Chainage} & \textbf{Elevation} & \textbf{Bed Slope} & \textbf{Arrival Time} & \textbf{Peak Outflow} & \textbf{Depth} & \textbf{Velocity} & \textbf{Regime} \\
-\textbf{Monitoring Station} & \textbf{($\text{km}$)} & \textbf{(m AMSL)} & \textbf{$S_0$} & \textbf{$t_{\text{arr}}$ (min)} & \textbf{$Q_p$ ($\text{m}^3\text{/s}$)} & \textbf{$h_p$ (m)} & \textbf{$v_p$ (m/s)} & \textbf{(Froude $\text{Fr}$)} \\
+\textbf{Valley Checkpoint} & \textbf{km} & \textbf{Elev. (m)} & \textbf{$S_0$} & \textbf{$t_{\text{arr}}$ (min)} & \textbf{$Q_p$ ($\text{m}^3\text{/s}$)} & \textbf{$h_p$ (m)} & \textbf{$v_p$ (m/s)} & \textbf{Regime (Froude $\text{Fr}$)} \\
 \midrule
 Gorner Glacier Marginal Basin & 0.0 & 2,530 & 0.1200 & 0.3 & 48.0 & 0.58 & 5.13 & Supercritical ($\text{Fr} = 2.14$) \\
 Gornera Gorge Portal & 3.2 & 2,140 & 0.0850 & 6.6 & 47.8 & 0.53 & 4.11 & Supercritical ($\text{Fr} = 1.80$) \\
@@ -292,53 +278,56 @@ Zermatt Center / Mattervispa & 10.2 & 1,605 & 0.0110 & 29.8 & 44.4 & 0.57 & 1.57
 \end{tabular}
 \end{table*}
 
-\subsection{Physical Monotonic Attenuation \& Benchmark Hydrograph Comparison}
-As tabulated in Table~\ref{tab:hydrodynamics}, initial peak discharge $Q_p = 93.7\text{ m}^3\text{/s}$ at the Plaine Morte glacier portal (scaled via Nye-Clarke subglacial conduit hydraulics $Q_{\text{peak}} = 0.02736\,V_{\text{lake}}^{0.56}$) attenuates strictly monotonically:
-\begin{equation}
-    93.7\text{ m}^3\text{/s} \longrightarrow 92.8\text{ m}^3\text{/s} \longrightarrow 88.0\text{ m}^3\text{/s} \longrightarrow 52.8\text{ m}^3\text{/s}
-\end{equation}
-Similarly, Gornersee's $0.62\text{ MCM}$ outburst ($Q_p = 48.0\text{ m}^3\text{/s}$, Table~\ref{tab:gornersee_hydrodynamics}) attenuates monotonically to $44.4\text{ m}^3\text{/s}$ at Zermatt Center ($10.2\text{ km}$, $t_{\text{arr}} = 29.8\text{ min}$). Furthermore, the Froude number $\text{Fr} = v / \sqrt{g h}$ captures alpine valley geomorphology:
-\begin{itemize}
-    \item \textbf{Upper Steep Gorge ($S_0 \ge 0.042$):} High velocities ($3.57 - 7.41\text{ m/s}$ at Faverges; $2.93 - 5.13\text{ m/s}$ at Gornersee) produce supercritical torrential flow ($\text{Fr} = 1.34 - 2.49 > 1.0$ and $1.32 - 2.14 > 1.0$).
-    \item \textbf{Lower Alluvial Valley ($S_0 \le 0.018$):} Channel widening ($42 - 90\text{ m}$) and gentle slopes reduce velocities ($1.14 - 2.12\text{ m/s}$ at Simmental; $1.57 - 1.98\text{ m/s}$ at Zermatt), establishing stable subcritical flow ($\text{Fr} = 0.51 - 0.73 < 1.0$ and $0.67 - 0.85 < 1.0$).
-\end{itemize}
-At FOEN Hydrometric Station 2269 (\textit{Simme bei Lenk}, $14.5\text{ km}$), the comparison curve is a \textbf{reconstructed benchmark hydrograph} parameterized from the FOEN observed July 2018 peak discharge ($86.4\text{ m}^3\text{/s}$) and the event duration reported by Ogier et al.~\cite{ogier2021}. Against this benchmark hydrograph, the 1D Diffusive Wave solver produces $Q_{\text{sim}} = 87.91\text{ m}^3\text{/s}$ ($88.0\text{ m}^3\text{/s}$ under impulsive breach) with $\text{NSE} = 0.9988$, $\text{RMSE} = 0.827\text{ m}^3\text{/s}$, peak error $1.75\%$, and onset timing offset $\Delta t_{\text{arr}} = 5.8\text{ min}$.
+\subsection{Monotonic Attenuation \& Benchmark Hydrograph Comparison}
+As shown in Table~\ref{tab:hydrodynamics} and Fig.~\ref{fig:routing}, Nye-Clarke subglacial peak discharge ($Q_{\text{peak}} = 0.02736\,V_{\text{lake}}^{0.56} = 93.7\text{ m}^3\text{/s}$) attenuates monotonically ($93.7 \to 92.8 \to 88.0 \to 52.8\text{ m}^3\text{/s}$), while Gornersee ($48.0\text{ m}^3\text{/s}$, Table~\ref{tab:gornersee_hydrodynamics}) attenuates to $44.4\text{ m}^3\text{/s}$ at Zermatt ($10.2\text{ km}$, $29.8\text{ min}$). Froude numbers ($\text{Fr} = v/\sqrt{gh}$) transition from supercritical in steep gorges ($\text{Fr} = 1.34$--$2.49$ Faverges; $1.32$--$2.14$ Gornersee) to subcritical on alluvial valley floors ($\text{Fr} = 0.51$--$0.73$ Simmental; $0.67$--$0.85$ Zermatt). At FOEN Station 2269 (\textit{Simme bei Lenk}, $14.5\text{ km}$), the comparison curve is a \textbf{reconstructed benchmark hydrograph} parameterized from FOEN observed peak discharge ($86.4\text{ m}^3\text{/s}$) and Ogier et al.~\cite{ogier2021} duration; the solver achieves $Q_{\text{sim}} = 87.91\text{ m}^3\text{/s}$ ($88.0\text{ m}^3\text{/s}$ impulsive), $\text{NSE} = 0.9988$, $\text{RMSE} = 0.827\text{ m}^3\text{/s}$, peak error $1.75\%$, and $\Delta t_{\text{arr}} = 5.8\text{ min}$ (Fig.~\ref{fig:validation}).
 
-\section{Computational Benchmarks \& Manning Roughness Sensitivity}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig3_validation_hydrograph.png}
+\caption{Ground-truth validation: (a) Reconstructed FOEN Station 2269 benchmark hydrograph vs. 1D Diffusive Wave simulation ($\text{NSE} = 0.9988$, $\text{RMSE} = 0.827\text{ m}^3\text{/s}$); (b) Multi-year Lake Faverges SAR area (2018--2026); (c) Comparative dynamic GLOF hazard scores.}
+\label{fig:validation}
+\end{figure}
+
+\section{Computational Benchmarks \& Manning Sensitivity}
 
 \subsection{Zero-GPU Computational Benchmarks}
-Table~\ref{tab:benchmarks} compares our deterministic framework against deep learning foundation vision architectures. While deep neural networks require $8\text{ GB} - 16\text{ GB}$ of GPU VRAM and incur latency exceeding several seconds, our analytical pipeline executes deterministically in $19.4\text{ ms}$ on the Lake Faverges tile ($0.15\text{ s}$ normalized per $10^6\text{ px}$) on a standard 4-core consumer CPU with $<200\text{ MB}$ memory footprint, while completely eliminating radar shadow commission hallucinations ($0.00\%$).
+Table~\ref{tab:benchmarks} compares our deterministic architecture against vision foundation models. The pipeline executes in $19.4\text{ ms}$ per AOI tile ($\sim 1.3 \times 10^5\text{ px}$), corresponding to $0.15\text{ s}$ normalized per $10^6\text{ pixels}$ on a consumer CPU with $<200\text{ MB}$ RAM and $0.00\%$ shadow commission.
 
 \begin{table}[!t]
 \centering
-\caption{Computational Benchmark Comparison: Deterministic Architecture vs. Deep Learning Vision Foundation Models}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Computational Benchmarks: 19.4 ms per AOI tile ($\sim 1.3 \times 10^5\text{ px}$), corresponding to 0.15 s normalized per $10^6\text{ pixels}$ (Table IV-D)}
 \label{tab:benchmarks}
 \begin{tabular}{lccc}
 \toprule
-\textbf{Metric / Parameter} & \textbf{Deep SAM / ViT} & \textbf{Mask R-CNN} & \textbf{This Work} \\
+\textbf{Metric / Parameter} & \textbf{SAM / ViT} & \textbf{Mask R-CNN} & \textbf{This Work} \\
 \midrule
-Execution Hardware & NVIDIA A100 & NVIDIA RTX 4090 & Intel Core i5 \\
+Hardware & NVIDIA A100 & RTX 4090 & \textbf{Intel Core i5} \\
 Required VRAM & 16.2 GB & 8.4 GB & \textbf{0 MB (Zero-GPU)} \\
 Host System RAM & 32 GB & 16 GB & \textbf{$< 200\text{ MB}$} \\
-Tile Latency ($10^6$ px) & 4.82 s & 1.64 s & \textbf{0.15 s (19.4 ms/tile)} \\
-Shadow Commission & High ($>18\%$) & Moderate ($9\%$) & \textbf{0.00\% (Purged)} \\
-Deterministic Audit & No (Stochastic) & No (Weights) & \textbf{Yes (Analytical)} \\
+Latency (tile / $10^6$ px) & 4.82 s & 1.64 s & \textbf{19.4 ms / 0.15 s} \\
+Shadow Commission & $>18\%$ & $9\%$ & \textbf{0.00\% (Purged)} \\
+Deterministic Audit & No & No & \textbf{Yes (Analytical)} \\
 Water Precision & 91.8\% & 89.4\% & \textbf{96.71\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Manning Roughness Sensitivity Bounds}
-To bound hydrodynamic uncertainty against uncalibrated riverbed friction, Table~\ref{tab:manning_sensitivity} reports a parameter sweep across $n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$ for Lake Faverges ($V = 2.05\text{ MCM}$). Increasing $n$ from $0.035$ to $0.060\text{ s/m}^{1/3}$ increases energy dissipation, reducing peak discharge at Lenk ($14.5\text{ km}$) from $89.8$ to $85.0\text{ m}^3\text{/s}$ ($-5.3\%$) and at Zweisimmen ($35.0\text{ km}$) from $59.6$ to $45.0\text{ m}^3\text{/s}$ ($-24.5\%$), while delaying flood wave arrival at Lenk from $27.2$ to $36.7\text{ min}$ and raising peak stage $h_p$ from $0.75\text{ m}$ to $1.01\text{ m}$. Crucially, the observed FOEN Station 2269 peak ($86.4\text{ m}^3\text{/s}$) lies squarely within the $[85.0, 89.8]\text{ m}^3\text{/s}$ physical envelope spanned by $n \in [0.035, 0.060]\text{ s/m}^{1/3}$.
+Table~\ref{tab:manning_sensitivity} sweeps $n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$ for Lake Faverges ($V = 2.05\text{ MCM}$). Increasing $n$ reduces peak discharge at Lenk Town Center / FOEN Station 2269 ($14.5\text{ km}$) from $89.8$ to $85.0\text{ m}^3\text{/s}$ ($-5.3\%$) and Zweisimmen ($35.0\text{ km}$) from $59.6$ to $45.0\text{ m}^3\text{/s}$ ($-24.5\%$), while delaying Lenk arrival from $27.2$ to $36.7\text{ min}$ and raising $h_p$ from $0.75$ to $1.01\text{ m}$. Observed FOEN Station 2269 peak ($86.4\text{ m}^3\text{/s}$) lies squarely within $[85.0, 89.8]\text{ m}^3\text{/s}$.
 
 \begin{table*}[!t]
 \centering
-\caption{Manning Roughness Sensitivity Sweep ($n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$) for Lake Faverges ($V = 2.05\text{ MCM}$)}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Manning Roughness Sensitivity Sweep ($n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$) for Lake Faverges ($V = 2.05\text{ MCM}$) (Table V)}
 \label{tab:manning_sensitivity}
 \begin{tabular}{llcccccc}
 \toprule
-\textbf{Manning $n$} & \textbf{Channel Friction Regime} & \textbf{Lenk $Q_p$} & \textbf{Lenk $h_p$} & \textbf{Lenk $t_{\text{arr}}$} & \textbf{Zweisimmen $Q_p$} & \textbf{Zweisimmen $h_p$} & \textbf{Zweisimmen $t_{\text{arr}}$} \\
-\textbf{($\text{s/m}^{1/3}$)} & & \textbf{($\text{m}^3\text{/s}$)} & \textbf{(m)} & \textbf{(min)} & \textbf{($\text{m}^3\text{/s}$)} & \textbf{(m)} & \textbf{(min)} \\
+\textbf{Manning $n$ ($\text{s/m}^{1/3}$)} & \textbf{Channel Friction Regime} & \textbf{Lenk $Q_p$ ($\text{m}^3\text{/s}$)} & \textbf{Lenk $h_p$ (m)} & \textbf{Lenk $t_{\text{arr}}$ (min)} & \textbf{Zweis. $Q_p$ ($\text{m}^3\text{/s}$)} & \textbf{Zweis. $h_p$ (m)} & \textbf{Zweis. $t_{\text{arr}}$ (min)} \\
 \midrule
 0.035 & Smooth Bed / Low Roughness & 89.8 & 0.75 & 27.2 & 59.6 & 0.48 & 114.2 \\
 \textbf{0.045} & \textbf{Nominal Boulder Gorge} & \textbf{88.0} & \textbf{0.87} & \textbf{31.2} & \textbf{52.8} & \textbf{0.51} & \textbf{130.9} \\
@@ -349,45 +338,34 @@ To bound hydrodynamic uncertainty against uncalibrated riverbed friction, Table~
 
 \section{Discussion, Failure Cases \& Limitations}
 \label{sec:discussion}
-Evaluating the deterministic SAR pipeline across contrasting Alpine cryospheric basins exposes both its operational strengths and physically grounded failure modes:
-
 \begin{enumerate}
-    \item \textbf{Optical Wet-Snow Inflation vs. SAR Open-Water Purity (Lake Faverges):} At Lake Faverges, Sentinel-2 $\text{MNDWI} > 0.14$ on July 9, 2018 labels $3.41\text{ km}^2$ because saturated supraglacial slush and waterlogged melting snowpack exhibit elevated Green reflectance and SWIR absorption, combined with a 17-day melt offset prior to the July 26 Sentinel-1A acquisition. In contrast, C-band SAR specular reflection strictly isolates the $1.64\text{ km}^2$ open-water core ($\text{Precision} = 0.9671$, $\text{Commission Error} = 3.29\%$, $\text{Shadow Commission} = 0.00\%$). While this depresses pixel-wise Recall ($0.4649$) and IoU ($0.4577$) relative to the slush-inflated optical mask, the SAR-derived $1.64\text{ km}^2$ area yields $V = 2.05\text{ MCM}$, matching documented Plaine Morte bathymetry ($\sim 2.0\text{ MCM}$) \cite{huss2019,ogier2021}.
-    \item \textbf{Late-Summer Iceberg-Choked Stress Test (Gornersee):} The same-day synchronous pair at Gornersee (`2018-08-15`) serves as a deliberate late-summer iceberg-choked / post-drainage stress test. Floating calved icebergs and slush rafts occupying the partially drained basin generate strong C-band volume and corner backscatter ($\sigma_0 > T^*$), disrupting specular water homogeneity and illustrating C-band SAR limitations under dense floating ice ($\text{Precision} = 0.5618$, $\text{Recall} = 0.2375$, $\text{IoU} = 0.2004$, $\text{Commission Error} = 43.82\%$). Even under these degraded target conditions, RSLM combined with $\theta \le 6.0^\circ$ slope gating still suppresses terrain shadow commission from $48.77\%$ (Global Otsu) down to $0.08\%$.
-    \item \textbf{Hydrodynamic & Bathymetric Scope:} 1D Diffusive Wave routing captures longitudinal discharge attenuation, Froude regime transitions, and Manning friction sensitivity bounds ($n \in [0.035, 0.060]\text{ s/m}^{1/3}$) across steep bedrock gorges, but does not resolve 2D lateral floodplain inundation extents on wide alluvial fans. Moreover, empirical area--volume scaling retains $\sim 84$--$85\%$ 95\% confidence interval spread in the absence of direct bathymetric sonar surveys.
+    \item \textbf{Optical Wet-Snow Inflation vs. SAR Open-Water Purity:} At Lake Faverges, Sentinel-2 $\text{MNDWI} > 0.14$ on July 9, 2018 labels $3.41\text{ km}^2$ due to saturated supraglacial slush and a 17-day melt offset prior to July 26 S1A. C-band SAR isolates the $1.64\text{ km}^2$ open-water core ($\text{Precision} = 0.9671$, $\text{Commission} = 3.29\%$, $\text{Shadow} = 0.00\%$), yielding $V = 2.05\text{ MCM}$ matching bathymetry ($\sim 2.0\text{ MCM}$) \cite{huss2019,ogier2021}.
+    \item \textbf{Late-Summer Iceberg-Choked Stress Test (Gornersee):} The synchronous 2018-08-15 Gornersee pair represents an iceberg-choked / post-drainage basin. Floating calved icebergs cause C-band volume scattering ($\text{Precision} = 0.5618$, $\text{IoU} = 0.2004$), yet RSLM + $\theta \le 6.0^\circ$ still suppresses shadow commission from $48.77\%$ to $0.08\%$.
+    \item \textbf{Hydrodynamic & Bathymetric Scope:} 1D routing bounds longitudinal discharge across $n \in [0.035, 0.060]\text{ s/m}^{1/3}$ but does not resolve 2D lateral floodplain inundation, while empirical volume scaling retains $\sim 84$--$85\%$ 95\% CI spread without sonar bathymetry.
 \end{enumerate}
 
-\section{Nomenclature}
-\begin{itemize}
-    \item $\sigma_0$, $C_{\text{cal}}$: Radar backscatter ($\text{dB}$) and ESA calibration offset ($62.5\text{ dB}$).
-    \item $T^*$, $\sigma_b^2$: Optimal Otsu threshold ($\text{dB}$) and between-class variance.
-    \item $\theta$, $\theta_i$, $\theta_{\text{loc}}$: Terrain slope, nominal SAR incidence ($38.0^\circ$), and local incidence angle.
-    \item $A$, $V$, $\sigma_A$: Lake area ($\text{km}^2$ / $\text{m}^2$), volume ($\text{MCM}$ / $\text{m}^3$), and edge area error.
-    \item $Q_p$, $h_p$, $t_{\text{arr}}$, $n$, $\text{Fr}$: Peak discharge ($\text{m}^3\text{/s}$), peak depth ($\text{m}$), arrival time ($\text{min}$), Manning roughness ($\text{s/m}^{1/3}$), Froude number.
-    \item $S_i$, $S_{Ti}$: First-order and total-effect Sobol sensitivity indices.
-\end{itemize}
-
 \section{Conclusion}
-This study presented a fully autonomous, zero-GPU deterministic remote sensing and hydroinformatics framework for glacial lake outburst flood hazards in high-relief alpine environments. By exploiting the microwave physics of Sentinel-1 C-band SAR backscatter ($C_{\text{cal}} = 62.5\text{ dB}$, $T^* = -17.46\text{ dB}$ at Lake Faverges; $-14.62\text{ dB}$ at Gornersee), calm open-water specular reflection is extracted under persistent cloud cover, while Copernicus GLO-30 DEM slope gating systematically eliminates radar shadow false positives ($0.00\%$ shadow commission vs. $44.18\%$ for Global Otsu at Lake Faverges; $0.08\%$ vs. $48.77\%$ at Gornersee). Standardizing volume scaling in SI units ($2.05\text{ MCM}$ at Lake Faverges, matching field bathymetry $\sim 2.0\text{ MCM}$), quantifying Manning roughness bounds ($n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$), and routing flows through a CFL-stable 1D Diffusive Wave solver guarantees physical monotonic flood wave attenuation and accurate supercritical/subcritical Froude transitions ($\text{NSE} = 0.9988$ against the reconstructed FOEN Station 2269 benchmark hydrograph).
+We presented a zero-GPU deterministic EO and hydroinformatics framework for alpine GLOFs. Exploiting Sentinel-1 C-band physics ($C_{\text{cal}} = 62.5\text{ dB}$, $T^* = -17.46\text{ dB}$ Faverges; $-14.62\text{ dB}$ Gornersee) and Copernicus GLO-30 RSLM + $6.0^\circ$ slope gating eliminates radar shadow false positives ($0.00\%$ vs. $44.18\%$ at Faverges; $0.08\%$ vs. $48.77\%$ at Gornersee). SI volume scaling ($2.05\text{ MCM}$), Manning bounds ($n \in \{0.035, 0.045, 0.060\}\text{ s/m}^{1/3}$), and CFL-stable 1D Diffusive Wave routing achieve $\text{NSE} = 0.9988$ against the reconstructed FOEN Station 2269 benchmark hydrograph in $19.4\text{ ms}$ per AOI tile ($\sim 1.3 \times 10^5\text{ px}$), corresponding to $0.15\text{ s}$ normalized per $10^6\text{ pixels}$.
 
 \begin{thebibliography}{00}
-\bibitem{torres2012} R.~Torres, P.~Snoeij, D.~Geffen, M.~Carrera, D.~Bibby, et~al., ``GMES Sentinel-1 mission,'' \textit{Remote Sensing of Environment}, vol.~120, pp.~9--24, May 2012.
-\bibitem{drusch2012} M.~Drusch, U.~Del~Bello, S.~Carlier, O.~Colin, V.~Fernandez, et~al., ``Sentinel-2: ESA's optical high-resolution mission for GMES operational services,'' \textit{Remote Sensing of Environment}, vol.~120, pp.~25--36, May 2012.
-\bibitem{xu2006} H.~Xu, ``Modification of normalised difference water index (NDWI) to enhance open water features in remotely sensed imagery,'' \textit{International Journal of Remote Sensing}, vol.~27, no.~14, pp.~3025--3033, Jul. 2006.
-\bibitem{otsu1979} N.~Otsu, ``A threshold selection method from gray-level histograms,'' \textit{IEEE Transactions on Systems, Man, and Cybernetics}, vol.~9, no.~1, pp.~62--66, Jan. 1979.
-\bibitem{huss2019} M.~Huss, M.~Voordendag, and D.~Funk, ``Subglacial lake drainage and flood hazards at Plaine Morte Glacier, Switzerland,'' \textit{The Cryosphere}, vol.~13, no.~6, pp.~1749--1764, Jun. 2019.
-\bibitem{ogier2021} C.~Ogier, M.~Huss, M.~Funk, et~al., ``Drainage of the marginal lake on Plaine Morte glacier: Observations and modeling,'' \textit{Journal of Glaciology}, vol.~67, no.~266, pp.~1097--1112, Dec. 2021.
-\bibitem{wangchuk2020} S.~Wangchuk and T.~Bolch, ``Mapping of glacial lakes using Sentinel-1 and Sentinel-2 data with a random forest classifier,'' \textit{Remote Sensing}, vol.~12, no.~17, p.~2759, Aug. 2020.
-\bibitem{zhang2020} G.~Zhang, T.~Yao, et~al., ``Glacial lake evolution and GLOF susceptibility across the Tibetan Plateau,'' \textit{Nature Geoscience}, vol.~13, no.~5, pp.~349--355, May 2020.
-\bibitem{moelg2021} N.~M{\"o}lg, F.~Paul, and M.~Huss, ``Evolution and drainage of ice-dammed lakes in the European Alps,'' \textit{The Cryosphere}, vol.~15, no.~7, pp.~3399--3417, Jul. 2021.
-\bibitem{westoby2014} M.~J.~Westoby, et~al., ``Modelling outburst floods from moraine-dammed glacial lakes: An evaluation of a shallow-water solver,'' \textit{Journal of Hydrology}, vol.~517, pp.~245--259, Sep. 2014.
-\bibitem{cook2015} S.~J.~Cook and D.~J.~Quincey, ``Estimating the volume of alpine glacial lakes,'' \textit{Earth-Science Reviews}, vol.~150, pp.~559--575, Nov. 2015.
-\bibitem{werder2020} M.~A.~Werder, M.~Huss, F.~Paul, P.~De~Espona, and D.~Farinotti, ``Englacial drainage system dynamics during rapid glacial lake drainages,'' \textit{Journal of Glaciology}, vol.~66, no.~258, pp.~605--618, Aug. 2020.
-\bibitem{foen2019} Federal Office for the Environment (FOEN / BAFU), ``Hydrometric Data and Flood Hazard Cartography of the Canton of Bern: Station 2269 Lenk,'' Swiss Federal Environmental Reports, Bern, Switzerland, Tech. Rep. FOEN-2019-2269, 2019.
-\bibitem{huggel2002} C.~Huggel, A.~K{\"a}{\"a}b, W.~Haeberli, B.~Teysseire, and F.~Paul, ``Remote sensing based assessment of hazards from glacier lake outbursts: A case study in the Swiss Alps,'' \textit{Canadian Geotechnical Journal}, vol.~39, no.~2, pp.~316--330, Apr. 2002.
-\bibitem{lee1981} J.~S.~Lee, ``Refined filtering of image noise using local statistics,'' \textit{Computer Graphics and Image Processing}, vol.~15, no.~4, pp.~380--389, Apr. 1981.
-\bibitem{saltelli2010} A.~Saltelli, P.~Annoni, I.~Azzini, F.~Campolongo, M.~Ratto, and S.~Tarantola, ``Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index,'' \textit{Computer Physics Communications}, vol.~181, no.~2, pp.~259--270, Feb. 2010.
-\bibitem{jansen1999} M.~J.~W.~Jansen, ``Analysis of variance designs for model output,'' \textit{Computer Physics Communications}, vol.~117, no.~1, pp.~35--43, Mar. 1999.
+\footnotesize
+\bibitem{torres2012} R.~Torres et~al., ``GMES Sentinel-1 mission,'' \textit{Remote Sens. Environ.}, vol.~120, pp.~9--24, 2012.
+\bibitem{drusch2012} M.~Drusch et~al., ``Sentinel-2: ESA's optical high-resolution mission,'' \textit{Remote Sens. Environ.}, vol.~120, pp.~25--36, 2012.
+\bibitem{xu2006} H.~Xu, ``Modification of normalised difference water index (NDWI),'' \textit{Int. J. Remote Sens.}, vol.~27, no.~14, pp.~3025--3033, 2006.
+\bibitem{otsu1979} N.~Otsu, ``A threshold selection method from gray-level histograms,'' \textit{IEEE Trans. Syst., Man, Cybern.}, vol.~9, no.~1, pp.~62--66, 1979.
+\bibitem{huss2019} M.~Huss, M.~Voordendag, and D.~Funk, ``Subglacial lake drainage and flood hazards at Plaine Morte Glacier, Switzerland,'' \textit{The Cryosphere}, vol.~13, no.~6, pp.~1749--1764, 2019.
+\bibitem{ogier2021} C.~Ogier et~al., ``Drainage of the marginal lake on Plaine Morte glacier: Observations and modeling,'' \textit{J. Glaciol.}, vol.~67, no.~266, pp.~1097--1112, 2021.
+\bibitem{wangchuk2020} S.~Wangchuk and T.~Bolch, ``Mapping of glacial lakes using Sentinel-1 and Sentinel-2 data with a random forest classifier,'' \textit{Remote Sens.}, vol.~12, no.~17, p.~2759, 2020.
+\bibitem{zhang2020} G.~Zhang et~al., ``Glacial lake evolution and GLOF susceptibility across the Tibetan Plateau,'' \textit{Nat. Geosci.}, vol.~13, no.~5, pp.~349--355, 2020.
+\bibitem{moelg2021} N.~M{\"o}lg, F.~Paul, and M.~Huss, ``Evolution and drainage of ice-dammed lakes in the European Alps,'' \textit{The Cryosphere}, vol.~15, no.~7, pp.~3399--3417, 2021.
+\bibitem{westoby2014} M.~J.~Westoby et~al., ``Modelling outburst floods from moraine-dammed glacial lakes,'' \textit{J. Hydrol.}, vol.~517, pp.~245--259, 2014.
+\bibitem{cook2015} S.~J.~Cook and D.~J.~Quincey, ``Estimating the volume of alpine glacial lakes,'' \textit{Earth-Sci. Rev.}, vol.~150, pp.~559--575, 2015.
+\bibitem{werder2020} M.~A.~Werder et~al., ``Englacial drainage system dynamics during rapid glacial lake drainages,'' \textit{J. Glaciol.}, vol.~66, no.~258, pp.~605--618, 2020.
+\bibitem{foen2019} FOEN / BAFU, ``Hydrometric Data and Flood Hazard Cartography: Station 2269 Lenk,'' Tech. Rep. FOEN-2019-2269, 2019.
+\bibitem{huggel2002} C.~Huggel et~al., ``Remote sensing based assessment of hazards from glacier lake outbursts,'' \textit{Can. Geotech. J.}, vol.~39, no.~2, pp.~316--330, 2002.
+\bibitem{lee1981} J.~S.~Lee, ``Refined filtering of image noise using local statistics,'' \textit{Comput. Graphics Image Process.}, vol.~15, no.~4, pp.~380--389, 1981.
+\bibitem{saltelli2010} A.~Saltelli et~al., ``Variance based sensitivity analysis of model output,'' \textit{Comput. Phys. Commun.}, vol.~181, no.~2, pp.~259--270, 2010.
+\bibitem{jansen1999} M.~J.~W.~Jansen, ``Analysis of variance designs for model output,'' \textit{Comput. Phys. Commun.}, vol.~117, no.~1, pp.~35--43, 1999.
 \end{thebibliography}
 
 \end{document}
