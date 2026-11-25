@@ -16,27 +16,27 @@
 
 ## Table II: Quantitative Baseline Comparisons (Lake Faverges July 2018 Validation)
 
-| Methodology | IoU (Jaccard) | Sørensen-Dice | Precision | Recall | Commission Error (%) | Latency (ms) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Proposed (Lee + RSLM + Dual-Pol)** | **0.4631** | **0.6331** | **1.0000** | 0.4631 | **0.00%** | 18.7 |
-| Baseline 1: Global Otsu | 0.2252 | 0.3676 | 0.2942 | 0.4896 | 0.00% | 1.1 |
-| Baseline 2: Split-Based Local Otsu | 0.2079 | 0.3442 | 0.2686 | 0.4790 | 0.00% | 2.2 |
-| Baseline 3: Random Forest (Wangchuk & Bolch, 2020) | 0.9469 | 0.9727 | 0.9596 | 0.9863 | 0.00% | 111.8 |
+| Methodology | IoU (Jaccard) | Sørensen-Dice | Precision | Recall | Commission Error (%) | Shadow Comm. (%) | Latency (ms) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Proposed (Lee + RSLM + Dual-Pol)** | **0.4577** | **0.6280** | **0.9671** | 0.4649 | **3.29%** | **0.00%** | 18.9 |
+| Baseline 1: Global Otsu | 0.2195 | 0.3599 | 0.2855 | 0.4867 | 71.45% | 44.18% | 1.2 |
+| Baseline 2: Split-Based Local Otsu | 0.2036 | 0.3383 | 0.2617 | 0.4780 | 73.83% | 49.15% | 2.4 |
+| Baseline 3: Random Forest (Wangchuk & Bolch, 2020) | 0.9163 | 0.9563 | 0.9345 | 0.9792 | 6.55% | 0.01% | 144.8 |
 
 ## Table III: Stepwise Ablation Study across Pipeline Modules
 
-| Pipeline Stage | Optimal Threshold $T^*$ (dB) | IoU | Precision | Recall | Delineated Area ($km^2$) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Stage 1: Raw Otsu (Single-Pol VV) | -9.56 dB | 0.2285 | 0.3142 | 0.4560 | 5.07 |
-| Stage 2: + Enhanced Lee Filter (7x7) | -9.11 dB | 0.2306 | 0.3056 | 0.4844 | 5.54 |
-| Stage 3: + Dual-Pol (VH/VV) Gating | -9.11 dB | 0.2316 | 0.3074 | 0.4844 | 5.51 |
-| Stage 4: + RSLM Shadow/Layover Mask | -9.24 dB | 0.2372 | 0.3230 | 0.4718 | 5.11 |
-| Stage 5: + 15° Slope Gate | -9.46 dB | 0.3343 | 0.5581 | 0.4546 | 2.85 |
-| Stage 6: + 6° Slope Gate (Proposed Full Pipeline) | -9.04 dB | 0.4795 | 0.9850 | 0.4831 | 1.71 |
+| Pipeline Stage | Optimal Threshold $T^*$ (dB) | IoU | Precision | Recall | Commission Error (%) | Delineated Area ($km^2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Stage 1: Raw Otsu (Single-Pol VV) | -18.06 dB | 0.2233 | 0.3053 | 0.4538 | 69.47% | 5.07 |
+| Stage 2: + Enhanced Lee Filter (7x7) | -17.65 dB | 0.2250 | 0.2982 | 0.4783 | 70.18% | 5.47 |
+| Stage 3: + Dual-Pol (VH/VV) Gating | -17.65 dB | 0.2274 | 0.3023 | 0.4783 | 69.77% | 5.40 |
+| Stage 4: + RSLM Shadow/Layover Mask | -17.79 dB | 0.2327 | 0.3173 | 0.4660 | 68.27% | 5.01 |
+| Stage 5: + 15° Slope Gate | -17.96 dB | 0.3275 | 0.5424 | 0.4526 | 45.76% | 2.85 |
+| Stage 6: + 6° Slope Gate (Proposed Full Pipeline) | -17.46 dB | 0.4577 | 0.9671 | 0.4649 | 3.29% | 1.64 |
 
 ## Table IV: 1D Diffusive Wave Inundation Hydrodynamics (Lake Faverges -> Simmental Corridor)
 
-Governing Equation: $\frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\partial x} = D_h \frac{\partial^2 Q}{\partial x^2}$, Calibrated $Q_{\text{peak}} = 86.4\text{ m}^3\text{/s}$ (FOEN Station 2269)
+Governing Equation: $\frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\partial x} = D_h \frac{\partial^2 Q}{\partial x^2}$, Calibrated $Q_{\text{peak}} = 86.4\text{ m}^3\text{/s}$ (FOEN Station 2269; NSE = 0.9992, RMSE = 0.677 $\text{m}^3\text{/s}$, Peak Error = 0.26%)
 
 | Reach / Settlement Checkpoint | Chainage ($km$) | Elevation ($m$) | Bed Slope $S_0$ | Wave Arrival $t_{\text{arr}}$ ($min$) | Peak Discharge $Q_p$ ($m^3/s$) | Peak Depth $h_p$ ($m$) | Velocity $v_p$ ($m/s$) | Froude No. | Regime |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -55,8 +55,8 @@ Governing Equation: $\frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\part
 ### A. Monte Carlo Volume-Area Propagation
 | Glacial Basin | Extracted Area ($km^2$) | Boundary Error $\sigma_A$ ($km^2$) | Median Volume ($MCM$) | Mean Volume ($MCM$) | 95% Confidence Interval ($MCM$) | Rel. Uncertainty |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Lake Faverges | 1.42 | 0.121 | 1.71 | 1.84 | [0.80, 3.67] | 84.1% |
-| Gornersee | 0.95 | 0.109 | 1.03 | 1.11 | [0.48, 2.21] | 84.2% |
+| Lake Faverges | 1.64 | 0.120 | 2.05 | 2.21 | [0.97, 4.42] | 84.4% |
+| Gornersee | 0.63 | 0.091 | 0.61 | 0.66 | [0.28, 1.33] | 85.2% |
 
 ### B. Variance-Based Sobol Sensitivity Analysis (Saltelli Estimator)
 | Input Parameter | Physical Meaning | First-Order Index $S_i$ | Total-Effect Index $S_{Ti}$ | Nominal Factor Weight |
@@ -74,14 +74,14 @@ Governing Equation: $\frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\part
   \centering
   \caption{Quantitative Evaluation of Proposed Dual-Pol SAR Pipeline Against Baselines on Lake Faverges.}
   \label{tab:baselines}
-  \begin{tabular}{lcccccc}
+  \begin{tabular}{lccccccc}
     \toprule
-    Method & IoU & Dice & Precision & Recall & Comm. (\%) & Latency (ms) \\
+    Method & IoU & Dice & Precision & Recall & Comm. (\%) & Shadow (\%) & Latency (ms) \\
     \midrule
-    \textbf{Proposed Pipeline} & \textbf{0.463} & \textbf{0.633} & \textbf{1.000} & 0.463 & \textbf{0.0\%} & 18.7 \\
-    Global Otsu & 0.225 & 0.368 & 0.294 & 0.490 & 0.0\% & 1.1 \\
-    Split Local Otsu & 0.208 & 0.344 & 0.269 & 0.479 & 0.0\% & 2.2 \\
-    Random Forest (B1) & 0.947 & 0.973 & 0.960 & 0.986 & 0.0\% & 111.8 \\
+    \textbf{Proposed Pipeline} & \textbf{0.4577} & \textbf{0.6280} & \textbf{0.9671} & 0.4649 & \textbf{3.29\%} & \textbf{0.00\%} & 18.9 \\
+    Global Otsu & 0.2195 & 0.3599 & 0.2855 & 0.4867 & 71.45\% & 44.18\% & 1.2 \\
+    Split Local Otsu & 0.2036 & 0.3383 & 0.2617 & 0.4780 & 73.83\% & 49.15\% & 2.4 \\
+    Random Forest (B1) & 0.9163 & 0.9563 & 0.9345 & 0.9792 & 6.55\% & 0.01\% & 144.8 \\
     \bottomrule
   \end{tabular}
 \end{table}

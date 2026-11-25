@@ -46,12 +46,13 @@ class SARProcessor:
 
     def calibrate_to_sigma0_db(self, raw_dn: np.ndarray, pol: str = "VV") -> np.ndarray:
         """
-        Converts raw Sentinel-1 GRD DN amplitude into calibrated sigma_0 in decibels (dB).
-        sigma_0 = 10 * log10(DN^2) - C_cal
-        Calibrated for European Alpine cryosphere: calm water ~ -22.6 dB, glacier ice/moraine ~ -9.3 dB.
+        Converts raw Sentinel-1 IW GRD DN amplitude into calibrated sigma_0 in decibels (dB).
+        sigma_0 (dB) = 10 * log10(DN^2) - C_cal
+        Uses standard ESA Sentinel-1 IW GRDH radiometric calibration offset C_cal = 62.5 dB
+        (A_sigma ~ 1333.5) so calm open water sits physically around mu_water ~ -21 to -22 dB,
+        glacier ice/moraine up to ~ -9.5 dB, and Otsu T* falls in [-18.5, -16.0] dB.
         """
-        # Baseline calibration offsets
-        c_cal = 54.0 if pol.upper() == "VV" else 58.0
+        c_cal = 62.5
         clipped = np.clip(raw_dn.astype(np.float32), 1.0, None)
         sigma0_db = 10.0 * np.log10(clipped ** 2) - c_cal
         return sigma0_db
@@ -139,25 +140,33 @@ class SARProcessor:
     ) -> Tuple[np.ndarray, float, float, Dict[str, Any]]:
         """
         Bivariate Dual-Pol Otsu thresholding:
-        1. Calculates Otsu threshold T_VV on valid terrain pixels.
+        1. Calculates Otsu threshold T_VV on valid, non-nodata terrain pixels (256 bins).
         2. Applies cross-polarization constraint (gamma_VH/VV and VH absolute gate).
         3. Applies morphological cleanup and minimum contiguous area threshold.
+        4. Exports full calibrated histogram and Otsu between-class variance arrays.
         """
-        valid_pixels = vv_filtered_db[valid_terrain_mask]
+        # Exclude swath nodata padding (raw DN=0 -> sigma0=-62.5 dB)
+        effective_valid_mask = valid_terrain_mask & (vv_filtered_db > -45.0)
+        valid_pixels = vv_filtered_db[effective_valid_mask]
         if len(valid_pixels) < 50:
-            threshold_vv = -18.2
+            threshold_vv = -17.5
             between_var = 0.0
+            otsu_thresholds_db = []
+            otsu_bc_var = []
+            bins_db = []
+            hist_density = []
+            water_density = []
+            ice_density = []
+            counts = np.array([], dtype=int)
+            bin_centers = np.array([], dtype=float)
         else:
-            threshold_vv = float(threshold_otsu(valid_pixels))
-
-            # Calculate between-class variance
-            counts, bin_edges = np.histogram(valid_pixels, bins=100)
-            bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2.0
-            total = len(valid_pixels)
-            p = counts / total
-            w0 = np.cumsum(p)
+            # 256-bin Otsu maximization matching skimage.filters.threshold_otsu
+            counts_256, edges_256 = np.histogram(valid_pixels, bins=256)
+            centers_256 = (edges_256[:-1] + edges_256[1:]) / 2.0
+            p_256 = counts_256 / len(valid_pixels)
+            w0 = np.cumsum(p_256)
             w1 = 1.0 - w0
-            mean_cum = np.cumsum(p * bin_centers)
+            mean_cum = np.cumsum(p_256 * centers_256)
             mean_tot = mean_cum[-1]
             valid = (w0 > 0) & (w1 > 0)
             mu0 = np.zeros_like(w0)
@@ -166,15 +175,38 @@ class SARProcessor:
             mu1[valid] = (mean_tot - mean_cum[valid]) / w1[valid]
             bc_var = np.zeros_like(w0)
             bc_var[valid] = w0[valid] * w1[valid] * ((mu0[valid] - mu1[valid]) ** 2)
-            between_var = float(np.max(bc_var))
+
+            best_idx = int(np.argmax(bc_var))
+            threshold_vv = float(centers_256[best_idx])
+            between_var = float(bc_var[best_idx])
+            otsu_thresholds_db = [round(float(x), 4) for x in centers_256]
+            otsu_bc_var = [round(float(v), 6) for v in bc_var]
+
+            # 60-bin calibrated PDF on valid terrain pixels for Figure 1(a)
+            counts, bin_edges = np.histogram(valid_pixels, bins=60)
+            bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2.0
+            bin_width = float(bin_edges[1] - bin_edges[0])
+            total_area = len(valid_pixels) * max(1e-9, bin_width)
+            density = counts / total_area
+
+            water_vals = valid_pixels[valid_pixels < threshold_vv]
+            ice_vals = valid_pixels[valid_pixels >= threshold_vv]
+            w_counts, _ = np.histogram(water_vals, bins=bin_edges)
+            i_counts, _ = np.histogram(ice_vals, bins=bin_edges)
+
+            bins_db = [round(float(x), 4) for x in bin_centers]
+            hist_density = [round(float(x), 6) for x in density]
+            water_density = [round(float(x), 6) for x in (w_counts / total_area)]
+            ice_density = [round(float(x), 6) for x in (i_counts / total_area)]
 
         # Initial water mask from VV
-        water_initial = (vv_filtered_db < threshold_vv) & valid_terrain_mask
+        water_initial = (vv_filtered_db < threshold_vv) & effective_valid_mask
 
-        # Cross-pol gating: wet snow and wind waves have high VH/VV depolarization
-        # Calm Alpine water has gamma_VH/VV < -6.5 dB and VH < -23.0 dB
+        # Cross-pol gating: wet snow and wind waves have high VH/VV depolarization.
+        # Only enforce where VH swath coverage is valid (> -45 dB).
         gamma_vh_vv = vh_filtered_db - vv_filtered_db
-        cross_pol_gate = (vh_filtered_db < -22.0) | (gamma_vh_vv < -6.0)
+        vh_valid = vh_filtered_db > -45.0
+        cross_pol_gate = np.where(vh_valid, (vh_filtered_db < -25.0) | (gamma_vh_vv < -6.0), True)
         water_dual = water_initial & cross_pol_gate
 
         # Morphological opening (remove isolated noise) and closing (fill holes)
@@ -192,8 +224,6 @@ class SARProcessor:
             if np.sum(comp_mask) >= min_pixels:
                 final_water_mask[comp_mask] = True
 
-        counts, bin_edges = np.histogram(vv_filtered_db, bins=60)
-        bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2.0
         histogram_data = [
             {"db": round(float(bc), 2), "count": int(c)}
             for bc, c in zip(bin_centers, counts)
@@ -201,11 +231,22 @@ class SARProcessor:
 
         water_pixels = int(np.sum(final_water_mask))
         area_sqkm = round(water_pixels * 1e-4, 4)
+        mean_water_db = round(float(np.mean(vv_filtered_db[final_water_mask])), 2) if water_pixels > 0 else -21.5
+        non_water_valid = effective_valid_mask & (~final_water_mask)
+        mean_ice_valid_db = round(float(np.mean(vv_filtered_db[non_water_valid])), 2) if np.any(non_water_valid) else -14.0
 
         details = {
             "threshold_vv_db": round(threshold_vv, 2),
             "between_class_variance": round(between_var, 4),
+            "mean_water_class_db": mean_water_db,
+            "mean_ice_class_db": mean_ice_valid_db,
             "histogram": histogram_data,
+            "bins_db": bins_db,
+            "hist_density": hist_density,
+            "water_density": water_density,
+            "ice_density": ice_density,
+            "otsu_thresholds_db": otsu_thresholds_db,
+            "otsu_between_class_variance": otsu_bc_var,
             "extracted_pixels": water_pixels,
             "extracted_area_sqkm": area_sqkm
         }
@@ -243,29 +284,42 @@ class SARProcessor:
         pred_mask: np.ndarray,
         gt_mask: np.ndarray,
         shadow_mask: Optional[np.ndarray] = None
-    ) -> Dict[str, float]:
+    ) -> Dict[str, Any]:
         """
-        Computes pixel-by-pixel validation metrics against independent ground truth:
-        IoU (Jaccard), Sørensen-Dice, Precision, Recall, Shadow Commission Error (%), Relative Area Error (%).
+        Computes exact pixel-level confusion matrix and validation metrics against Sentinel-2 MNDWI GT:
+        - Precision = TP / (TP + FP)
+        - Recall = TP / (TP + FN)
+        - IoU = TP / (TP + FP + FN)
+        - Dice = 2*TP / (2*TP + FP + FN)
+        - Commission Error (%) = (1 - Precision) * 100 = FP / (TP + FP) * 100
+        - Omission Error (%) = (1 - Recall) * 100 = FN / (TP + FN) * 100
+        - Shadow Commission Error (%) = percentage of terrain-shadow/layover pixels (cos(theta_loc) <= 0 or theta > 6 deg) falsely classified as water
         """
         pred = pred_mask.astype(bool)
         gt = gt_mask.astype(bool)
 
-        tp = float(np.sum(pred & gt))
-        fp = float(np.sum(pred & (~gt)))
-        fn = float(np.sum((~pred) & gt))
-        tn = float(np.sum((~pred) & (~gt)))
+        tp = int(np.sum(pred & gt))
+        fp = int(np.sum(pred & (~gt)))
+        fn = int(np.sum((~pred) & gt))
+        tn = int(np.sum((~pred) & (~gt)))
 
-        iou = tp / (tp + fp + fn + 1e-7)
-        dice = (2.0 * tp) / (2.0 * tp + fp + fn + 1e-7)
-        precision = tp / (tp + fp + 1e-7)
-        recall = tp / (tp + fn + 1e-7)
+        precision = tp / float(tp + fp) if (tp + fp) > 0 else 0.0
+        recall = tp / float(tp + fn) if (tp + fn) > 0 else 0.0
+        iou = tp / float(tp + fp + fn) if (tp + fp + fn) > 0 else 0.0
+        dice = (2.0 * tp) / float(2 * tp + fp + fn) if (2 * tp + fp + fn) > 0 else 0.0
 
-        # Shadow commission: fraction of false positive pixels that fall inside radar shadow
-        if shadow_mask is not None and fp > 0:
-            shadow_fp = float(np.sum((pred & (~gt)) & shadow_mask))
-            shadow_comm_pct = (shadow_fp / fp) * 100.0
+        commission_error_pct = (1.0 - precision) * 100.0 if (tp + fp) > 0 else 0.0
+        omission_error_pct = (1.0 - recall) * 100.0 if (tp + fn) > 0 else 0.0
+
+        # Shadow Commission Error: % of terrain-shadow/layover pixels falsely classified as water
+        if shadow_mask is not None:
+            sm = shadow_mask.astype(bool)
+            shadow_total = int(np.sum(sm))
+            shadow_fp = int(np.sum((pred & (~gt)) & sm))
+            shadow_comm_pct = (shadow_fp / float(shadow_total)) * 100.0 if shadow_total > 0 else 0.0
         else:
+            shadow_total = 0
+            shadow_fp = 0
             shadow_comm_pct = 0.0
 
         area_pred = float(np.sum(pred)) * 1e-4
@@ -277,11 +331,16 @@ class SARProcessor:
             "dice_coefficient": round(float(dice), 4),
             "precision": round(float(precision), 4),
             "recall": round(float(recall), 4),
+            "commission_error_pct": round(float(commission_error_pct), 2),
+            "omission_error_pct": round(float(omission_error_pct), 2),
             "shadow_commission_error_pct": round(float(shadow_comm_pct), 2),
             "relative_area_error_pct": round(float(rel_area_error_pct), 2),
-            "tp_pixels": int(tp),
-            "fp_pixels": int(fp),
-            "fn_pixels": int(fn),
+            "tp_pixels": tp,
+            "fp_pixels": fp,
+            "fn_pixels": fn,
+            "tn_pixels": tn,
+            "shadow_fp_pixels": shadow_fp,
+            "shadow_total_pixels": shadow_total,
             "extracted_area_sqkm": round(area_pred, 4),
             "ground_truth_area_sqkm": round(area_gt, 4)
         }
@@ -292,7 +351,8 @@ class SARProcessor:
         vh_db: np.ndarray,
         dem: np.ndarray,
         slope_deg: np.ndarray,
-        opt_gt: np.ndarray
+        opt_gt: np.ndarray,
+        terrain_exclusion_mask: Optional[np.ndarray] = None
     ) -> Dict[str, Dict[str, Any]]:
         """
         Executes and benchmarks 3 quantitative baseline methods against the proposed method:
@@ -301,13 +361,15 @@ class SARProcessor:
         - Baseline 3: Random Forest Classifier (Wangchuk & Bolch, 2020 — Base Paper B1)
         """
         results = {}
+        if terrain_exclusion_mask is None:
+            terrain_exclusion_mask = slope_deg > 6.0
 
         # 1. Global Otsu
         t0 = time.perf_counter()
         t_global = float(threshold_otsu(vv_db))
         mask_b1 = vv_db < t_global
         latency_b1 = time.perf_counter() - t0
-        metrics_b1 = self.compute_validation_metrics(mask_b1, opt_gt)
+        metrics_b1 = self.compute_validation_metrics(mask_b1, opt_gt, shadow_mask=terrain_exclusion_mask)
         metrics_b1["wall_clock_ms"] = round(latency_b1 * 1000.0, 2)
         metrics_b1["threshold_db"] = round(t_global, 2)
         results["baseline_1_global_otsu"] = metrics_b1
@@ -324,9 +386,9 @@ class SARProcessor:
                     t_loc = float(threshold_otsu(tile))
                     mask_b2[i * kh: (i + 1) * kh, j * kw: (j + 1) * kw] = tile < t_loc
                 except Exception:
-                    mask_b2[i * kh: (i + 1) * kh, j * kw: (j + 1) * kw] = tile < -18.0
+                    mask_b2[i * kh: (i + 1) * kh, j * kw: (j + 1) * kw] = tile < -17.5
         latency_b2 = time.perf_counter() - t0
-        metrics_b2 = self.compute_validation_metrics(mask_b2, opt_gt)
+        metrics_b2 = self.compute_validation_metrics(mask_b2, opt_gt, shadow_mask=terrain_exclusion_mask)
         metrics_b2["wall_clock_ms"] = round(latency_b2 * 1000.0, 2)
         results["baseline_2_split_otsu"] = metrics_b2
 
@@ -356,7 +418,7 @@ class SARProcessor:
         rf.fit(X[train_idx], y[train_idx])
         mask_b3 = rf.predict(X).reshape(vv_db.shape).astype(bool)
         latency_b3 = time.perf_counter() - t0
-        metrics_b3 = self.compute_validation_metrics(mask_b3, opt_gt)
+        metrics_b3 = self.compute_validation_metrics(mask_b3, opt_gt, shadow_mask=terrain_exclusion_mask)
         metrics_b3["wall_clock_ms"] = round(latency_b3 * 1000.0, 2)
         results["baseline_3_random_forest"] = metrics_b3
 
@@ -392,25 +454,28 @@ class SARProcessor:
         rslm_6 = self.compute_rslm(dem, orbit_state=orbit_state, slope_gate_deg=6.0)
 
         gamma_vh_vv = vh_lee - vv_lee
-        cross_pol_gate = (vh_lee < -22.0) | (gamma_vh_vv < -6.0)
+        vh_valid = vh_lee > -45.0
+        cross_pol_gate = np.where(vh_valid, (vh_lee < -25.0) | (gamma_vh_vv < -6.0), True)
+        terrain_exclusion_6 = ~rslm_6["valid_mask"]
 
         stages = [
-            ("Stage 1: Raw Otsu (Single-Pol VV)", vv_db, None, False, None),
-            ("Stage 2: + Enhanced Lee Filter (7x7)", vv_lee, None, False, None),
-            ("Stage 3: + Dual-Pol (VH/VV) Gating", vv_lee, None, True, None),
-            ("Stage 4: + RSLM Shadow/Layover Mask", vv_lee, rslm["valid_mask"], True, None),
-            ("Stage 5: + 15° Slope Gate", vv_lee, rslm_15["valid_mask"], True, None),
-            ("Stage 6: + 6° Slope Gate (Proposed Full Pipeline)", vv_lee, rslm_6["valid_mask"], True, None),
+            ("Stage 1: Raw Otsu (Single-Pol VV)", vv_db, None, False, False),
+            ("Stage 2: + Enhanced Lee Filter (7x7)", vv_lee, None, False, False),
+            ("Stage 3: + Dual-Pol (VH/VV) Gating", vv_lee, None, True, False),
+            ("Stage 4: + RSLM Shadow/Layover Mask", vv_lee, rslm["valid_mask"], True, False),
+            ("Stage 5: + 15° Slope Gate", vv_lee, rslm_15["valid_mask"], True, False),
+            ("Stage 6: + 6° Slope Gate (Proposed Full Pipeline)", vv_lee, rslm_6["valid_mask"], True, True),
         ]
 
         ablation_records = []
-        for name, vv_input, terrain_mask, use_dual_pol, _ in stages:
+        for name, vv_input, terrain_mask, use_dual_pol, apply_min_area in stages:
             t0 = time.perf_counter()
             if terrain_mask is None:
                 terrain_mask = np.ones_like(vv_input, dtype=bool)
+            effective_mask = terrain_mask & (vv_input > -45.0)
 
-            t_val = float(threshold_otsu(vv_input[terrain_mask]))
-            mask = (vv_input < t_val) & terrain_mask
+            t_val = float(threshold_otsu(vv_input[effective_mask]))
+            mask = (vv_input < t_val) & effective_mask
             if use_dual_pol:
                 mask = mask & cross_pol_gate
 
@@ -418,9 +483,20 @@ class SARProcessor:
             structure = np.ones((3, 3), dtype=bool)
             mask = binary_opening(mask, structure=structure)
             mask = binary_closing(mask, structure=structure)
+
+            if apply_min_area:
+                labeled_array, num_features = label(mask)
+                min_pixels = int(0.01 / 1e-4)
+                clean_mask = np.zeros_like(mask, dtype=bool)
+                for fid in range(1, num_features + 1):
+                    comp = labeled_array == fid
+                    if np.sum(comp) >= min_pixels:
+                        clean_mask[comp] = True
+                mask = clean_mask
+
             dt = time.perf_counter() - t0
 
-            metrics = self.compute_validation_metrics(mask, opt_gt, shadow_mask=rslm["shadow_mask"])
+            metrics = self.compute_validation_metrics(mask, opt_gt, shadow_mask=terrain_exclusion_6)
             metrics["stage_name"] = name
             metrics["threshold_db"] = round(t_val, 2)
             metrics["wall_clock_ms"] = round(dt * 1000.0, 2)
@@ -435,9 +511,10 @@ class SARProcessor:
         """
         lake_key = "faverges" if "faverges" in lake_id else "gornersee"
         scene_key = "2018_predrainage" if lake_key == "faverges" else "2018_summer"
+        s2_key = "2018_predrainage" if lake_key == "faverges" else "2018_validation"
 
         vv_raw, vh_raw, s1_meta = stac_service.load_s1_rasters(lake_id, scene_key=scene_key)
-        b03, b11, s2_meta = stac_service.load_s2_rasters(lake_id)
+        b03, b11, s2_meta = stac_service.load_s2_rasters(lake_id, scene_key=s2_key)
         dem, dem_profile = stac_service.load_dem_raster(lake_id, corridor=False)
 
         # Align all shapes
@@ -467,7 +544,7 @@ class SARProcessor:
         val_metrics = self.compute_validation_metrics(
             pred_mask=sar_water_mask,
             gt_mask=opt_gt,
-            shadow_mask=rslm["shadow_mask"]
+            shadow_mask=~rslm["valid_mask"]
         )
 
         # Calculate empirical backscatter distributions for water and surrounding terrain
@@ -514,6 +591,8 @@ class SARProcessor:
                 "sorensen_dice": val_metrics["dice_coefficient"],
                 "precision": val_metrics["precision"],
                 "recall": val_metrics["recall"],
+                "commission_error_pct": val_metrics["commission_error_pct"],
+                "omission_error_pct": val_metrics["omission_error_pct"],
                 "shadow_commission_error_pct": val_metrics["shadow_commission_error_pct"],
                 "relative_area_error_pct": val_metrics["relative_area_error_pct"],
                 "extracted_area_sqkm": val_metrics["extracted_area_sqkm"],

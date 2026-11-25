@@ -17,9 +17,9 @@ router = APIRouter(prefix="/api", tags=["Alpine GLOF Forensics"])
 
 class CustomBreachRequest(BaseModel):
     lake_id: str = "lake-faverges"
-    breach_volume_mcm: float = Field(default=38.5, ge=5.0, le=100.0, description="Volume released in MCM")
+    breach_volume_mcm: float = Field(default=2.05, ge=0.05, le=50.0, description="Volume released in MCM")
     manning_roughness_n: float = Field(default=0.045, ge=0.02, le=0.09, description="Manning's roughness coefficient")
-    dam_slope_deg: Optional[float] = Field(default=16.4, ge=5.0, le=45.0, description="Dam breach notch slope in degrees")
+    dam_slope_deg: Optional[float] = Field(default=18.2, ge=5.0, le=45.0, description="Dam breach notch slope in degrees")
 
 @router.get("/lakes")
 def get_lakes():

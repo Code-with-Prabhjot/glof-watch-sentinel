@@ -153,7 +153,7 @@ class STACService:
         if lake_key == "faverges":
             date_str = "20180709" if "pre" in scene_key.lower() else "20180729"
         else:
-            date_str = "20180815"
+            date_str = "20180815" if scene_key == "2018_summer" else "20180828"
 
         b03_path = RASTERS_DIR / f"{lake_key}_s2_{date_str}_b03.tif"
         b11_path = RASTERS_DIR / f"{lake_key}_s2_{date_str}_b11.tif"
@@ -168,9 +168,25 @@ class STACService:
         with rasterio.open(b03_path) as src3:
             b03 = src3.read(1).astype(np.float32)
             profile = src3.profile.copy()
+            b03_transform = src3.transform
+            b03_crs = src3.crs
 
         with rasterio.open(b11_path) as src11:
-            b11 = src11.read(1).astype(np.float32)
+            b11_raw = src11.read(1).astype(np.float32)
+            if src11.shape != b03.shape or src11.transform != b03_transform or src11.crs != b03_crs:
+                from rasterio.warp import reproject, Resampling
+                b11 = np.empty(b03.shape, dtype=np.float32)
+                reproject(
+                    source=b11_raw,
+                    destination=b11,
+                    src_transform=src11.transform,
+                    src_crs=src11.crs,
+                    dst_transform=b03_transform,
+                    dst_crs=b03_crs,
+                    resampling=Resampling.bilinear
+                )
+            else:
+                b11 = b11_raw
 
         meta = self.manifest.get(lake_key, {}).get("s2_scenes", {}).get(scene_key, {})
         if not meta:

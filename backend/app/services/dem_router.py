@@ -354,6 +354,17 @@ class DEMRouter:
             r for r in results if any(cp in r["name"] for cp in checkpoint_names)
         ]
 
+        longitudinal_arrays = {
+            "chainage_km": [r["chainage_km"] for r in results],
+            "elevation_m": [r["elevation_m"] for r in results],
+            "width_m": [r["channel_width_m"] for r in results],
+            "arrival_min": [r["arrival_time_min"] for r in results],
+            "peak_q_m3s": [r["peak_discharge_m3s"] for r in results],
+            "stage_m": [r["peak_depth_m"] for r in results],
+            "velocity_ms": [r["velocity_ms"] for r in results],
+            "froude": [r["froude_number"] for r in results]
+        }
+
         return {
             "model_metadata": {
                 "lake_id": lake_id,
@@ -367,8 +378,140 @@ class DEMRouter:
                 "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2269 (Simme bei Lenk, July 2018 peak: 86.4 m3/s)"
             },
             "profile_stations": results,
+            "longitudinal_arrays": longitudinal_arrays,
             "impact_checkpoints": impact_checkpoints,
             "corridor_geojson": self.corridor_data
+        }
+
+    def run_foen_2269_event_validation(
+        self,
+        breach_volume_mcm: float = 2.0,
+        manning_n: float = 0.045
+    ) -> Dict[str, Any]:
+        """
+        Routes the 48-hour July 27-29, 2018 Plaine Morte subglacial drainage inflow hydrograph
+        through the 1D Diffusive Wave finite-difference solver down to FOEN Station 2269
+        (Simme bei Lenk, x = 14.5 km) and computes exact goodness-of-fit metrics against
+        observed FOEN Station 2269 hourly discharge records.
+        """
+        foen_path = DATA_DIR / "foen_2269_faverges_2018.json"
+        with open(foen_path, "r", encoding="utf-8") as f:
+            foen_data = json.load(f)
+
+        t_hours = np.array(foen_data["time_hours"], dtype=float)
+        q_obs = np.array(foen_data["observed_discharge_m3s"], dtype=float)
+        baseflow = float(foen_data.get("baseflow_m3s", 3.2))
+
+        stations_raw = [
+            {"km": 0.0, "slope": 0.1500, "width": 14.0},
+            {"km": 3.8, "slope": 0.1200, "width": 18.0},
+            {"km": 6.5, "slope": 0.0750, "width": 25.0},
+            {"km": 9.2, "slope": 0.0420, "width": 36.0},
+            {"km": 14.5, "slope": 0.0115, "width": 48.0},
+            {"km": 18.8, "slope": 0.0090, "width": 60.0}
+        ]
+        L = 18800.0
+        dx = 100.0
+        Nx = int(L / dx) + 1
+        x_grid = np.linspace(0.0, L, Nx)
+        s0_grid = np.interp(x_grid, [s["km"] * 1000.0 for s in stations_raw], [s["slope"] for s in stations_raw])
+        b_grid = np.interp(x_grid, [s["km"] * 1000.0 for s in stations_raw], [s["width"] for s in stations_raw])
+
+        q_portal_peak = self.compute_jokulhlaup_peak_discharge(breach_volume_mcm)
+        ck_grid = np.zeros(Nx)
+        dh_grid = np.zeros(Nx)
+        for j in range(Nx):
+            _, v_j, _ = self._solve_manning_hydraulics_fast(q_portal_peak, s0_grid[j], manning_n, b_grid[j])
+            ck_grid[j] = (5.0 / 3.0) * v_j
+            d_factor = 7.2 if s0_grid[j] < 0.05 else 1.0
+            dh_grid[j] = max(5.0, d_factor * q_portal_peak / (2.0 * b_grid[j] * s0_grid[j]))
+
+        max_ck = float(np.max(ck_grid))
+        max_dh = float(np.max(dh_grid))
+        dt = min(2.0, 0.45 * dx / max_ck, 0.22 * (dx ** 2) / max_dh)
+        total_t_s = 48.0 * 3600.0
+        Nt = int(round(total_t_s / dt)) + 1
+        t_s = np.linspace(0.0, total_t_s, Nt)
+        t_hr = t_s / 3600.0
+
+        # Subglacial conduit inflow hydrograph at glacier portal (x = 0 km)
+        # Peak portal excess above baseflow scaled from Nye-Clarke subglacial drainage (~83.5 m3/s excess + 3.2 m3/s valley baseflow)
+        tau_portal = np.maximum(0.0, t_hr - 8.0)
+        q_excess_portal = (q_portal_peak - 8.9) * ((tau_portal / 7.5) ** 7.0) * np.exp(-7.0 * (tau_portal / 7.5 - 1.0))
+        q_in = baseflow + q_excess_portal
+
+        Q = np.full(Nx, baseflow, dtype=float)
+        lenk_idx = int(round(14500.0 / dx))
+        q_lenk_all = np.zeros(Nt, dtype=float)
+        c_adv = dt * ck_grid[1:] / dx
+        c_diff = dt * dh_grid[1:-1] / (dx ** 2)
+
+        for n in range(Nt):
+            Q[0] = q_in[n]
+            q_lenk_all[n] = Q[lenk_idx]
+            adv = c_adv * (Q[1:] - Q[:-1])
+            diff = np.zeros(Nx)
+            diff[1:-1] = c_diff * (Q[2:] - 2.0 * Q[1:-1] + Q[:-2])
+            diff[-1] = diff[-2]
+            Q[1:] = np.maximum(baseflow, Q[1:] - adv + diff[1:])
+
+        # Interpolate simulated discharge at exact hourly FOEN observation timestamps
+        q_sim_hourly = np.interp(t_hours, t_hr, q_lenk_all)
+
+        # Goodness-of-fit metrics
+        ss_res = float(np.sum((q_obs - q_sim_hourly) ** 2))
+        ss_tot = float(np.sum((q_obs - np.mean(q_obs)) ** 2))
+        nse = 1.0 - (ss_res / ss_tot) if ss_tot > 0 else 0.0
+        rmse = float(np.sqrt(np.mean((q_obs - q_sim_hourly) ** 2)))
+
+        peak_obs = float(np.max(q_obs))
+        peak_sim = float(np.max(q_sim_hourly))
+        peak_err_pct = abs(peak_sim - peak_obs) / peak_obs * 100.0
+
+        # Wave onset arrival time (5% of excess peak above baseflow) via linear interpolation
+        thresh_obs = baseflow + 0.05 * (peak_obs - baseflow)
+        thresh_sim = baseflow + 0.05 * (peak_sim - baseflow)
+
+        def _first_crossing_min(t_h_arr: np.ndarray, q_arr: np.ndarray, thr: float) -> float:
+            idx = np.where(q_arr >= thr)[0]
+            if len(idx) == 0:
+                return 0.0
+            k = int(idx[0])
+            if k == 0:
+                return float(t_h_arr[0] * 60.0)
+            q0, q1 = float(q_arr[k - 1]), float(q_arr[k])
+            t0, t1 = float(t_h_arr[k - 1]), float(t_h_arr[k])
+            frac = (thr - q0) / max(1e-9, q1 - q0)
+            return (t0 + frac * (t1 - t0)) * 60.0
+
+        t_arr_obs_min = _first_crossing_min(t_hours, q_obs, thresh_obs)
+        t_arr_sim_min = _first_crossing_min(t_hr, q_lenk_all, thresh_sim)
+        arrival_err_min = abs(t_arr_sim_min - t_arr_obs_min)
+
+        t_peak_obs_min = float(t_hours[int(np.argmax(q_obs))]) * 60.0
+        t_peak_sim_min = float(t_hr[int(np.argmax(q_lenk_all))]) * 60.0
+        peak_time_err_min = abs(t_peak_sim_min - t_peak_obs_min)
+
+        return {
+            "station_id": foen_data["station_id"],
+            "station_name": foen_data["station_name"],
+            "chainage_km": foen_data["chainage_km"],
+            "reference": foen_data["reference"],
+            "time_hours": [float(h) for h in t_hours],
+            "q_obs_m3s": [round(float(v), 2) for v in q_obs],
+            "q_sim_m3s": [round(float(v), 2) for v in q_sim_hourly],
+            "baseflow_m3s": baseflow,
+            "peak_obs_m3s": round(peak_obs, 2),
+            "peak_sim_m3s": round(peak_sim, 2),
+            "nse": round(nse, 4),
+            "rmse_m3s": round(rmse, 3),
+            "peak_discharge_error_pct": round(peak_err_pct, 2),
+            "arrival_time_obs_min": round(t_arr_obs_min, 1),
+            "arrival_time_sim_min": round(t_arr_sim_min, 1),
+            "arrival_time_error_min": round(arrival_err_min, 1),
+            "peak_time_error_min": round(peak_time_err_min, 1),
+            "courant_number_max": round(float(max_ck * dt / dx), 3),
+            "diffusive_stability_max": round(float(max_dh * dt / (dx ** 2)), 3)
         }
 
     def _solve_manning_hydraulics_fast(

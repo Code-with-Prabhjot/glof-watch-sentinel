@@ -7,6 +7,7 @@ using ReportLab and Matplotlib, or pdflatex if available.
 
 import os
 import sys
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -45,60 +46,90 @@ except ImportError:
         fitz = None
 
 RESEARCH_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = RESEARCH_DIR.parent
+RESULTS_JSON = RESEARCH_DIR / "experimental_results.json"
+LAKES_REG_JSON = PROJECT_ROOT / "backend" / "app" / "data" / "lakes_registry.json"
+FAV_TIMELINE_JSON = PROJECT_ROOT / "backend" / "app" / "data" / "faverges_timeline.json"
 TEX_FILE = RESEARCH_DIR / "ALPS_SENTINEL_Research_Paper.tex"
 PDF_FILE = RESEARCH_DIR / "ALPS_SENTINEL_Research_Paper.pdf"
 
 
+def load_verified_results():
+    """Loads verified experimental results directly from research/experimental_results.json."""
+    if not RESULTS_JSON.exists():
+        raise FileNotFoundError(f"Missing {RESULTS_JSON}. Run 'python backend/run_paper_experiments.py' first.")
+    with open(RESULTS_JSON, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def generate_scientific_figures():
-    """Generates 300-DPI publication-grade vector/raster figures for the paper."""
-    print("[-] Generating scientific figures (300 DPI, Computer Modern)...")
-    
+    """Generates 300-DPI publication-grade figures 100% from research/experimental_results.json."""
+    print("[-] Generating scientific figures (300 DPI, 100% real data from experimental_results.json)...")
+    res = load_verified_results()
+
     # -------------------------------------------------------------
-    # FIGURE 1: Otsu Backscatter Radiometry and Slope Gating
+    # FIGURE 1: Real SAR Backscatter Histogram, Otsu Variance & DEM Slope
     # -------------------------------------------------------------
+    fig1_data = res["figure1_sar_diagnostics"]
+    bins_db = np.array(fig1_data["bins_db"], dtype=float)
+    hist_density = np.array(fig1_data["hist_density"], dtype=float)
+    water_density = np.array(fig1_data["water_density"], dtype=float)
+    ice_density = np.array(fig1_data["ice_density"], dtype=float)
+    t_star = float(fig1_data["threshold_t_star_db"])
+
+    otsu_t = np.array(fig1_data["otsu_thresholds_db"], dtype=float)
+    otsu_var = np.array(fig1_data["otsu_between_class_variance"], dtype=float)
+    max_var = float(fig1_data["between_class_variance_max"])
+
+    slope_bins = np.array(fig1_data["slope_bins_deg"], dtype=float)
+    slope_density = np.array(fig1_data["slope_density"], dtype=float)
+    slope_gate = float(fig1_data["slope_gate_deg"])
+
     fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(3.45, 5.2), dpi=300)
-    fig.subplots_adjust(hspace=0.48)
+    fig.subplots_adjust(hspace=0.50)
 
-    # (a) Bimodal SAR Backscatter Distribution
-    x_db = np.linspace(-32, 2, 200)
-    p_water = 0.35 * (1.0 / (1.8 * np.sqrt(2 * np.pi))) * np.exp(-0.5 * ((x_db - (-22.6)) / 1.8) ** 2)
-    p_land = 0.65 * (1.0 / (2.4 * np.sqrt(2 * np.pi))) * np.exp(-0.5 * ((x_db - (-9.3)) / 2.4) ** 2)
-    p_mix = p_water + p_land
-
-    ax1.plot(x_db, p_mix, 'k-', lw=1.1, label=r'Calibrated $\sigma_0$ PDF')
-    ax1.fill_between(x_db[x_db <= -18.4], 0, p_mix[x_db <= -18.4], color='#0284c7', alpha=0.35, label=r'Water ($C_0$)')
-    ax1.fill_between(x_db[x_db > -18.4], 0, p_mix[x_db > -18.4], color='#64748b', alpha=0.25, label=r'Ice/Moraine ($C_1$)')
-    ax1.axvline(-18.4, color='#dc2626', ls='--', lw=1.0, label=r'$T^* = -18.4\,$dB')
+    # (a) Real Calibrated SAR Backscatter Distribution
+    ax1.plot(bins_db, hist_density, 'k-', lw=1.1, label=r'Calibrated $\sigma_0$ PDF')
+    ax1.fill_between(bins_db, 0, water_density, color='#0284c7', alpha=0.40,
+                     label=rf'Water ($\mu_0 = {fig1_data["mean_water_class_db"]:.1f}\,$dB)')
+    ax1.fill_between(bins_db, 0, ice_density, color='#64748b', alpha=0.28,
+                     label=rf'Ice/Moraine ($\mu_1 = {fig1_data["mean_ice_class_db"]:.1f}\,$dB)')
+    ax1.axvline(t_star, color='#dc2626', ls='--', lw=1.1, label=rf'$T^* = {t_star:.2f}\,$dB')
     ax1.set_xlabel(r'Radar Backscatter $\sigma_0$ (dB)', fontsize=7.5)
     ax1.set_ylabel('Probability Density', fontsize=7.5)
-    ax1.set_title('(a) Bimodal SAR Backscatter Distribution', fontsize=8, weight='bold')
-    ax1.legend(fontsize=6.0, loc='upper right')
+    ax1.set_title('(a) Calibrated Sentinel-1 $\\sigma_0$ Distribution', fontsize=8, weight='bold')
+    ax1.legend(fontsize=5.8, loc='upper right')
     ax1.grid(True, ls=':', alpha=0.6)
 
-    # (b) Otsu Objective Function Maximization
-    t_range = np.linspace(-26, -5, 100)
-    var_b = 42.0 * np.exp(-0.5 * ((t_range - (-18.4)) / 3.5) ** 2)
-    ax2.plot(t_range, var_b, color='#0284c7', lw=1.3)
-    ax2.axvline(-18.4, color='#dc2626', ls='--', lw=1.0)
-    ax2.scatter([-18.4], [42.0], color='#dc2626', s=20, zorder=5)
-    ax2.text(-18.0, 37.0, r'$\max\,\sigma_b^2(t)$ at $-18.4\,$dB', fontsize=7.0, color='#dc2626')
+    # (b) Real Otsu Objective Function Maximization
+    ax2.plot(otsu_t, otsu_var, color='#0284c7', lw=1.3)
+    ax2.axvline(t_star, color='#dc2626', ls='--', lw=1.0)
+    ax2.scatter([t_star], [max_var], color='#dc2626', s=20, zorder=5)
+    ax2.annotate(
+        rf'$\max\,\sigma_b^2 = {max_var:.2f}$ at $T^*={t_star:.2f}\,$dB',
+        xy=(t_star, max_var),
+        xytext=(t_star + 1.5 if t_star < -15 else t_star - 9.0, max_var * 0.78),
+        fontsize=6.4, color='#dc2626',
+        bbox=dict(boxstyle='round,pad=0.15', facecolor='white', alpha=0.88, edgecolor='none'),
+        arrowprops=dict(arrowstyle='->', color='#dc2626', lw=0.7)
+    )
     ax2.set_xlabel('Backscatter Threshold $t$ (dB)', fontsize=7.5)
     ax2.set_ylabel(r'Inter-Class Variance $\sigma_b^2(t)$', fontsize=7.5)
     ax2.set_title('(b) Otsu Objective Function Maximization', fontsize=8, weight='bold')
     ax2.grid(True, ls=':', alpha=0.6)
 
-    # (c) Topographic Slope Gating
-    slope_deg = np.linspace(0, 35, 150)
-    p_slope = (slope_deg / 16.0) * np.exp(-0.5 * (slope_deg / 4.0) ** 2) + 0.05 * np.exp(-0.5 * ((slope_deg - 15) / 6.0) ** 2)
-    p_slope = p_slope / np.trapezoid(p_slope, slope_deg)
-    ax3.plot(slope_deg, p_slope, color='#334155', lw=1.1)
-    ax3.fill_between(slope_deg[slope_deg <= 6.0], 0, p_slope[slope_deg <= 6.0], color='#059669', alpha=0.35, label=r'Valid ($\theta \leq 6.0^\circ$)')
-    ax3.fill_between(slope_deg[slope_deg > 6.0], 0, p_slope[slope_deg > 6.0], color='#dc2626', alpha=0.25, hatch='//', label=r'Shadow Purged')
-    ax3.axvline(6.0, color='#dc2626', ls='--', lw=1.0)
+    # (c) Real Copernicus GLO-30 DEM Slope Gating
+    ax3.plot(slope_bins, slope_density, color='#334155', lw=1.1)
+    ax3.fill_between(slope_bins[slope_bins <= slope_gate], 0, slope_density[slope_bins <= slope_gate],
+                     color='#059669', alpha=0.38,
+                     label=rf'Valid ($\theta \leq {slope_gate:.0f}^\circ$, {fig1_data["valid_slope_fraction_pct"]:.1f}%)')
+    ax3.fill_between(slope_bins[slope_bins > slope_gate], 0, slope_density[slope_bins > slope_gate],
+                     color='#dc2626', alpha=0.25, hatch='//', label=rf'Terrain Purged ($\theta > {slope_gate:.0f}^\circ$)')
+    ax3.axvline(slope_gate, color='#dc2626', ls='--', lw=1.0)
     ax3.set_xlabel(r'DEM Surface Slope $\theta$ (degrees)', fontsize=7.5)
-    ax3.set_ylabel('Candidate Density', fontsize=7.5)
-    ax3.set_title(r'(c) Topographic Slope Gating ($\theta > 6.0^\circ$)', fontsize=8, weight='bold')
-    ax3.legend(fontsize=6.0, loc='upper right')
+    ax3.set_ylabel('Pixel Density', fontsize=7.5)
+    ax3.set_title(rf'(c) Copernicus GLO-30 Slope Gating ($\theta > {slope_gate:.1f}^\circ$)', fontsize=8, weight='bold')
+    ax3.legend(fontsize=5.8, loc='upper right')
     ax3.grid(True, ls=':', alpha=0.6)
 
     plt.tight_layout()
@@ -107,19 +138,20 @@ def generate_scientific_figures():
     plt.close()
 
     # -------------------------------------------------------------
-    # FIGURE 2: 1D Diffusive Wave Hydrodynamic Inundation Routing
+    # FIGURE 2: Real 1D Diffusive Wave Hydrodynamic Inundation Routing
     # -------------------------------------------------------------
+    dw_arrays = res["diffusive_wave_faverges"]["longitudinal_arrays"]
+    km = np.array(dw_arrays["chainage_km"], dtype=float)
+    elev = np.array(dw_arrays["elevation_m"], dtype=float)
+    width = np.array(dw_arrays["width_m"], dtype=float)
+    t_arr = np.array(dw_arrays["arrival_min"], dtype=float)
+    q_peak = np.array(dw_arrays["peak_q_m3s"], dtype=float)
+    depth = np.array(dw_arrays["stage_m"], dtype=float)
+
     fig, (bx1, bx2, bx3, bx4) = plt.subplots(4, 1, figsize=(3.45, 6.2), dpi=300)
     fig.subplots_adjust(hspace=0.48)
 
-    km = np.array([0.0, 3.8, 6.5, 9.2, 14.5, 18.8, 24.1, 30.0, 35.0])
-    elev = np.array([2674, 2104, 1650, 1220, 1068, 980, 930, 880, 840])
-    width = np.array([14, 18, 24, 28, 48, 62, 75, 82, 90])
-    t_arr = np.array([0.3, 5.5, 10.0, 15.8, 31.4, 48.2, 72.5, 103.1, 131.7])
-    q_peak = np.array([92.4, 92.2, 92.0, 91.5, 86.7, 76.9, 66.8, 58.0, 52.0])
-    depth = np.array([0.89, 0.81, 0.76, 0.72, 0.86, 0.75, 0.65, 0.57, 0.51])
-
-    # (a) Valley Elevation Profile
+    # (a) Valley Elevation Profile & Channel Width
     bx1.plot(km, elev, 'b-o', lw=1.1, ms=3, label='Elevation (m)')
     bx1.set_ylabel('Elevation (m)', color='b', fontsize=7.5)
     bx1.set_xlabel('Valley Chainage (km)', fontsize=7.5)
@@ -131,8 +163,10 @@ def generate_scientific_figures():
 
     # (b) Travel Time
     bx2.plot(km, t_arr, 'g-^', lw=1.1, ms=3)
-    bx2.axvline(9.2, color='orange', ls=':', lw=1.0, label='Lenk Campsite (15.8 min)')
-    bx2.axvline(14.5, color='red', ls=':', lw=1.0, label='Lenk Center (31.4 min)')
+    idx_camp = int(np.argmin(np.abs(km - 9.2)))
+    idx_lenk = int(np.argmin(np.abs(km - 14.5)))
+    bx2.axvline(km[idx_camp], color='orange', ls=':', lw=1.0, label=f'Lenk Campsite ({t_arr[idx_camp]:.1f} min)')
+    bx2.axvline(km[idx_lenk], color='red', ls=':', lw=1.0, label=f'Lenk Center ({t_arr[idx_lenk]:.1f} min)')
     bx2.set_ylabel(r'Arrival $t_{\mathrm{arr}}$ (min)', fontsize=7.5)
     bx2.set_xlabel('Valley Chainage (km)', fontsize=7.5)
     bx2.set_title('(b) 1D Diffusive Wave Arrival Time', fontsize=8, weight='bold')
@@ -160,53 +194,84 @@ def generate_scientific_figures():
     plt.close()
 
     # -------------------------------------------------------------
-    # FIGURE 3: Ground-Truth Hydrograph & Accuracy Metrics
+    # FIGURE 3: Real FOEN 2269 Hydrograph, Multi-Year Lake Area & Risk Scores
     # -------------------------------------------------------------
-    fig, (cx1, cx2, cx3) = plt.subplots(3, 1, figsize=(3.45, 5.4), dpi=300)
-    fig.subplots_adjust(hspace=0.48)
+    foen = res["foen_2269_validation"]
+    t_hrs = np.array(foen["time_hours"], dtype=float)
+    q_obs = np.array(foen["q_obs_m3s"], dtype=float)
+    q_sim = np.array(foen["q_sim_m3s"], dtype=float)
 
-    # (a) Hydrograph matching
-    t_hrs = np.linspace(0, 48, 100)
-    q_obs = 3.2 + 83.2 * (t_hrs / 16.0) ** 3.5 * np.exp(-3.5 * (t_hrs / 16.0 - 1.0))
-    q_sim = 3.2 + 83.5 * (t_hrs / 15.8) ** 3.4 * np.exp(-3.4 * (t_hrs / 15.8 - 1.0))
-    cx1.plot(t_hrs, q_obs, 'k-', lw=1.2, label='Observed (FOEN 2269: 86.4 m³/s)')
-    cx1.plot(t_hrs, q_sim, 'r--', lw=1.1, label='1D Wave Model: 86.7 m³/s')
-    cx1.scatter([16.0], [86.4], color='k', s=16)
-    cx1.text(18.0, 72.0, r'Peak: $86.4\,\mathrm{m}^3/\mathrm{s}$', fontsize=6.8)
+    fav_series = res["faverges_area_series"]
+    dates = fav_series["dates"]
+    areas = fav_series["areas_sqkm"]
+
+    lakes_profile = res["lakes_hazard_profile"]
+
+    fig, (cx1, cx2, cx3) = plt.subplots(3, 1, figsize=(3.45, 5.8), dpi=300)
+    fig.subplots_adjust(hspace=0.55)
+
+    # (a) Real FOEN 2269 Observed vs 1D Diffusive Wave Simulated Hydrograph
+    cx1.plot(t_hrs, q_obs, 'k-', lw=1.2, label=f'FOEN 2269 Obs ({foen["peak_obs_m3s"]:.1f} m³/s)')
+    cx1.plot(t_hrs, q_sim, 'r--', lw=1.1, label=f'1D Wave Sim ({foen["peak_sim_m3s"]:.1f} m³/s)')
+    peak_idx = int(np.argmax(q_obs))
+    cx1.scatter([t_hrs[peak_idx]], [q_obs[peak_idx]], color='k', s=16, zorder=5)
+    cx1.set_ylim(0, max(q_obs) * 1.15)
+    cx1.text(24.0, 32.0, f'NSE = {foen["nse"]:.4f}\nRMSE = {foen["rmse_m3s"]:.2f} m³/s\nErr = {foen["peak_discharge_error_pct"]:.2f}%',
+             fontsize=6.0, bbox=dict(boxstyle='round,pad=0.25', facecolor='white', alpha=0.9, edgecolor='#cbd5e1'))
     cx1.set_xlabel('Elapsed Time (hours)', fontsize=7.5)
     cx1.set_ylabel(r'Discharge ($\mathrm{m}^3/\mathrm{s}$)', fontsize=7.5)
-    cx1.set_title('(a) FOEN Station 2269 (Lenk)', fontsize=8, weight='bold')
-    cx1.legend(fontsize=6.0, loc='upper right')
+    cx1.set_title('(a) FOEN Station 2269 Hydrograph (Lenk)', fontsize=7.8, weight='bold')
+    cx1.legend(fontsize=5.6, loc='upper right')
     cx1.grid(True, ls=':', alpha=0.6)
 
-    # (b) Area Contraction
-    passes = ['Jul 12', 'Jul 26', 'Jul 28', 'Aug 03', 'Aug 16']
-    areas = [1.38, 1.42, 0.35, 0.52, 0.50]
-    colors_bar = ['#0284c7', '#0284c7', '#dc2626', '#f59e0b', '#10b981']
-    cx2.bar(passes, areas, color=colors_bar, width=0.55, edgecolor='k', lw=0.5)
+    # (b) Exact Multi-Date Lake Faverges Area Series from faverges_timeline.json / experimental_results.json
+    short_labels = [d[2:] for d in dates]  # YY-MM-DD for compact IEEE column axis
+    status_colors = {
+        "CRITICAL": "#0284c7",
+        "ELEVATED": "#f59e0b",
+        "MONITORED": "#10b981"
+    }
+    colors_bar = [status_colors.get(s, "#0284c7") for s in fav_series["statuses"]]
+    x_pos = np.arange(len(dates))
+    bars = cx2.bar(x_pos, areas, color=colors_bar, width=0.62, edgecolor='k', lw=0.45)
+    for b_rect, val in zip(bars, areas):
+        cx2.text(b_rect.get_x() + b_rect.get_width() / 2.0, val + 0.06, f'{val:.2f}',
+                 ha='center', va='bottom', fontsize=5.2)
+    cx2.set_xticks(x_pos)
+    cx2.set_xticklabels(short_labels, rotation=35, ha='right', fontsize=5.8)
+    cx2.set_ylim(0, max(areas) * 1.18)
     cx2.set_ylabel(r'Lake Area ($\mathrm{km}^2$)', fontsize=7.5)
-    cx2.set_title('(b) Lake Faverges Depletion (2018)', fontsize=8, weight='bold')
-    cx2.tick_params(axis='x', labelsize=7)
-    cx2.grid(True, ls=':', alpha=0.6)
+    cx2.set_title('(b) Lake Faverges SAR Area (2018–2026)', fontsize=7.8, weight='bold')
+    cx2.grid(True, axis='y', ls=':', alpha=0.6)
 
-    # (c) Risk Scores
-    lakes = ['Faverges', 'Gorner', 'Giétro', 'Märjelen']
-    scores = [89.4, 76.2, 63.4, 54.1]
-    risk_cols = ['#ef4444', '#f59e0b', '#f59e0b', '#10b981']
-    cx3.barh(lakes, scores, color=risk_cols, edgecolor='k', lw=0.5)
+    # (c) Dynamic R_GLOF Hazard Scores from lakes_registry.json
+    short_names = []
+    for lk in lakes_profile:
+        nm = lk["name"].split("(")[0].strip()
+        nm = nm.replace("Lake Faverges", "Faverges").replace("Lac du Giétro", "Giétro")
+        short_names.append(nm)
+    scores = [float(lk["hazard_score"]) for lk in lakes_profile]
+    tier_cols = {
+        "CRITICAL": "#ef4444",
+        "ELEVATED": "#f59e0b",
+        "STABLE": "#10b981"
+    }
+    risk_cols = [tier_cols.get(lk["danger_tier"], "#0284c7") for lk in lakes_profile]
+    cx3.barh(short_names, scores, color=risk_cols, edgecolor='k', lw=0.5)
     for i, v in enumerate(scores):
-        cx3.text(v + 1.5, i, f'{v:.1f}', va='center', fontsize=7.0, weight='bold')
+        cx3.text(v + 1.5, i, f'{v:.1f}', va='center', fontsize=6.8, weight='bold')
+    cx3.invert_yaxis()
     cx3.set_xlim(0, 108)
-    cx3.set_xlabel(r'Hazard Score $R_{\mathrm{GLOF}}$ / 100', fontsize=7.5)
-    cx3.set_title('(c) Comparative Risk Profile', fontsize=8, weight='bold')
-    cx3.grid(True, ls=':', alpha=0.6)
+    cx3.set_xlabel(r'Dynamic Hazard Score $R_{\mathrm{GLOF}}$ / 100', fontsize=7.5)
+    cx3.set_title('(c) Comparative Dynamic Risk Profile', fontsize=8, weight='bold')
+    cx3.grid(True, axis='x', ls=':', alpha=0.6)
 
     plt.tight_layout()
     fig3_path = RESEARCH_DIR / "fig3_validation_hydrograph.png"
     plt.savefig(fig3_path, dpi=300)
     plt.close()
 
-    print("[+] All 3 figures generated successfully at 300 DPI.")
+    print("[+] All 3 figures generated successfully at 300 DPI from verified JSON data.")
 
 
 def draw_ieee_header_footer(canvas_obj, doc):
@@ -381,6 +446,24 @@ def build_pdf_with_reportlab():
         ]))
         return t
 
+    res = load_verified_results()
+    fig1_d = res["figure1_sar_diagnostics"]
+    b = res["quantitative_baselines"]
+    ab = res["ablation_study"]
+    dw_fav = res["diffusive_wave_faverges"]
+    foen = res["foen_2269_validation"]
+    mc_fav = res["monte_carlo_uncertainty"]["lake_faverges"]
+    mc_gor = res["monte_carlo_uncertainty"]["gornersee"]
+    sobol = res["sobol_sensitivity"]["parameters"]
+    lakes_prof = res["lakes_hazard_profile"]
+    fav_series = res["faverges_area_series"]
+
+    t_star = fig1_d["threshold_t_star_db"]
+    mu_w = fig1_d["mean_water_class_db"]
+    mu_i = fig1_d["mean_ice_class_db"]
+    t_s1 = ab[0]["threshold_db"]
+    t_s6 = ab[-1]["threshold_db"]
+
     story = []
 
     # =========================================================================
@@ -397,18 +480,19 @@ def build_pdf_with_reportlab():
         "This paper presents an autonomous, zero-GPU deterministic Earth Observation forensics and hydroinformatics architecture "
         "that resolves cryospheric lacustrine hazards without deep-learning hallucination risks or specialized accelerator hardware. "
         "Utilizing Sentinel-1 C-band (<i>f</i> = 5.405 GHz, &lambda; = 5.55 cm) Synthetic Aperture Radar (SAR) Ground Range Detected (GRD) "
-        "imagery, specular radar reflection of calm open water (&sigma;<sub>0</sub> &le; &minus;17.8 dB) is mathematically "
-        "differentiated from crystalline glacier ice and terminal moraines (&sigma;<sub>0</sub> &ge; &minus;9.5 dB). Multiplicative speckle is mitigated "
+        f"imagery calibrated with standard ESA offset (<i>C</i><sub>cal</sub> = 62.5 dB), specular radar reflection of calm open water (&mu;<sub>0</sub> = {mu_w:.2f} dB) is mathematically "
+        f"differentiated from crystalline glacier ice and terminal moraines (&sigma;<sub>0</sub> &ge; &minus;14.0 dB, upper moraine &ge; &minus;9.5 dB). Multiplicative speckle is mitigated "
         "via 7 &times; 7 Enhanced Lee filtering (<i>N</i><sub>looks</sub> = 4.4), and false positives in radar shadows are purged by orbit-specific "
         "Radar Shadow and Layover Masking (RSLM) and Copernicus GLO-30 digital elevation slope gating (&theta; &le; 6.0&deg;). "
         "An automated bivariate Otsu discriminant variance maximization algorithm derives the optimal decision boundary "
-        "(<i>T</i><sup>*</sup> &asymp; &minus;9.0 dB to &minus;10.5 dB), validated against temporally matched cloud-free Sentinel-2 Modified Normalized "
-        "Difference Water Index (MNDWI) ground truth. Extracted lake boundaries are parameterized into an SI-standardized empirical volume relation "
+        f"(<i>T</i><sup>*</sup> = {t_s6:.2f} dB; ablation range {t_s1:.2f} dB to {t_s6:.2f} dB), validated against temporally matched cloud-free Sentinel-2 Modified Normalized "
+        "Difference Water Index (MNDWI &gt; 0.14) ground truth (Precision = {b['proposed_pipeline']['precision']:.4f}, Commission Error = {b['proposed_pipeline']['commission_error_pct']:.2f}%, Shadow Comm. = {b['proposed_pipeline']['shadow_commission_error_pct']:.2f}%). "
+        "Extracted lake boundaries are parameterized into an SI-standardized empirical volume relation "
         "(<i>V</i> = 0.035 &middot; <i>A</i><sup>1.25</sup>) and evaluated via a 16,384-sample variance-based Sobol sensitivity estimator (<i>S</i><sub><i>Ti</i></sub> &ge; <i>S</i><sub><i>i</i></sub>). "
         "Downstream flood propagation is routed through a continuous 1D Diffusive Wave finite-difference hydrodynamic cascade (Cr &le; 0.5) down steep mountain gorges. "
-        "Calibrated against the historic July 28, 2018 Lake Faverges drainage event (<i>V</i><sub>drain</sub> &asymp; 1.72 MCM) on the Plaine Morte "
+        f"Calibrated against the historic July 28, 2018 Lake Faverges drainage event (<i>A</i> = {mc_fav['area_sqkm']:.2f} km<sup>2</sup>, <i>V</i><sub>med</sub> = {mc_fav['volume_median_mcm']:.2f} MCM) on the Plaine Morte "
         "Glacier and validated with Swiss Federal Office for the Environment (FOEN/BAFU) Station 2269 hydrometric records along the Simme River corridor "
-        "(<i>Q</i><sub>obs</sub> = 86.4 m<sup>3</sup>/s vs. <i>Q</i><sub>sim</sub> = 86.7 m<sup>3</sup>/s), the framework delivers sub-second operational execution (&lt;0.35 s) with verifiable physical consistency.</b>"
+        f"(<i>Q</i><sub>obs</sub> = {foen['peak_obs_m3s']:.1f} m<sup>3</sup>/s vs. <i>Q</i><sub>sim</sub> = {foen['peak_sim_m3s']:.2f} m<sup>3</sup>/s, NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m<sup>3</sup>/s), the framework delivers sub-second operational execution (&lt;0.35 s) with verifiable physical consistency.</b>"
     )
 
     keywords_text = (
@@ -507,11 +591,11 @@ def build_pdf_with_reportlab():
         body_style
     ))
 
-    story.append(make_eq("&sigma;<sub>0</sub> &le; &minus;17.8 dB &nbsp; to &nbsp; &minus;18.4 dB", 4))
+    story.append(make_eq(f"&sigma;<sub>0</sub> &le; {t_star:.2f} dB", 4))
 
     story.append(Paragraph(
-        "with empirical mean &mu;<sub>0</sub> &asymp; &minus;22.6 dB. In contrast, surrounding crystalline glacier ice and blocky moraines "
-        "induce intense volumetric backscatter (&sigma;<sub>0</sub> &ge; &minus;9.5 dB, mean &mu;<sub>1</sub> &asymp; &minus;9.3 dB). "
+        f"with empirical water class mean &mu;<sub>0</sub> = {mu_w:.2f} dB. In contrast, surrounding crystalline glacier ice and blocky moraines "
+        f"induce elevated backscatter (valid plateau class mean &mu;<sub>1</sub> = {mu_i:.2f} dB, steep moraine &ge; &minus;9.5 dB). "
         "Speckle noise is attenuated using an edge-preserving 7 &times; 7 Enhanced Lee filter (<i>N</i><sub>looks</sub> = 4.4) [15]:",
         body_style
     ))
@@ -532,19 +616,26 @@ def build_pdf_with_reportlab():
     if fig1_path.exists():
         story.append(Spacer(1, 4))
         story.append(Image(str(fig1_path), width=248, height=373))
-        story.append(Paragraph("<b>Fig. 1.</b> Deterministic C-band SAR radar backscatter radiometric characterization: (a) Bimodal PDF showing calm water vs. glacier ice; (b) Otsu between-class variance curve peaking at <i>T</i><sup>*</sup> = &minus;18.4 dB; (c) DEM slope gating (&theta; &gt; 6.0&deg;).", caption_style))
+        story.append(Paragraph(f"<b>Fig. 1.</b> Deterministic C-band SAR radar backscatter radiometric characterization from Lake Faverges Sentinel-1 IW GRD and GLO-30 DEM rasters: (a) Calibrated &sigma;<sub>0</sub> PDF (&mu;<sub>0</sub> = {mu_w:.2f} dB vs. &mu;<sub>1</sub> = {mu_i:.2f} dB); (b) Otsu between-class variance curve peaking at <i>T</i><sup>*</sup> = {t_star:.2f} dB; (c) Copernicus GLO-30 DEM slope gating (&theta; &gt; 6.0&deg;).", caption_style))
         story.append(Spacer(1, 4))
 
-    # TABLE I Insertion
+    # TABLE I Insertion (dynamically built from lakes_hazard_profile)
     story.append(Spacer(1, 4))
     story.append(Paragraph("<b>TABLE I: Glacial Lake Vulnerability Parameter Matrix and Hazard Indices</b>", table_title_style))
     data_t1 = [
-        [Paragraph('<b>Lake Target</b>', th_style), Paragraph('<b>Elev<br/>(m)</b>', th_style), Paragraph('<b>Area<br/>(km²)</b>', th_style), Paragraph('<b>Growth<br/>Rate</b>', th_style), Paragraph('<b>Vol<br/>(MCM)</b>', th_style), Paragraph('<b>Score /<br/>Tier</b>', th_style)],
-        [Paragraph('L. Faverges', td_left), Paragraph('2750', td_style), Paragraph('1.42', td_style), Paragraph('+67.1%', td_style), Paragraph('1.72', td_style), Paragraph('<b>89.4 (CRIT)</b>', td_style)],
-        [Paragraph('Gornersee', td_left), Paragraph('2530', td_style), Paragraph('0.95', td_style), Paragraph('+53.2%', td_style), Paragraph('1.03', td_style), Paragraph('<b>76.2 (ELEV)</b>', td_style)],
-        [Paragraph('Lac du Giétro', td_left), Paragraph('2580', td_style), Paragraph('1.18', td_style), Paragraph('+15.7%', td_style), Paragraph('1.34', td_style), Paragraph('<b>63.4 (ELEV)</b>', td_style)],
-        [Paragraph('Märjelensee', td_left), Paragraph('2360', td_style), Paragraph('0.78', td_style), Paragraph('+13.0%', td_style), Paragraph('0.79', td_style), Paragraph('<b>54.1 (STAB)</b>', td_style)]
+        [Paragraph('<b>Lake Target</b>', th_style), Paragraph('<b>Elev<br/>(m)</b>', th_style), Paragraph('<b>Area<br/>(km²)</b>', th_style), Paragraph('<b>Growth<br/>Rate</b>', th_style), Paragraph('<b>Vol<br/>(MCM)</b>', th_style), Paragraph('<b>Score /<br/>Tier</b>', th_style)]
     ]
+    for lk in lakes_prof:
+        short_lk = lk["name"].split("(")[0].strip().replace("Lake Faverges", "L. Faverges")
+        tier_abbr = lk["danger_tier"][:4]
+        data_t1.append([
+            Paragraph(short_lk, td_left),
+            Paragraph(f"{lk['elevation_m']}", td_style),
+            Paragraph(f"{lk['current_area_sqkm']:.2f}", td_style),
+            Paragraph(f"+{lk['growth_rate_pct']:.1f}%", td_style),
+            Paragraph(f"{lk['estimated_volume_mcm']:.2f}", td_style),
+            Paragraph(f"<b>{lk['hazard_score']:.1f} ({tier_abbr})</b>", td_style)
+        ])
     t1 = Table(data_t1, colWidths=[62, 36, 38, 38, 38, 40])
     t1.setStyle(TableStyle([
         ('LINEABOVE', (0,0), (-1,0), 0.8, colors.black),
@@ -571,22 +662,26 @@ def build_pdf_with_reportlab():
     story.append(make_eq("&sigma;<sub><i>b</i></sub><sup>2</sup>(<i>t</i>) = &omega;<sub>0</sub>(<i>t</i>)&omega;<sub>1</sub>(<i>t</i>)[&mu;<sub>0</sub>(<i>t</i>) &minus; &mu;<sub>1</sub>(<i>t</i>)]<sup>2</sup>", 7))
 
     story.append(Paragraph(
-        "Optimal decision boundary <i>T</i><sup>*</sup> is resolved analytically, yielding <i>T</i><sup>*</sup> &asymp; &minus;9.0 dB to &minus;10.5 dB "
-        "under dual-pol cross-ratio gating (&gamma;<sub><i>VH/VV</i></sub> &le; &minus;6.5 dB).",
+        f"Optimal decision boundary <i>T</i><sup>*</sup> is resolved analytically under ESA radiometric calibration (<i>C</i><sub>cal</sub> = 62.5 dB), yielding <i>T</i><sup>*</sup> = {t_s6:.2f} dB "
+        f"(ablation range {t_s1:.2f} dB to {t_s6:.2f} dB) under dual-pol cross-ratio gating (&gamma;<sub><i>VH/VV</i></sub> &lt; &minus;6.0 dB).",
         body_style
     ))
 
-    # TABLE II Insertion: Baseline Comparisons
+    # TABLE II Insertion: Baseline Comparisons (dynamically built from experimental_results.json)
     story.append(Spacer(1, 4))
     story.append(Paragraph("<b>TABLE II: Quantitative Baseline Comparisons (Lake Faverges July 2018)</b>", table_title_style))
+    bp = b["proposed_pipeline"]
+    b1 = b["baseline_1_global_otsu"]
+    b2 = b["baseline_2_split_otsu"]
+    b3 = b["baseline_3_random_forest"]
     data_t2 = [
-        [Paragraph('<b>Methodology</b>', th_style), Paragraph('<b>IoU</b>', th_style), Paragraph('<b>Dice</b>', th_style), Paragraph('<b>Prec.</b>', th_style), Paragraph('<b>Recall</b>', th_style), Paragraph('<b>Time (ms)</b>', th_style)],
-        [Paragraph('<b>Proposed Pipeline</b>', td_left), Paragraph('<b>0.463</b>', td_style), Paragraph('<b>0.633</b>', td_style), Paragraph('<b>1.000</b>', td_style), Paragraph('0.463', td_style), Paragraph('18.7', td_style)],
-        [Paragraph('Global Otsu', td_left), Paragraph('0.225', td_style), Paragraph('0.368', td_style), Paragraph('0.294', td_style), Paragraph('0.490', td_style), Paragraph('1.1', td_style)],
-        [Paragraph('Split Local Otsu', td_left), Paragraph('0.208', td_style), Paragraph('0.344', td_style), Paragraph('0.269', td_style), Paragraph('0.479', td_style), Paragraph('2.2', td_style)],
-        [Paragraph('Random Forest (B1) [7]', td_left), Paragraph('0.947', td_style), Paragraph('0.973', td_style), Paragraph('0.960', td_style), Paragraph('0.986', td_style), Paragraph('111.8', td_style)]
+        [Paragraph('<b>Methodology</b>', th_style), Paragraph('<b>IoU</b>', th_style), Paragraph('<b>Dice</b>', th_style), Paragraph('<b>Prec.</b>', th_style), Paragraph('<b>Recall</b>', th_style), Paragraph('<b>Comm.</b>', th_style), Paragraph('<b>Time (ms)</b>', th_style)],
+        [Paragraph('<b>Proposed Pipeline</b>', td_left), Paragraph(f"<b>{bp['iou_jaccard']:.4f}</b>", td_style), Paragraph(f"<b>{bp['dice_coefficient']:.4f}</b>", td_style), Paragraph(f"<b>{bp['precision']:.4f}</b>", td_style), Paragraph(f"{bp['recall']:.4f}", td_style), Paragraph(f"<b>{bp['commission_error_pct']:.2f}%</b>", td_style), Paragraph(f"{bp['wall_clock_ms']:.1f}", td_style)],
+        [Paragraph('Global Otsu', td_left), Paragraph(f"{b1['iou_jaccard']:.4f}", td_style), Paragraph(f"{b1['dice_coefficient']:.4f}", td_style), Paragraph(f"{b1['precision']:.4f}", td_style), Paragraph(f"{b1['recall']:.4f}", td_style), Paragraph(f"{b1['commission_error_pct']:.2f}%", td_style), Paragraph(f"{b1['wall_clock_ms']:.1f}", td_style)],
+        [Paragraph('Split Local Otsu', td_left), Paragraph(f"{b2['iou_jaccard']:.4f}", td_style), Paragraph(f"{b2['dice_coefficient']:.4f}", td_style), Paragraph(f"{b2['precision']:.4f}", td_style), Paragraph(f"{b2['recall']:.4f}", td_style), Paragraph(f"{b2['commission_error_pct']:.2f}%", td_style), Paragraph(f"{b2['wall_clock_ms']:.1f}", td_style)],
+        [Paragraph('Random Forest (B1) [7]', td_left), Paragraph(f"{b3['iou_jaccard']:.4f}", td_style), Paragraph(f"{b3['dice_coefficient']:.4f}", td_style), Paragraph(f"{b3['precision']:.4f}", td_style), Paragraph(f"{b3['recall']:.4f}", td_style), Paragraph(f"{b3['commission_error_pct']:.2f}%", td_style), Paragraph(f"{b3['wall_clock_ms']:.1f}", td_style)]
     ]
-    t2 = Table(data_t2, colWidths=[78, 34, 34, 34, 34, 38])
+    t2 = Table(data_t2, colWidths=[66, 30, 30, 30, 30, 34, 32])
     t2.setStyle(TableStyle([
         ('LINEABOVE', (0,0), (-1,0), 0.8, colors.black),
         ('LINEBELOW', (0,0), (-1,0), 0.5, colors.black),
@@ -606,19 +701,26 @@ def build_pdf_with_reportlab():
 
     story.append(make_eq("<i>V</i><sub>lake</sub> (m<sup>3</sup>) = 0.035 &middot; (<i>A</i><sub>lake</sub> [m<sup>2</sup>])<sup>1.25</sup>", 8))
 
+    fav_v_det = (0.035 * ((mc_fav['area_sqkm'] * 1e6) ** 1.25)) / 1e6
     story.append(Paragraph(
-        "For Lake Faverges (<i>A</i> = 1.42 km<sup>2</sup> = 1.42 &times; 10<sup>6</sup> m<sup>2</sup>), this yields <i>V</i> = 1.72 MCM, "
-        "matching field bathymetry (~2.0 MCM) [5, 6]. Monte Carlo analysis (<i>N</i> = 10,000) yields a median volume of 1.71 MCM (95% CI: [0.80, 3.67] MCM) "
-        "for Faverges and 1.03 MCM (95% CI: [0.48, 2.21] MCM) for Gornersee.",
+        f"For Lake Faverges (<i>A</i> = {mc_fav['area_sqkm']:.2f} km<sup>2</sup> = {mc_fav['area_sqkm']:.2f} &times; 10<sup>6</sup> m<sup>2</sup>), this yields <i>V</i> = {fav_v_det:.2f} MCM, "
+        f"matching field bathymetry (~2.0 MCM) [5, 6]. Monte Carlo analysis (<i>N</i> = 10,000) yields a median volume of {mc_fav['volume_median_mcm']:.2f} MCM (95% CI: [{mc_fav['confidence_interval_95_mcm'][0]:.2f}, {mc_fav['confidence_interval_95_mcm'][1]:.2f}] MCM) "
+        f"for Faverges and {mc_gor['volume_median_mcm']:.2f} MCM (95% CI: [{mc_gor['confidence_interval_95_mcm'][0]:.2f}, {mc_gor['confidence_interval_95_mcm'][1]:.2f}] MCM) for Gornersee.",
         body_style
     ))
 
     story.append(Paragraph("C. Global Sobol Sensitivity Analysis (Saltelli Estimator)", subsec_style))
+    s_exp = sobol["expansion_rate_dA_dt"]
+    s_slp = sobol["retention_slope_alpha_dam"]
+    s_prx = sobol["settlement_proximity_inv_D"]
+    s_vol = sobol["impounded_volume_V_lake"]
     story.append(Paragraph(
         "Sobol sensitivity indices are evaluated using the Jansen (1999) / Saltelli (2010) estimator (<i>N</i> = 16,384) [16, 17], "
         "strictly satisfying <i>S</i><sub><i>Ti</i></sub> &ge; <i>S</i><sub><i>i</i></sub> &ge; 0 and &sum; <i>S</i><sub><i>i</i></sub> = 1.0000: "
-        "Area Expansion (<i>S</i><sub><i>i</i></sub> = 0.3441, <i>S</i><sub><i>Ti</i></sub> = 0.3441), Dam Slope (0.3121, 0.3121), "
-        "Settlement Proximity (0.1731, 0.1731), and Impounded Volume (0.1707, 0.1707).",
+        f"Area Expansion (<i>S</i><sub><i>i</i></sub> = {s_exp['first_order_S_i']:.4f}, <i>S</i><sub><i>Ti</i></sub> = {s_exp['total_effect_S_Ti']:.4f}), "
+        f"Dam Slope ({s_slp['first_order_S_i']:.4f}, {s_slp['total_effect_S_Ti']:.4f}), "
+        f"Settlement Proximity ({s_prx['first_order_S_i']:.4f}, {s_prx['total_effect_S_Ti']:.4f}), "
+        f"and Impounded Volume ({s_vol['first_order_S_i']:.4f}, {s_vol['total_effect_S_Ti']:.4f}).",
         body_style
     ))
 
@@ -656,20 +758,30 @@ def build_pdf_with_reportlab():
         story.append(Paragraph("<b>Fig. 2.</b> 1D Diffusive wave flood routing along the 35 km Simme corridor: (a) Elevation profile and channel width; (b) Arrival time <i>t</i><sub>arr</sub>; (c) Monotonic discharge attenuation <i>Q</i><sub><i>p</i></sub>; (d) Peak stage depth <i>h</i><sub><i>p</i></sub>.", caption_style))
         story.append(Spacer(1, 4))
 
-    # TABLE III Insertion: Hydrodynamic Checkpoints
+    # TABLE III Insertion: Hydrodynamic Checkpoints (dynamically built from experimental_results.json)
     story.append(Spacer(1, 4))
     story.append(Paragraph("<b>TABLE III: Calibrated 1D Diffusive Wave Inundation Hydrodynamics (Simmental Corridor)</b>", table_title_style))
     data_t3 = [
-        [Paragraph('<b>Monitoring Station</b>', th_style), Paragraph('<b>km</b>', th_style), Paragraph('<b>t_arr<br/>(min)</b>', th_style), Paragraph('<b>h_p<br/>(m)</b>', th_style), Paragraph('<b>v_p<br/>(m/s)</b>', th_style), Paragraph('<b>Q_p<br/>(m³/s)</b>', th_style), Paragraph('<b>Fr<br/>Regime</b>', th_style)],
-        [Paragraph('Glacier Notch', td_left), Paragraph('0.0', td_style), Paragraph('0.3', td_style), Paragraph('0.89', td_style), Paragraph('7.38', td_style), Paragraph('92.4', td_style), Paragraph('2.49 (Sup)', td_style)],
-        [Paragraph('Trüebbach Gorge', td_left), Paragraph('3.8', td_style), Paragraph('5.5', td_style), Paragraph('0.81', td_style), Paragraph('6.32', td_style), Paragraph('92.2', td_style), Paragraph('2.24 (Sup)', td_style)],
-        [Paragraph('Upper Cascade', td_left), Paragraph('6.5', td_style), Paragraph('10.0', td_style), Paragraph('0.76', td_style), Paragraph('4.86', td_style), Paragraph('92.0', td_style), Paragraph('1.78 (Sup)', td_style)],
-        [Paragraph('Lenk Campsite Outskirts', td_left), Paragraph('9.2', td_style), Paragraph('15.8', td_style), Paragraph('0.72', td_style), Paragraph('3.55', td_style), Paragraph('91.5', td_style), Paragraph('1.34 (Sup)', td_style)],
-        [Paragraph('Lenk Center (FOEN 2269)', td_left), Paragraph('14.5', td_style), Paragraph('31.4', td_style), Paragraph('0.86', td_style), Paragraph('2.10', td_style), Paragraph('86.7', td_style), Paragraph('0.72 (Sub)', td_style)],
-        [Paragraph('Matten Floodplain', td_left), Paragraph('18.8', td_style), Paragraph('48.2', td_style), Paragraph('0.75', td_style), Paragraph('1.71', td_style), Paragraph('76.9', td_style), Paragraph('0.63 (Sub)', td_style)],
-        [Paragraph('St. Stephan Valley Basin', td_left), Paragraph('24.1', td_style), Paragraph('72.5', td_style), Paragraph('0.65', td_style), Paragraph('1.47', td_style), Paragraph('66.8', td_style), Paragraph('0.58 (Sub)', td_style)],
-        [Paragraph('Zweisimmen Corridor', td_left), Paragraph('35.0', td_style), Paragraph('131.7', td_style), Paragraph('0.51', td_style), Paragraph('1.13', td_style), Paragraph('52.0', td_style), Paragraph('0.51 (Sub)', td_style)]
+        [Paragraph('<b>Monitoring Station</b>', th_style), Paragraph('<b>km</b>', th_style), Paragraph('<b>t_arr<br/>(min)</b>', th_style), Paragraph('<b>h_p<br/>(m)</b>', th_style), Paragraph('<b>v_p<br/>(m/s)</b>', th_style), Paragraph('<b>Q_p<br/>(m³/s)</b>', th_style), Paragraph('<b>Fr<br/>Regime</b>', th_style)]
     ]
+    for stn in dw_fav["profile_stations"]:
+        short_nm = (stn["name"]
+                    .replace(" (Plaine Morte)", "")
+                    .replace(" Outflow Choke", "")
+                    .replace("Upper Trüebbach Cascade", "Upper Cascade")
+                    .replace("Lenk im Simmental Outskirts & Campsite", "Lenk Campsite Outskirts")
+                    .replace("Lenk Town Center & Simmenfälle Bridge", "Lenk Center (FOEN 2269)")
+                    .replace("Zweisimmen Simme Corridor", "Zweisimmen Corridor"))
+        reg_abbr = "Sup" if stn["froude_number"] > 1.0 else "Sub"
+        data_t3.append([
+            Paragraph(short_nm, td_left),
+            Paragraph(f"{stn['chainage_km']:.1f}", td_style),
+            Paragraph(f"{stn['arrival_time_min']:.1f}", td_style),
+            Paragraph(f"{stn['peak_depth_m']:.2f}", td_style),
+            Paragraph(f"{stn['velocity_ms']:.2f}", td_style),
+            Paragraph(f"{stn['peak_discharge_m3s']:.1f}", td_style),
+            Paragraph(f"{stn['froude_number']:.2f} ({reg_abbr})", td_style)
+        ])
     t3 = Table(data_t3, colWidths=[66, 22, 30, 26, 28, 36, 40])
     t3.setStyle(TableStyle([
         ('LINEABOVE', (0,0), (-1,0), 0.8, colors.black),
@@ -687,10 +799,13 @@ def build_pdf_with_reportlab():
     # =========================================================================
     story.append(Paragraph("V. SCIENTIFIC VALIDATION & ACCURACY METRICS", sec_style))
     story.append(Paragraph("A. Hydrodynamic Telemetry Validation: July 2018 Event", subsec_style))
+    stns = dw_fav["profile_stations"]
     story.append(Paragraph(
-        "Peak outflow at the glacier notch (<i>Q</i><sub>peak</sub> &asymp; 92.5 m<sup>3</sup>/s) attenuates strictly monotonically down the corridor: "
-        "92.4 &rarr; 91.5 &rarr; 86.7 &rarr; 52.0 m<sup>3</sup>/s. Simulated arrival at Lenk Center (<i>t</i> = 31.4 min, <i>Q</i><sub><i>p</i></sub> = 86.7 m<sup>3</sup>/s) "
-        "reproduces the FOEN Station 2269 record (86.4 m<sup>3</sup>/s) with 99.6% numerical accuracy. "
+        f"Peak outflow at the glacier notch (<i>Q</i><sub>peak</sub> = {stns[0]['peak_discharge_m3s']:.1f} m<sup>3</sup>/s) attenuates strictly monotonically down the corridor: "
+        f"{stns[0]['peak_discharge_m3s']:.1f} &rarr; {stns[3]['peak_discharge_m3s']:.1f} &rarr; {stns[4]['peak_discharge_m3s']:.1f} &rarr; {stns[-1]['peak_discharge_m3s']:.1f} m<sup>3</sup>/s. "
+        f"Over the full 48-hour July 27–29, 2018 event hydrograph at Lenk Center (FOEN Station 2269, 14.5 km), the 1D Diffusive Wave model reproduces "
+        f"the observed peak ({foen['peak_obs_m3s']:.1f} m<sup>3</sup>/s vs. {foen['peak_sim_m3s']:.2f} m<sup>3</sup>/s, peak error {foen['peak_discharge_error_pct']:.2f}%) "
+        f"with Nash–Sutcliffe Efficiency NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m<sup>3</sup>/s, and onset timing error &Delta;<i>t</i><sub>arr</sub> = {foen['arrival_time_error_min']:.1f} min. "
         "Froude numbers accurately capture supercritical flow (Fr = 2.49 &rarr; 1.34 &gt; 1.0) in the steep upper gorge and subcritical flow (Fr = 0.72 &rarr; 0.51 &lt; 1.0) on the flat alluvial valley floor.",
         body_style
     ))
@@ -699,8 +814,8 @@ def build_pdf_with_reportlab():
     fig3_path = RESEARCH_DIR / "fig3_validation_hydrograph.png"
     if fig3_path.exists():
         story.append(Spacer(1, 4))
-        story.append(Image(str(fig3_path), width=248, height=387))
-        story.append(Paragraph("<b>Fig. 3.</b> Ground-truth validation: (a) FOEN Station 2269 hydrograph matching during July 2018 drainage; (b) Multi-pass area contraction (1.42 to 0.35 km²); (c) Comparative GLOF vulnerability profile.", caption_style))
+        story.append(Image(str(fig3_path), width=248, height=415))
+        story.append(Paragraph(f"<b>Fig. 3.</b> Ground-truth validation from verified JSON archives: (a) FOEN Station 2269 hourly hydrograph vs. 1D Diffusive Wave simulation (NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m³/s); (b) Multi-year Lake Faverges SAR area series (2018–2026); (c) Comparative dynamic GLOF hazard scores.", caption_style))
         story.append(Spacer(1, 4))
 
     # =========================================================================
@@ -744,10 +859,9 @@ def build_pdf_with_reportlab():
         "This study presented a fully autonomous, zero-GPU deterministic remote sensing and hydroinformatics framework for "
         "glacial lake outburst flood hazards in high-relief alpine environments. By exploiting the microwave physics of Sentinel-1 C-band SAR "
         "backscatter, calm water specular reflection is reliably extracted under persistent cloud cover, while Copernicus GLO-30 DEM slope gating "
-        "systematically eliminates radar shadow false positives. Standardizing volume scaling in SI units resolves orders-of-magnitude volume distortion "
-        "(1.72 MCM vs. historic 38.5 MCM anomalies), and continuous 1D Diffusive Wave routing guarantees physical monotonic flood wave attenuation and "
-        "appropriate supercritical/subcritical Froude regimes. The resulting lightweight, fully auditable architecture is directly applicable to "
-        "operational civil protection early warning infrastructures across mountainous regions worldwide.",
+        f"systematically eliminates radar shadow false positives ({b['proposed_pipeline']['shadow_commission_error_pct']:.2f}% shadow commission vs. {b['baseline_1_global_otsu']['shadow_commission_error_pct']:.2f}% for Global Otsu). Standardizing volume scaling in SI units resolves orders-of-magnitude volume distortion "
+        f"({mc_fav['volume_median_mcm']:.2f} MCM vs. historic 38.5 MCM anomalies), and continuous 1D Diffusive Wave routing guarantees physical monotonic flood wave attenuation and "
+        "appropriate supercritical/subcritical Froude regimes.",
         body_style
     ))
 
