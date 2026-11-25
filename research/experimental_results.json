@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T12:41:14Z",
+  "timestamp": "2026-11-25T13:13:14Z",
   "sensor_platforms": {
     "sentinel_1a": "Operational 2014 - Present",
     "sentinel_1b": "Operational 2016 - Dec 23, 2021 ONLY (Strict ESA Validity Enforced)",
@@ -1322,7 +1322,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 5.8175,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 3.14,
+      "wall_clock_ms": 1.1,
       "threshold_db": -18.06
     },
     "baseline_2_split_otsu": {
@@ -1342,7 +1342,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 6.2333,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 11.68
+      "wall_clock_ms": 2.33
     },
     "baseline_3_random_forest": {
       "iou_jaccard": 0.9163,
@@ -1361,7 +1361,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 3.5761,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 319.23
+      "wall_clock_ms": 117.94
     },
     "proposed_pipeline": {
       "iou_jaccard": 0.4577,
@@ -1380,7 +1380,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 1.6407,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 57.73,
+      "wall_clock_ms": 19.35,
       "threshold_db": -17.46,
       "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
     }
@@ -1422,7 +1422,7 @@
       "shadow_total_pixels": 84700,
       "extracted_area_sqkm": 5.0708,
       "ground_truth_area_sqkm": 1.4811,
-      "wall_clock_ms": 4.0,
+      "wall_clock_ms": 1.13,
       "threshold_db": -15.98
     },
     "baseline_2_split_otsu": {
@@ -1442,7 +1442,7 @@
       "shadow_total_pixels": 84700,
       "extracted_area_sqkm": 4.8694,
       "ground_truth_area_sqkm": 1.4811,
-      "wall_clock_ms": 14.6
+      "wall_clock_ms": 2.59
     },
     "baseline_3_random_forest": {
       "iou_jaccard": 0.6408,
@@ -1461,7 +1461,7 @@
       "shadow_total_pixels": 84700,
       "extracted_area_sqkm": 2.1637,
       "ground_truth_area_sqkm": 1.4811,
-      "wall_clock_ms": 300.81
+      "wall_clock_ms": 109.27
     },
     "proposed_pipeline": {
       "iou_jaccard": 0.2004,
@@ -1481,7 +1481,7 @@
       "extracted_area_sqkm": 0.626,
       "ground_truth_area_sqkm": 1.4811,
       "threshold_db": -14.62,
-      "wall_clock_ms": 61.05,
+      "wall_clock_ms": 17.95,
       "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
     }
   },
@@ -1505,7 +1505,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 1: Raw Otsu (Single-Pol VV)",
       "threshold_db": -18.06,
-      "wall_clock_ms": 13.55
+      "wall_clock_ms": 5.93
     },
     {
       "iou_jaccard": 0.225,
@@ -1526,7 +1526,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 2: + Enhanced Lee Filter (7x7)",
       "threshold_db": -17.65,
-      "wall_clock_ms": 17.17
+      "wall_clock_ms": 5.34
     },
     {
       "iou_jaccard": 0.2274,
@@ -1547,7 +1547,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 3: + Dual-Pol (VH/VV) Gating",
       "threshold_db": -17.65,
-      "wall_clock_ms": 15.84
+      "wall_clock_ms": 5.22
     },
     {
       "iou_jaccard": 0.2327,
@@ -1568,7 +1568,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 4: + RSLM Shadow/Layover Mask",
       "threshold_db": -17.79,
-      "wall_clock_ms": 22.29
+      "wall_clock_ms": 5.26
     },
     {
       "iou_jaccard": 0.3275,
@@ -1589,7 +1589,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 5: + 15\u00b0 Slope Gate",
       "threshold_db": -17.96,
-      "wall_clock_ms": 12.58
+      "wall_clock_ms": 4.9
     },
     {
       "iou_jaccard": 0.4577,
@@ -1610,7 +1610,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 6: + 6\u00b0 Slope Gate (Proposed Full Pipeline)",
       "threshold_db": -17.46,
-      "wall_clock_ms": 33.21
+      "wall_clock_ms": 11.53
     }
   ],
   "diffusive_wave_faverges": {
@@ -2976,6 +2976,7 @@
     "station_name": "Simme bei Lenk",
     "chainage_km": 14.5,
     "reference": "Swiss Federal Office for the Environment (FOEN / BAFU) Hydrometric Station 2269; Ogier et al. (2021), J. Glaciol., 67(266), 1097-1112; Huss et al. (2019), The Cryosphere, 13(6), 1749-1764",
+    "benchmark_framing": "Reconstructed benchmark hydrograph parameterized from FOEN Station 2269 observed peak discharge (86.4 m3/s) and Ogier et al. (2021) event duration",
     "time_hours": [
       0.0,
       1.0,
@@ -3141,6 +3142,83 @@
     "peak_time_error_min": 5.7,
     "courant_number_max": 0.247,
     "diffusive_stability_max": 0.125
+  },
+  "manning_sensitivity_faverges": {
+    "lake_id": "lake-faverges",
+    "volume_released_mcm": 2.05,
+    "roughness_values": [
+      0.035,
+      0.045,
+      0.06
+    ],
+    "cases": [
+      {
+        "manning_n": 0.035,
+        "regime_label": "Smooth Bed / Low Roughness",
+        "courant_number_max": 0.145,
+        "diffusive_stability_max": 0.062,
+        "foen_2269_lenk_14_5km": {
+          "chainage_km": 14.5,
+          "peak_discharge_m3s": 89.8,
+          "peak_depth_m": 0.75,
+          "arrival_time_min": 27.2,
+          "velocity_ms": 2.48,
+          "froude_number": 0.91
+        },
+        "zweisimmen_35_0km": {
+          "chainage_km": 35.0,
+          "peak_discharge_m3s": 59.6,
+          "peak_depth_m": 0.48,
+          "arrival_time_min": 114.2,
+          "velocity_ms": 1.39,
+          "froude_number": 0.65
+        }
+      },
+      {
+        "manning_n": 0.045,
+        "regime_label": "Nominal Boulder Gorge",
+        "courant_number_max": 0.124,
+        "diffusive_stability_max": 0.062,
+        "foen_2269_lenk_14_5km": {
+          "chainage_km": 14.5,
+          "peak_discharge_m3s": 88.0,
+          "peak_depth_m": 0.87,
+          "arrival_time_min": 31.2,
+          "velocity_ms": 2.12,
+          "froude_number": 0.73
+        },
+        "zweisimmen_35_0km": {
+          "chainage_km": 35.0,
+          "peak_discharge_m3s": 52.8,
+          "peak_depth_m": 0.51,
+          "arrival_time_min": 130.9,
+          "velocity_ms": 1.14,
+          "froude_number": 0.51
+        }
+      },
+      {
+        "manning_n": 0.06,
+        "regime_label": "Dense Macro-Roughness / Debris",
+        "courant_number_max": 0.103,
+        "diffusive_stability_max": 0.062,
+        "foen_2269_lenk_14_5km": {
+          "chainage_km": 14.5,
+          "peak_discharge_m3s": 85.0,
+          "peak_depth_m": 1.01,
+          "arrival_time_min": 36.7,
+          "velocity_ms": 1.75,
+          "froude_number": 0.56
+        },
+        "zweisimmen_35_0km": {
+          "chainage_km": 35.0,
+          "peak_discharge_m3s": 45.0,
+          "peak_depth_m": 0.56,
+          "arrival_time_min": 153.2,
+          "velocity_ms": 0.9,
+          "froude_number": 0.39
+        }
+      }
+    ]
   },
   "monte_carlo_uncertainty": {
     "lake_faverges": {

@@ -17,19 +17,19 @@
 
 | Methodology | IoU (Jaccard) | Sørensen-Dice | Precision | Recall | Commission Error (%) | Shadow Comm. (%) | Threshold $T^*$ (dB) | Latency (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Proposed (Lee + RSLM + Dual-Pol)** | **0.4577** | **0.6280** | **0.9671** | 0.4649 | **3.29%** | **0.00%** | -17.46 | 57.7 |
-| Baseline 1: Global Otsu | 0.2195 | 0.3599 | 0.2855 | 0.4867 | 71.45% | 44.18% | -18.06 | 3.1 |
-| Baseline 2: Split-Based Local Otsu | 0.2036 | 0.3383 | 0.2617 | 0.4780 | 73.83% | 49.15% | Tile-local | 11.7 |
-| Baseline 3: Random Forest (Wangchuk & Bolch, 2020) | 0.9163 | 0.9563 | 0.9345 | 0.9792 | 6.55% | 0.01% | Supervised | 319.2 |
+| **Proposed (Lee + RSLM + Dual-Pol)** | **0.4577** | **0.6280** | **0.9671** | 0.4649 | **3.29%** | **0.00%** | -17.46 | 19.4 |
+| Baseline 1: Global Otsu | 0.2195 | 0.3599 | 0.2855 | 0.4867 | 71.45% | 44.18% | -18.06 | 1.1 |
+| Baseline 2: Split-Based Local Otsu | 0.2036 | 0.3383 | 0.2617 | 0.4780 | 73.83% | 49.15% | Tile-local | 2.3 |
+| Baseline 3: Random Forest (Wangchuk & Bolch, 2020) | 0.9163 | 0.9563 | 0.9345 | 0.9792 | 6.55% | 0.01% | Supervised | 117.9 |
 
 ## Table II-B: Quantitative Baseline Comparisons (Gornersee Same-Day Synchronous Pair: 2018-08-15 S1A vs 2018-08-15 S2B)
 
 | Methodology | IoU (Jaccard) | Sørensen-Dice | Precision | Recall | Commission Error (%) | Shadow Comm. (%) | Threshold $T^*$ (dB) | Latency (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Proposed (Lee + RSLM + Dual-Pol)** | **0.2004** | **0.3338** | **0.5618** | 0.2375 | **43.82%** | **0.08%** | -14.62 | 61.0 |
-| Baseline 1: Global Otsu | 0.0864 | 0.1590 | 0.1027 | 0.3518 | 89.73% | 48.77% | -15.98 | 4.0 |
-| Baseline 2: Split-Based Local Otsu | 0.1101 | 0.1984 | 0.1294 | 0.4253 | 87.06% | 45.33% | Tile-local | 14.6 |
-| Baseline 3: Random Forest (Wangchuk & Bolch, 2020) | 0.6408 | 0.7811 | 0.6579 | 0.9610 | 34.21% | 0.62% | Supervised | 300.8 |
+| **Proposed (Lee + RSLM + Dual-Pol)** | **0.2004** | **0.3338** | **0.5618** | 0.2375 | **43.82%** | **0.08%** | -14.62 | 17.9 |
+| Baseline 1: Global Otsu | 0.0864 | 0.1590 | 0.1027 | 0.3518 | 89.73% | 48.77% | -15.98 | 1.1 |
+| Baseline 2: Split-Based Local Otsu | 0.1101 | 0.1984 | 0.1294 | 0.4253 | 87.06% | 45.33% | Tile-local | 2.6 |
+| Baseline 3: Random Forest (Wangchuk & Bolch, 2020) | 0.6408 | 0.7811 | 0.6579 | 0.9610 | 34.21% | 0.62% | Supervised | 109.3 |
 
 ## Table III: Stepwise Ablation Study across Pipeline Modules (Lake Faverges)
 
@@ -44,7 +44,8 @@
 
 ## Table IV-A: 1D Diffusive Wave Inundation Hydrodynamics (Lake Faverges -> Simmental Corridor)
 
-Governing Equation: $\frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\partial x} = D_h \frac{\partial^2 Q}{\partial x^2}$, Released Volume $V = 2.05\text{ MCM}$, FOEN Station 2269 Observed Peak $Q_{\text{obs}} = 86.4\text{ m}^3\text{/s}$ vs. Sim $Q_{\text{sim}} = 87.91\text{ m}^3\text{/s}$ (NSE = 0.9988, RMSE = 0.827 $\text{m}^3\text{/s}$, Peak Error = 1.75%)
+Governing Equation: $\frac{\partial Q}{\partial t} + c_k \frac{\partial Q}{\partial x} = D_h \frac{\partial^2 Q}{\partial x^2}$, Released Volume $V = 2.05\text{ MCM}$, FOEN Station 2269 Benchmark Peak $Q_{\text{obs}} = 86.4\text{ m}^3\text{/s}$ vs. Sim $Q_{\text{sim}} = 87.91\text{ m}^3\text{/s}$ (NSE = 0.9988, RMSE = 0.827 $\text{m}^3\text{/s}$, Peak Error = 1.75%).
+> **Benchmark Framing Note:** The FOEN Station 2269 comparison curve is a **reconstructed benchmark hydrograph** parameterized from FOEN observed peak discharge ($86.4\text{ m}^3\text{/s}$) and *Ogier et al. (2021)* event duration.
 
 | Reach / Settlement Checkpoint | Chainage ($km$) | Elevation ($m$) | Bed Slope $S_0$ | Wave Arrival $t_{\text{arr}}$ ($min$) | Peak Discharge $Q_p$ ($m^3/s$) | Peak Depth $h_p$ ($m$) | Velocity $v_p$ ($m/s$) | Froude No. | Regime |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -69,6 +70,14 @@ Released Volume $V = 0.62\text{ MCM}$, Initial Portal Peak $Q_0 = 48.0\text{ m}^
 | Furi Hydroelectric Weir | 6.1 | 1860 | 0.0450 | 14.1 | 47.4 | 0.51 | 2.93 | 1.32 | Supercritical (Rapid Torrent) |
 | Zermatt South Perimeter | 8.5 | 1640 | 0.0180 | 22.4 | 46.4 | 0.56 | 1.98 | 0.85 | Subcritical (Tranquil) |
 | Zermatt Center / Mattervispa | 10.2 | 1605 | 0.0110 | 29.8 | 44.4 | 0.57 | 1.57 | 0.67 | Subcritical (Tranquil) |
+
+## Table IV-C: Manning Roughness Sensitivity Sweep (Lake Faverges, $V = 2.05\text{ MCM}$)
+
+| Manning $n$ ($\text{s/m}^{1/3}$) | Channel Regime | Lenk (14.5 km) $Q_p$ ($\text{m}^3\text{/s}$) | Lenk $h_p$ ($m$) | Lenk $t_{\text{arr}}$ ($min$) | Zweisimmen (35.0 km) $Q_p$ ($\text{m}^3\text{/s}$) | Zweisimmen $h_p$ ($m$) | Zweisimmen $t_{\text{arr}}$ ($min$) |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0.035 | Smooth Bed / Low Roughness | 89.8 | 0.75 | 27.2 | 59.6 | 0.48 | 114.2 |
+| 0.045 | Nominal Boulder Gorge | 88.0 | 0.87 | 31.2 | 52.8 | 0.51 | 130.9 |
+| 0.060 | Dense Macro-Roughness / Debris | 85.0 | 1.01 | 36.7 | 45.0 | 0.56 | 153.2 |
 
 ## Table V: Monte Carlo Volume Uncertainty ($N = 10,000$) & Global Sobol Sensitivity Indices
 
@@ -98,10 +107,10 @@ Released Volume $V = 0.62\text{ MCM}$, Initial Portal Peak $Q_0 = 48.0\text{ m}^
     \toprule
     Method & IoU & Dice & Precision & Recall & Comm. (\%) & Shadow (\%) & Latency (ms) \\
     \midrule
-    \textbf{Proposed Pipeline} & \textbf{0.4577} & \textbf{0.6280} & \textbf{0.9671} & 0.4649 & \textbf{3.29\%} & \textbf{0.00\%} & 57.7 \\
-    Global Otsu & 0.2195 & 0.3599 & 0.2855 & 0.4867 & 71.45\% & 44.18\% & 3.1 \\
-    Split Local Otsu & 0.2036 & 0.3383 & 0.2617 & 0.4780 & 73.83\% & 49.15\% & 11.7 \\
-    Random Forest (B1) & 0.9163 & 0.9563 & 0.9345 & 0.9792 & 6.55\% & 0.01\% & 319.2 \\
+    \textbf{Proposed Pipeline} & \textbf{0.4577} & \textbf{0.6280} & \textbf{0.9671} & 0.4649 & \textbf{3.29\%} & \textbf{0.00\%} & 19.4 \\
+    Global Otsu & 0.2195 & 0.3599 & 0.2855 & 0.4867 & 71.45\% & 44.18\% & 1.1 \\
+    Split Local Otsu & 0.2036 & 0.3383 & 0.2617 & 0.4780 & 73.83\% & 49.15\% & 2.3 \\
+    Random Forest (B1) & 0.9163 & 0.9563 & 0.9345 & 0.9792 & 6.55\% & 0.01\% & 117.9 \\
     \bottomrule
   \end{tabular}
 \end{table}

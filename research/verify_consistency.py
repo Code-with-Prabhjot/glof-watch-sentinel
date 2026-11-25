@@ -191,16 +191,54 @@ def main():
     assert_close(s2["sorensen_dice"], gor_p["dice_coefficient"], 1e-4, "sar_scenes[2] Dice")
     print("[PASS] 4. ESA platform validity, SI volume scaling, Faverges+Gornersee propagation, and sar_scenes.json consistency verified.")
 
-    # 5. Text consistency and obsolete-number regex scan across .tex, .md, and frontend/src/
+    # 5. Manning Roughness Sensitivity Sweep consistency
+    msweep = res["manning_sensitivity_faverges"]
+    assert msweep["roughness_values"] == [0.035, 0.045, 0.06], f"Unexpected roughness values: {msweep['roughness_values']}"
+    cases = msweep["cases"]
+    assert len(cases) == 3
+    # Physical monotonicity with increasing roughness n: Qp decreases, hp increases, t_arr increases
+    for loc_key in ["foen_2269_lenk_14_5km", "zweisimmen_35_0km"]:
+        q_list = [c[loc_key]["peak_discharge_m3s"] for c in cases]
+        h_list = [c[loc_key]["peak_depth_m"] for c in cases]
+        t_list = [c[loc_key]["arrival_time_min"] for c in cases]
+        assert q_list[0] >= q_list[1] >= q_list[2], f"Non-monotonic Qp across Manning n at {loc_key}: {q_list}"
+        assert h_list[0] <= h_list[1] <= h_list[2], f"Non-monotonic hp across Manning n at {loc_key}: {h_list}"
+        assert t_list[0] <= t_list[1] <= t_list[2], f"Non-monotonic t_arr across Manning n at {loc_key}: {t_list}"
+    # Nominal n=0.045 case must match diffusive_wave_faverges exactly
+    nom_case = next(c for c in cases if abs(c["manning_n"] - 0.045) < 1e-6)
+    lenk_dw = next(s for s in res["diffusive_wave_faverges"]["profile_stations"] if abs(s["chainage_km"] - 14.5) < 0.2)
+    zwei_dw = next(s for s in res["diffusive_wave_faverges"]["profile_stations"] if abs(s["chainage_km"] - 35.0) < 0.2)
+    assert_close(nom_case["foen_2269_lenk_14_5km"]["peak_discharge_m3s"], lenk_dw["peak_discharge_m3s"], 1e-4, "Manning n=0.045 Lenk Qp")
+    assert_close(nom_case["foen_2269_lenk_14_5km"]["peak_depth_m"], lenk_dw["peak_depth_m"], 1e-4, "Manning n=0.045 Lenk hp")
+    assert_close(nom_case["foen_2269_lenk_14_5km"]["arrival_time_min"], lenk_dw["arrival_time_min"], 1e-4, "Manning n=0.045 Lenk t_arr")
+    assert_close(nom_case["zweisimmen_35_0km"]["peak_discharge_m3s"], zwei_dw["peak_discharge_m3s"], 1e-4, "Manning n=0.045 Zweisimmen Qp")
+    print("[PASS] 5. Manning roughness sensitivity sweep (n in {0.035, 0.045, 0.060}) verified against 1D Diffusive Wave.")
+
+    # 6. Text consistency, IEEE conference metadata, benchmark framing & obsolete-number scan across .tex, .md, and frontend/src/
     tex_txt = (RESEARCH_DIR / "ALPS_SENTINEL_Research_Paper.tex").read_text(encoding="utf-8")
     md_txt = (RESEARCH_DIR / "EXPERIMENTAL_RESULTS_VERIFIED.md").read_text(encoding="utf-8")
+    pdf_builder_txt = (RESEARCH_DIR / "build_research_pdf.py").read_text(encoding="utf-8")
 
-    # Verify Faverges, Gornersee, FOEN, MC, Sobol, and Hydrodynamic tokens exist in both .tex and .md
+    # Verify IEEE conference class, 4 co-authors, and zero fake journal headers
+    assert "\\documentclass[conference]{IEEEtran}" in tex_txt, "Missing IEEE conference documentclass in .tex"
+    for author_name in ["Prabhjot Singh", "Manleen", "Raisa", "Hamsika"]:
+        assert author_name in tex_txt, f"Missing co-author '{author_name}' in .tex"
+        assert author_name in pdf_builder_txt, f"Missing co-author '{author_name}' in build_research_pdf.py"
+    for forbidden_meta in ["journal,compsoc", "Vol.~64", "VOL. 64", "Member, IEEE", "Member,~IEEE", "Accepted November 1, 2026", "accepted November 1, 2026", "prabhjotsingh@ieee.org"]:
+        assert forbidden_meta not in tex_txt, f"Forbidden journal metadata '{forbidden_meta}' found in .tex"
+        assert forbidden_meta not in pdf_builder_txt, f"Forbidden journal metadata '{forbidden_meta}' found in build_research_pdf.py"
+
+    assert "reconstructed benchmark hydrograph" in tex_txt.lower(), "Missing reconstructed benchmark hydrograph framing in .tex"
+    assert "reconstructed benchmark hydrograph" in md_txt.lower(), "Missing reconstructed benchmark hydrograph framing in .md"
+    assert "iceberg-choked" in tex_txt.lower(), "Missing Gornersee iceberg-choked framing in .tex"
+
+    # Verify Faverges, Gornersee, FOEN, MC, Sobol, Manning sensitivity, and Hydrodynamic tokens exist in both .tex and .md
     required_tokens = [
         f"{fig1['threshold_t_star_db']:.2f}",
         f"{p_t2['iou_jaccard']:.4f}",
         f"{p_t2['precision']:.4f}",
         f"{p_t2['commission_error_pct']:.2f}",
+        f"{p_t2['wall_clock_ms']:.1f}",
         f"{gor_p['threshold_db']:.2f}",
         f"{gor_p['iou_jaccard']:.4f}",
         f"{gor_p['precision']:.4f}",
@@ -211,6 +249,10 @@ def main():
         f"{res['diffusive_wave_faverges']['profile_stations'][0]['peak_discharge_m3s']:.1f}",
         f"{res['diffusive_wave_gornersee']['profile_stations'][0]['peak_discharge_m3s']:.1f}",
         f"{res['monte_carlo_uncertainty']['lake_faverges']['volume_median_mcm']:.2f}",
+        f"{cases[0]['foen_2269_lenk_14_5km']['peak_discharge_m3s']:.1f}",
+        f"{cases[2]['foen_2269_lenk_14_5km']['peak_discharge_m3s']:.1f}",
+        f"{cases[0]['zweisimmen_35_0km']['peak_discharge_m3s']:.1f}",
+        f"{cases[2]['zweisimmen_35_0km']['peak_discharge_m3s']:.1f}",
     ]
     for token in required_tokens:
         assert token in tex_txt, f"Missing {token} in ALPS_SENTINEL_Research_Paper.tex"
@@ -248,7 +290,7 @@ def main():
             if "Sentinel-1B" in ln and any(yr in ln for yr in ["2022", "2023", "2024", "2025", "2026"]):
                 raise AssertionError(f"Post-2021 Sentinel-1B reference in {label}:{line_no}: {ln}")
 
-    print("[PASS] 5. TeX, Markdown, JSON, and frontend/src/ synchronized with zero obsolete numbers or post-2021 S1B references.")
+    print("[PASS] 6. TeX, Markdown, JSON, and frontend/src/ synchronized with zero obsolete numbers, zero fake journal headers, and post-2021 S1B validity.")
     print("=" * 72)
     print("ALL CONSISTENCY ASSERTIONS PASSED (100% SYNCHRONIZED)")
     print("=" * 72)

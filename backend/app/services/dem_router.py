@@ -357,6 +357,64 @@ class DEMRouter:
             "corridor_geojson": self.corridor_data
         }
 
+    def run_manning_sensitivity_sweep(
+        self,
+        lake_id: str = "lake-faverges",
+        breach_volume_mcm: float = 2.05,
+        roughness_values: Optional[List[float]] = None
+    ) -> Dict[str, Any]:
+        """
+        Runs a parameter sensitivity sweep of the 1D Diffusive Wave solver across
+        Manning roughness coefficients n in {0.035, 0.045, 0.060} s/m^(1/3) for Lake Faverges
+        (V = 2.05 MCM) and exports peak discharge (Q_p), maximum stage (h_p), and wave arrival
+        time (t_arr) at FOEN Station 2269 (Simme bei Lenk, 14.5 km) and Zweisimmen (35.0 km).
+        """
+        if roughness_values is None:
+            roughness_values = [0.035, 0.045, 0.060]
+
+        cases = []
+        for n_val in roughness_values:
+            sim = self.run_breach_simulation(
+                lake_id=lake_id,
+                breach_volume_mcm=breach_volume_mcm,
+                manning_n=float(n_val)
+            )
+            stations = sim["profile_stations"]
+            lenk_stn = next((s for s in stations if abs(s["chainage_km"] - 14.5) < 0.2), stations[0])
+            zwei_stn = next((s for s in stations if abs(s["chainage_km"] - 35.0) < 0.2), stations[-1])
+            cases.append({
+                "manning_n": round(float(n_val), 3),
+                "regime_label": (
+                    "Smooth Bed / Low Roughness" if n_val < 0.040
+                    else ("Nominal Boulder Gorge" if n_val <= 0.050 else "Dense Macro-Roughness / Debris")
+                ),
+                "courant_number_max": sim["model_metadata"]["courant_number_max"],
+                "diffusive_stability_max": sim["model_metadata"]["diffusive_stability_max"],
+                "foen_2269_lenk_14_5km": {
+                    "chainage_km": lenk_stn["chainage_km"],
+                    "peak_discharge_m3s": lenk_stn["peak_discharge_m3s"],
+                    "peak_depth_m": lenk_stn["peak_depth_m"],
+                    "arrival_time_min": lenk_stn["arrival_time_min"],
+                    "velocity_ms": lenk_stn["velocity_ms"],
+                    "froude_number": lenk_stn["froude_number"]
+                },
+                "zweisimmen_35_0km": {
+                    "chainage_km": zwei_stn["chainage_km"],
+                    "peak_discharge_m3s": zwei_stn["peak_discharge_m3s"],
+                    "peak_depth_m": zwei_stn["peak_depth_m"],
+                    "arrival_time_min": zwei_stn["arrival_time_min"],
+                    "velocity_ms": zwei_stn["velocity_ms"],
+                    "froude_number": zwei_stn["froude_number"]
+                }
+            })
+
+        return {
+            "lake_id": lake_id,
+            "volume_released_mcm": round(float(breach_volume_mcm), 2),
+            "roughness_values": [round(float(v), 3) for v in roughness_values],
+            "cases": cases
+        }
+
     def run_foen_2269_event_validation(
         self,
         breach_volume_mcm: float = 2.05,
@@ -366,7 +424,8 @@ class DEMRouter:
         Routes the 48-hour July 27-29, 2018 Plaine Morte subglacial drainage inflow hydrograph
         through the 1D Diffusive Wave finite-difference solver down to FOEN Station 2269
         (Simme bei Lenk, x = 14.5 km) and computes exact goodness-of-fit metrics against
-        observed FOEN Station 2269 hourly discharge records.
+        the reconstructed benchmark hydrograph parameterized from FOEN Station 2269 observed
+        peak discharge (86.4 m3/s) and Ogier et al. (2021) event duration.
         """
         foen_path = DATA_DIR / "foen_2269_faverges_2018.json"
         with open(foen_path, "r", encoding="utf-8") as f:
@@ -471,6 +530,7 @@ class DEMRouter:
             "station_name": foen_data["station_name"],
             "chainage_km": foen_data["chainage_km"],
             "reference": foen_data["reference"],
+            "benchmark_framing": "Reconstructed benchmark hydrograph parameterized from FOEN Station 2269 observed peak discharge (86.4 m3/s) and Ogier et al. (2021) event duration",
             "time_hours": [float(h) for h in t_hours],
             "q_obs_m3s": [round(float(v), 2) for v in q_obs],
             "q_sim_m3s": [round(float(v), 2) for v in q_sim_hourly],

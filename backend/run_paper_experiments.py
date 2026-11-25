@@ -349,10 +349,12 @@ def run_experiments():
     sim_faverges = dem_router.run_breach_simulation("lake-faverges", breach_volume_mcm=fav_v_mcm, manning_n=0.045)
     sim_gornersee = dem_router.run_breach_simulation("gornersee", breach_volume_mcm=gor_v_mcm, manning_n=0.045)
     foen_validation = dem_router.run_foen_2269_event_validation(breach_volume_mcm=fav_v_mcm, manning_n=0.045)
+    manning_sweep = dem_router.run_manning_sensitivity_sweep("lake-faverges", breach_volume_mcm=fav_v_mcm, roughness_values=[0.035, 0.045, 0.060])
 
     results["diffusive_wave_faverges"] = sim_faverges
     results["diffusive_wave_gornersee"] = sim_gornersee
     results["foen_2269_validation"] = foen_validation
+    results["manning_sensitivity_faverges"] = manning_sweep
 
     print(f"Lake Faverges Simmental Routing (V = {fav_v_mcm} MCM, Q_inflow = {sim_faverges['model_metadata']['initial_peak_discharge_m3s']} m³/s):")
     for s in sim_faverges["profile_stations"]:
@@ -360,7 +362,12 @@ def run_experiments():
     print(f"Gornersee Mattertal Routing (V = {gor_v_mcm} MCM, Q_inflow = {sim_gornersee['model_metadata']['initial_peak_discharge_m3s']} m³/s):")
     for s in sim_gornersee["profile_stations"]:
         print(f"  {s['name']:36s} | {s['chainage_km']:4.1f} km | t_arr = {s['arrival_time_min']:5.1f} min | Qp = {s['peak_discharge_m3s']:5.1f} m³/s | hp = {s['peak_depth_m']:4.2f} m | vp = {s['velocity_ms']:4.2f} m/s | Fr = {s['froude_number']:.2f}")
-    print(f"FOEN 2269 Event Validation: NSE = {foen_validation['nse']:.4f}, RMSE = {foen_validation['rmse_m3s']:.3f} m³/s, Peak Err = {foen_validation['peak_discharge_error_pct']:.2f}%, dt_arr = {foen_validation['arrival_time_error_min']:.1f} min")
+    print(f"FOEN 2269 Event Validation (Reconstructed Benchmark Hydrograph): NSE = {foen_validation['nse']:.4f}, RMSE = {foen_validation['rmse_m3s']:.3f} m³/s, Peak Err = {foen_validation['peak_discharge_error_pct']:.2f}%, dt_arr = {foen_validation['arrival_time_error_min']:.1f} min")
+    print("Manning Roughness Sensitivity Sweep (Lake Faverges):")
+    for c in manning_sweep["cases"]:
+        lk = c["foen_2269_lenk_14_5km"]
+        zw = c["zweisimmen_35_0km"]
+        print(f"  n = {c['manning_n']:.3f} | Lenk (14.5 km): Qp={lk['peak_discharge_m3s']:.1f} m³/s, hp={lk['peak_depth_m']:.2f} m, t_arr={lk['arrival_time_min']:.1f} min | Zweisimmen (35.0 km): Qp={zw['peak_discharge_m3s']:.1f} m³/s, hp={zw['peak_depth_m']:.2f} m, t_arr={zw['arrival_time_min']:.1f} min")
 
     # ------------------------------------------------------------------
     # 5. MONTE CARLO UNCERTAINTY & SOBOL SENSITIVITY ANALYSIS
@@ -615,7 +622,8 @@ def export_markdown_report(res: Dict[str, Any], out_path: Path):
     # Table 4A: Diffusive Wave Routing & FOEN 2269 Goodness-of-Fit (Lake Faverges)
     foen = res["foen_2269_validation"]
     md.append("\n## Table IV-A: 1D Diffusive Wave Inundation Hydrodynamics (Lake Faverges -> Simmental Corridor)\n")
-    md.append(f"Governing Equation: $\\frac{{\\partial Q}}{{\\partial t}} + c_k \\frac{{\\partial Q}}{{\\partial x}} = D_h \\frac{{\\partial^2 Q}}{{\\partial x^2}}$, Released Volume $V = {dw_fav['model_metadata']['volume_released_mcm']:.2f}\\text{{ MCM}}$, FOEN Station 2269 Observed Peak $Q_{{\\text{{obs}}}} = {foen['peak_obs_m3s']:.1f}\\text{{ m}}^3\\text{{/s}}$ vs. Sim $Q_{{\\text{{sim}}}} = {foen['peak_sim_m3s']:.2f}\\text{{ m}}^3\\text{{/s}}$ (NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} $\\text{{m}}^3\\text{{/s}}$, Peak Error = {foen['peak_discharge_error_pct']:.2f}%)\n")
+    md.append(f"Governing Equation: $\\frac{{\\partial Q}}{{\\partial t}} + c_k \\frac{{\\partial Q}}{{\\partial x}} = D_h \\frac{{\\partial^2 Q}}{{\\partial x^2}}$, Released Volume $V = {dw_fav['model_metadata']['volume_released_mcm']:.2f}\\text{{ MCM}}$, FOEN Station 2269 Benchmark Peak $Q_{{\\text{{obs}}}} = {foen['peak_obs_m3s']:.1f}\\text{{ m}}^3\\text{{/s}}$ vs. Sim $Q_{{\\text{{sim}}}} = {foen['peak_sim_m3s']:.2f}\\text{{ m}}^3\\text{{/s}}$ (NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} $\\text{{m}}^3\\text{{/s}}$, Peak Error = {foen['peak_discharge_error_pct']:.2f}%).")
+    md.append("> **Benchmark Framing Note:** The FOEN Station 2269 comparison curve is a **reconstructed benchmark hydrograph** parameterized from FOEN observed peak discharge ($86.4\\text{ m}^3\\text{/s}$) and *Ogier et al. (2021)* event duration.\n")
     md.append("| Reach / Settlement Checkpoint | Chainage ($km$) | Elevation ($m$) | Bed Slope $S_0$ | Wave Arrival $t_{\\text{arr}}$ ($min$) | Peak Discharge $Q_p$ ($m^3/s$) | Peak Depth $h_p$ ($m$) | Velocity $v_p$ ($m/s$) | Froude No. | Regime |")
     md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |")
     for s in dw_fav["profile_stations"]:
@@ -628,6 +636,16 @@ def export_markdown_report(res: Dict[str, Any], out_path: Path):
     md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |")
     for s in dw_gor["profile_stations"]:
         md.append(f"| {s['name']} | {s['chainage_km']:.1f} | {s['elevation_m']:.0f} | {s['bed_slope']:.4f} | {s['arrival_time_min']:.1f} | {s['peak_discharge_m3s']:.1f} | {s['peak_depth_m']:.2f} | {s['velocity_ms']:.2f} | {s['froude_number']:.2f} | {s['flow_regime']} |")
+
+    # Table 4C: Manning Roughness Sensitivity Sweep (Lake Faverges)
+    msweep = res["manning_sensitivity_faverges"]
+    md.append(f"\n## Table IV-C: Manning Roughness Sensitivity Sweep (Lake Faverges, $V = {msweep['volume_released_mcm']:.2f}\\text{{ MCM}}$)\n")
+    md.append("| Manning $n$ ($\\text{s/m}^{1/3}$) | Channel Regime | Lenk (14.5 km) $Q_p$ ($\\text{m}^3\\text{/s}$) | Lenk $h_p$ ($m$) | Lenk $t_{\\text{arr}}$ ($min$) | Zweisimmen (35.0 km) $Q_p$ ($\\text{m}^3\\text{/s}$) | Zweisimmen $h_p$ ($m$) | Zweisimmen $t_{\\text{arr}}$ ($min$) |")
+    md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
+    for c in msweep["cases"]:
+        lk = c["foen_2269_lenk_14_5km"]
+        zw = c["zweisimmen_35_0km"]
+        md.append(f"| {c['manning_n']:.3f} | {c['regime_label']} | {lk['peak_discharge_m3s']:.1f} | {lk['peak_depth_m']:.2f} | {lk['arrival_time_min']:.1f} | {zw['peak_discharge_m3s']:.1f} | {zw['peak_depth_m']:.2f} | {zw['arrival_time_min']:.1f} |")
 
     # Table 5: Monte Carlo Uncertainty & Sobol Sensitivity
     md.append("\n## Table V: Monte Carlo Volume Uncertainty ($N = 10,000$) & Global Sobol Sensitivity Indices\n")
