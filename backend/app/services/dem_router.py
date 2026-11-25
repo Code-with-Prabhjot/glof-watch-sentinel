@@ -143,40 +143,14 @@ class DEMRouter:
         channel_width_b: float
     ) -> Dict[str, float]:
         """
-        Solves normal depth (h) and velocity (v) in a mountain channel using Newton-Raphson:
-        Q = A * (1/n) * R_h^(2/3) * S^(1/2)
-        v = Q / (B * h)
+        Solves normal depth (h) and velocity (v) in a mountain channel via Newton-Raphson:
+        Q = A * (1/n) * R_h^(2/3) * S^(1/2), v = Q / (B * h).
         """
-        slope_s = max(0.002, slope_s)
-        roughness_n = max(0.02, roughness_n)
-        channel_width_b = max(8.0, channel_width_b)
-        discharge_q = max(0.5, discharge_q)
-
-        # Initial depth guess
-        h = max(0.2, (discharge_q * roughness_n / (channel_width_b * math.sqrt(slope_s))) ** 0.6)
-
-        for _ in range(25):
-            area = channel_width_b * h
-            perimeter = channel_width_b + 2.0 * h
-            if perimeter <= 0:
-                break
-            rh = area / perimeter
-            current_q = (1.0 / roughness_n) * area * (rh ** (2.0 / 3.0)) * math.sqrt(slope_s)
-            diff = current_q - discharge_q
-            if abs(diff) < 0.01:
-                break
-
-            df = (1.0 / roughness_n) * math.sqrt(slope_s) * (
-                (5.0 / 3.0) * channel_width_b * (rh ** (2.0 / 3.0)) - (4.0 / 3.0) * (rh ** (5.0 / 3.0))
-            )
-            if abs(df) < 1e-4:
-                break
-            h_new = h - (diff / df)
-            h = max(0.05, h_new)
-
-        depth_m = max(0.2, float(h))
-        velocity_ms = discharge_q / (channel_width_b * depth_m)
-        froude = velocity_ms / math.sqrt(9.81 * depth_m)
+        b_eff = max(8.0, channel_width_b)
+        q_eff = max(0.5, discharge_q)
+        depth_m, velocity_ms, froude = self._solve_manning_hydraulics_fast(q_eff, slope_s, roughness_n, b_eff)
+        area = b_eff * depth_m
+        perimeter = b_eff + 2.0 * depth_m
 
         return {
             "flow_depth_m": round(depth_m, 2),
@@ -191,7 +165,7 @@ class DEMRouter:
         Calculates subglacial breach / drainage peak discharge via Nye-Clarke jökulhlaup scaling:
         Q_peak = gamma_drain * V_lake^beta_drain (beta_drain = 0.56)
         Calibrated against Swiss FOEN Station 2269 (Simme bei Lenk) July 2018 peak surge of 86.4 m3/s
-        from a portal notch outflow of ~92.5 m3/s at 2.0 MCM drained bathymetric volume.
+        from the SAR-derived pre-drainage volume (2.05 MCM from A = 1.64 km2).
         """
         v_m3 = max(0.05, volume_mcm) * 1e6
         gamma_drain = 0.02736
@@ -202,7 +176,7 @@ class DEMRouter:
     def run_breach_simulation(
         self,
         lake_id: str = "lake-faverges",
-        breach_volume_mcm: float = 2.0,
+        breach_volume_mcm: float = 2.05,
         manning_n: float = 0.045,
         peak_discharge_override: Optional[float] = None
     ) -> Dict[str, Any]:
@@ -385,7 +359,7 @@ class DEMRouter:
 
     def run_foen_2269_event_validation(
         self,
-        breach_volume_mcm: float = 2.0,
+        breach_volume_mcm: float = 2.05,
         manning_n: float = 0.045
     ) -> Dict[str, Any]:
         """

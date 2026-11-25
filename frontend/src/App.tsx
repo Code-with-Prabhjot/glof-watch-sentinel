@@ -122,7 +122,10 @@ export function App() {
           <>
             {/* Page 1: Home & Case Study Overview */}
             {activeTab === 'landing' && (
-              <LandingPage onNavigate={(page) => setActiveTab(page)} />
+              <LandingPage
+                onNavigate={(page) => setActiveTab(page)}
+                sarAnalysis={sarAnalysis}
+              />
             )}
 
             {/* Page 2: Basin Hazard & Threat Board */}
@@ -201,7 +204,9 @@ export function App() {
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D96B43]" />
-              Otsu &lt; -17.8 dB Calibrated
+              {sarAnalysis
+                ? `Otsu T* = ${sarAnalysis.sar_metadata.otsu_calculated_threshold_db.toFixed(2)} dB`
+                : 'Otsu Dual-Pol Calibrated'}
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />

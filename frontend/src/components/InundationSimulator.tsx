@@ -27,7 +27,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   selectedLakeId,
   setSelectedLakeId
 }) => {
-  const [volumeMcm, setVolumeMcm] = useState<number>(lake.estimated_volume_mcm || 1.72);
+  const [volumeMcm, setVolumeMcm] = useState<number>(lake.estimated_volume_mcm || 2.05);
   const [manningN, setManningN] = useState<number>(0.045);
   const [simData, setSimData] = useState<FloodSimulationResponse | null>(null);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
@@ -64,22 +64,31 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
     return () => { isMounted = false; };
   }, [lake.id, volumeMcm, manningN]);
 
+  const checkpoints = simData?.impact_checkpoints || [];
+  const stations = simData?.profile_stations || [];
+  const maxArrivalMin = stations.length > 0 ? stations[stations.length - 1].arrival_time_min : 130.9;
+  const elevDropM = stations.length > 1 ? Math.round(stations[0].elevation_m - stations[stations.length - 1].elevation_m) : 1834;
+  const avgVelocityMs = stations.length > 0
+    ? (stations.reduce((sum, s) => sum + s.velocity_ms, 0) / stations.length).toFixed(2)
+    : '3.22';
+  const activeReachedCp = [...checkpoints].reverse().find(cp => currentSimTimeMin >= cp.arrival_time_min);
+
   // Animated wave front propagation loop
   useEffect(() => {
     let animId: any = null;
     if (isSimulating) {
       animId = setInterval(() => {
         setCurrentSimTimeMin((prev) => {
-          if (prev >= 85) {
+          if (prev >= maxArrivalMin) {
             setIsSimulating(false);
-            return 85;
+            return maxArrivalMin;
           }
           return prev + 1.0;
         });
       }, 100);
     }
     return () => clearInterval(animId);
-  }, [isSimulating]);
+  }, [isSimulating, maxArrivalMin]);
 
   const handleTriggerBreach = () => {
     setCurrentSimTimeMin(0);
@@ -90,9 +99,6 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
     setIsSimulating(false);
     setCurrentSimTimeMin(0);
   };
-
-  const checkpoints = simData?.impact_checkpoints || [];
-  const stations = simData?.profile_stations || [];
 
   return (
     <div className="space-y-6">
@@ -139,10 +145,10 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
                 </span>
               </div>
               <h2 className="text-xl font-bold text-[#2D2A26] mt-1">
-                Simmental Valley Wave Inundation & Civil Defense Simulator
+                {lake.basin} Wave Inundation &amp; Civil Defense Simulator
               </h2>
               <p className="text-xs text-[#6B665E] font-mono mt-0.5 max-w-3xl leading-relaxed">
-                Simulates catastrophic breach pulse from <strong className="text-[#2D2A26]">{lake.name} (2,750m AMSL)</strong> on Plaine Morte Glacier descending through the Trüebbach Gorge into the Simme River Valley. Tracks kinematic wave crest, stage depth, and arrival windows at Trüebbach Outflow Choke, Lenk Campsite, Lenk Town Center, and St. Stephan.
+                Simulates catastrophic subglacial breach pulse from <strong className="text-[#2D2A26]">{lake.name} ({lake.elevation_m.toLocaleString()}m AMSL)</strong> via 1D Diffusive Wave routing down {lake.basin}. Tracks wave crest attenuation, stage depth, Froude regime, and arrival windows across downstream checkpoints.
               </p>
             </div>
           </div>
@@ -179,28 +185,27 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
               <span>Elapsed Breach Time: <strong className="text-[#D96B43]">{Math.round(currentSimTimeMin)} minutes</strong></span>
             </span>
             <span className="text-[#D97706] font-medium">
-              {currentSimTimeMin >= 71 ? 'Wave Inundating St. Stephan Valley Basin' :
-               currentSimTimeMin >= 42 ? 'Wave Passing Lenk Town Center & Simmenfälle Bridge' :
-               currentSimTimeMin >= 26 ? 'Wave Reaching Lenk Outskirts & Campsite' :
-               currentSimTimeMin >= 11 ? 'BREACH TORRENT INUNDATING TRÜEBBACH GORGE CHOKE' :
-               'Torrent Rushing Down Trüebbach Headwall Gorge'}
+              {activeReachedCp
+                ? `Wave Reaching ${activeReachedCp.name} (${activeReachedCp.arrival_time_min}m)`
+                : 'Torrent Entering Upper Subglacial Gorge'}
             </span>
           </div>
 
           <div className="w-full bg-[#E5E0D8] rounded-full h-3 overflow-hidden p-0.5 relative">
             <div 
               className="bg-gradient-to-r from-[#D96B43] via-[#D97706] to-[#2563EB] h-full rounded-full transition-all duration-150"
-              style={{ width: `${Math.min(100, (currentSimTimeMin / 80) * 100)}%` }}
+              style={{ width: `${Math.min(100, (currentSimTimeMin / Math.max(30, maxArrivalMin)) * 100)}%` }}
             />
           </div>
 
-          {/* Key milestone ticks */}
+          {/* Dynamic milestone ticks from 1D Diffusive Wave checkpoints */}
           <div className="flex justify-between text-[11px] font-mono text-[#6B665E] mt-2 px-1">
             <span>Breach (0m)</span>
-            <span className={currentSimTimeMin >= 11 ? 'text-[#DC2626] font-bold' : ''}>Trüebbach Choke (11m)</span>
-            <span className={currentSimTimeMin >= 26 ? 'text-[#DC2626] font-bold' : ''}>Lenk Campsite (26m)</span>
-            <span className={currentSimTimeMin >= 42 ? 'text-[#D97706] font-bold' : ''}>Lenk Town (42m)</span>
-            <span className={currentSimTimeMin >= 71 ? 'text-[#2563EB] font-bold' : ''}>St. Stephan (71m)</span>
+            {checkpoints.map((cp) => (
+              <span key={cp.station_id} className={currentSimTimeMin >= cp.arrival_time_min ? 'text-[#DC2626] font-bold' : ''}>
+                {cp.name.split(' ')[0]} ({cp.arrival_time_min}m)
+              </span>
+            ))}
           </div>
         </div>
       </div>
@@ -236,7 +241,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             />
             <div className="flex justify-between text-[10px] font-mono text-[#6B665E]">
               <span>0.2 MCM</span>
-              <span>1.72 MCM (Baseline)</span>
+              <span>{(lake.estimated_volume_mcm || 2.05).toFixed(2)} MCM (Baseline)</span>
               <span>5.0 MCM</span>
             </div>
           </div>
@@ -269,15 +274,15 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] space-y-1.5 text-[11px]">
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Initial Peak Discharge:</span>
-                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s || 92.4} m³/s</span>
+                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s ?? 93.7} m³/s</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Corridor Elevation Drop:</span>
-                <span className="text-[#2563EB] font-bold">1,870 meters</span>
+                <span className="text-[#2563EB] font-bold">{elevDropM.toLocaleString()} meters</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B665E]">Average Wave Velocity:</span>
-                <span className="text-[#D97706] font-bold">10.6 m/s (~38 km/h)</span>
+                <span className="text-[#6B665E]">Mean Reach Velocity:</span>
+                <span className="text-[#D97706] font-bold">{avgVelocityMs} m/s</span>
               </div>
             </div>
           </div>

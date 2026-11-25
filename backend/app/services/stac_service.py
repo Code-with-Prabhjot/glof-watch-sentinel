@@ -99,11 +99,11 @@ class STACService:
         lake_manifest = self.manifest.get(lake_key, {}).get("s1_scenes", {})
         meta = lake_manifest.get(scene_key, {})
 
-        vv_name = f"{lake_key}_s1_{scene_key}_vv.tif"
-        vh_name = f"{lake_key}_s1_{scene_key}_vh.tif"
+        vv_rel = meta.get("vv") or meta.get("vv_path")
+        vh_rel = meta.get("vh") or meta.get("vh_path")
 
-        vv_path = RASTERS_DIR / vv_name
-        vh_path = RASTERS_DIR / vh_name
+        vv_path = (DATA_DIR / vv_rel) if vv_rel else (RASTERS_DIR / f"{lake_key}_s1_{scene_key}_vv.tif")
+        vh_path = (DATA_DIR / vh_rel) if vh_rel else (RASTERS_DIR / f"{lake_key}_s1_{scene_key}_vh.tif")
 
         if not vv_path.exists():
             # Fallback to available files
@@ -146,17 +146,27 @@ class STACService:
     ) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:
         """
         Loads genuine synchronous cloud-free Sentinel-2 L2A B03 and B11 rasters
-        strictly matched within the same hydrological state.
+        strictly matched within the same hydrological state, geo-aligned to the lake DEM grid.
         Returns (b03_array, b11_array, metadata).
         """
         lake_key = "faverges" if "faverges" in lake_id else "gornersee"
-        if lake_key == "faverges":
-            date_str = "20180709" if "pre" in scene_key.lower() else "20180729"
-        else:
-            date_str = "20180815" if scene_key == "2018_summer" else "20180828"
+        s2_manifest = self.manifest.get(lake_key, {}).get("s2_scenes", {})
+        meta = s2_manifest.get(scene_key) or s2_manifest.get("2018_validation") or {}
 
-        b03_path = RASTERS_DIR / f"{lake_key}_s2_{date_str}_b03.tif"
-        b11_path = RASTERS_DIR / f"{lake_key}_s2_{date_str}_b11.tif"
+        b03_rel = meta.get("b03") or meta.get("b03_path")
+        b11_rel = meta.get("b11") or meta.get("b11_path")
+
+        if b03_rel and b11_rel:
+            b03_path = DATA_DIR / b03_rel
+            b11_path = DATA_DIR / b11_rel
+            date_str = str(meta.get("date", "2018-08-15")).replace("-", "")
+        else:
+            if lake_key == "faverges":
+                date_str = "20180709" if "pre" in scene_key.lower() else "20180729"
+            else:
+                date_str = "20180815" if scene_key in ("2018_summer", "2018_validation") else "20180828"
+            b03_path = RASTERS_DIR / f"{lake_key}_s2_{date_str}_b03.tif"
+            b11_path = RASTERS_DIR / f"{lake_key}_s2_{date_str}_b11.tif"
 
         if not b03_path.exists():
             # Fallback to available files
@@ -165,32 +175,36 @@ class STACService:
                 b03_path = available_b03[0]
                 b11_path = RASTERS_DIR / b03_path.name.replace("_b03.tif", "_b11.tif")
 
-        with rasterio.open(b03_path) as src3:
-            b03 = src3.read(1).astype(np.float32)
-            profile = src3.profile.copy()
-            b03_transform = src3.transform
-            b03_crs = src3.crs
+        # Align S2 bands strictly onto the target lake's DEM coordinate grid
+        dem_arr, dem_profile = self.load_dem_raster(lake_id, corridor=False)
+        dst_shape = dem_arr.shape
+        dst_transform = dem_profile["transform"]
+        dst_crs = dem_profile["crs"]
 
-        with rasterio.open(b11_path) as src11:
-            b11_raw = src11.read(1).astype(np.float32)
-            if src11.shape != b03.shape or src11.transform != b03_transform or src11.crs != b03_crs:
-                from rasterio.warp import reproject, Resampling
-                b11 = np.empty(b03.shape, dtype=np.float32)
-                reproject(
-                    source=b11_raw,
-                    destination=b11,
-                    src_transform=src11.transform,
-                    src_crs=src11.crs,
-                    dst_transform=b03_transform,
-                    dst_crs=b03_crs,
-                    resampling=Resampling.bilinear
-                )
-            else:
-                b11 = b11_raw
+        def _read_aligned(path: Path) -> Tuple[np.ndarray, Dict[str, Any]]:
+            with rasterio.open(path) as src:
+                raw = src.read(1).astype(np.float32)
+                prof = src.profile.copy()
+                if src.shape != dst_shape or src.transform != dst_transform or src.crs != dst_crs:
+                    from rasterio.warp import reproject, Resampling
+                    aligned = np.zeros(dst_shape, dtype=np.float32)
+                    reproject(
+                        source=raw,
+                        destination=aligned,
+                        src_transform=src.transform,
+                        src_crs=src.crs,
+                        dst_transform=dst_transform,
+                        dst_crs=dst_crs,
+                        resampling=Resampling.bilinear
+                    )
+                    prof["height"], prof["width"] = dst_shape
+                    prof["transform"] = dst_transform
+                    prof["crs"] = dst_crs
+                    return aligned, prof
+                return raw, prof
 
-        meta = self.manifest.get(lake_key, {}).get("s2_scenes", {}).get(scene_key, {})
-        if not meta:
-            meta = self.manifest.get(lake_key, {}).get("s2_scenes", {}).get("2018_validation", {})
+        b03, profile = _read_aligned(b03_path)
+        b11, _ = _read_aligned(b11_path)
 
         metadata = {
             "lake_id": lake_id,

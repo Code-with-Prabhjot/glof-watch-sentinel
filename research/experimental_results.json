@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T12:23:19Z",
+  "timestamp": "2026-11-25T12:41:14Z",
   "sensor_platforms": {
     "sentinel_1a": "Operational 2014 - Present",
     "sentinel_1b": "Operational 2016 - Dec 23, 2021 ONLY (Strict ESA Validity Enforced)",
@@ -1322,7 +1322,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 5.8175,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 1.22,
+      "wall_clock_ms": 3.14,
       "threshold_db": -18.06
     },
     "baseline_2_split_otsu": {
@@ -1342,7 +1342,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 6.2333,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 2.35
+      "wall_clock_ms": 11.68
     },
     "baseline_3_random_forest": {
       "iou_jaccard": 0.9163,
@@ -1361,7 +1361,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 3.5761,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 144.78
+      "wall_clock_ms": 319.23
     },
     "proposed_pipeline": {
       "iou_jaccard": 0.4577,
@@ -1380,8 +1380,108 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 1.6407,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 18.91,
+      "wall_clock_ms": 57.73,
       "threshold_db": -17.46,
+      "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
+    }
+  },
+  "faverges_postdrainage_validation": {
+    "iou_jaccard": 0.4651,
+    "dice_coefficient": 0.6349,
+    "precision": 1.0,
+    "recall": 0.4651,
+    "commission_error_pct": 0.0,
+    "omission_error_pct": 53.49,
+    "shadow_commission_error_pct": 0.0,
+    "relative_area_error_pct": 53.49,
+    "tp_pixels": 16028,
+    "fp_pixels": 0,
+    "fn_pixels": 18435,
+    "tn_pixels": 93003,
+    "shadow_fp_pixels": 0,
+    "shadow_total_pixels": 90268,
+    "extracted_area_sqkm": 1.6028,
+    "ground_truth_area_sqkm": 3.4463,
+    "threshold_db": -17.63
+  },
+  "gornersee_quantitative_baselines": {
+    "baseline_1_global_otsu": {
+      "iou_jaccard": 0.0864,
+      "dice_coefficient": 0.159,
+      "precision": 0.1027,
+      "recall": 0.3518,
+      "commission_error_pct": 89.73,
+      "omission_error_pct": 64.82,
+      "shadow_commission_error_pct": 48.77,
+      "relative_area_error_pct": 242.37,
+      "tp_pixels": 5210,
+      "fp_pixels": 45498,
+      "fn_pixels": 9601,
+      "tn_pixels": 46980,
+      "shadow_fp_pixels": 41310,
+      "shadow_total_pixels": 84700,
+      "extracted_area_sqkm": 5.0708,
+      "ground_truth_area_sqkm": 1.4811,
+      "wall_clock_ms": 4.0,
+      "threshold_db": -15.98
+    },
+    "baseline_2_split_otsu": {
+      "iou_jaccard": 0.1101,
+      "dice_coefficient": 0.1984,
+      "precision": 0.1294,
+      "recall": 0.4253,
+      "commission_error_pct": 87.06,
+      "omission_error_pct": 57.47,
+      "shadow_commission_error_pct": 45.33,
+      "relative_area_error_pct": 228.77,
+      "tp_pixels": 6299,
+      "fp_pixels": 42395,
+      "fn_pixels": 8512,
+      "tn_pixels": 50083,
+      "shadow_fp_pixels": 38396,
+      "shadow_total_pixels": 84700,
+      "extracted_area_sqkm": 4.8694,
+      "ground_truth_area_sqkm": 1.4811,
+      "wall_clock_ms": 14.6
+    },
+    "baseline_3_random_forest": {
+      "iou_jaccard": 0.6408,
+      "dice_coefficient": 0.7811,
+      "precision": 0.6579,
+      "recall": 0.961,
+      "commission_error_pct": 34.21,
+      "omission_error_pct": 3.9,
+      "shadow_commission_error_pct": 0.62,
+      "relative_area_error_pct": 46.09,
+      "tp_pixels": 14234,
+      "fp_pixels": 7403,
+      "fn_pixels": 577,
+      "tn_pixels": 85075,
+      "shadow_fp_pixels": 526,
+      "shadow_total_pixels": 84700,
+      "extracted_area_sqkm": 2.1637,
+      "ground_truth_area_sqkm": 1.4811,
+      "wall_clock_ms": 300.81
+    },
+    "proposed_pipeline": {
+      "iou_jaccard": 0.2004,
+      "dice_coefficient": 0.3338,
+      "precision": 0.5618,
+      "recall": 0.2375,
+      "commission_error_pct": 43.82,
+      "omission_error_pct": 76.25,
+      "shadow_commission_error_pct": 0.08,
+      "relative_area_error_pct": 57.73,
+      "tp_pixels": 3517,
+      "fp_pixels": 2743,
+      "fn_pixels": 11294,
+      "tn_pixels": 89735,
+      "shadow_fp_pixels": 69,
+      "shadow_total_pixels": 84700,
+      "extracted_area_sqkm": 0.626,
+      "ground_truth_area_sqkm": 1.4811,
+      "threshold_db": -14.62,
+      "wall_clock_ms": 61.05,
       "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
     }
   },
@@ -1405,7 +1505,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 1: Raw Otsu (Single-Pol VV)",
       "threshold_db": -18.06,
-      "wall_clock_ms": 5.91
+      "wall_clock_ms": 13.55
     },
     {
       "iou_jaccard": 0.225,
@@ -1426,7 +1526,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 2: + Enhanced Lee Filter (7x7)",
       "threshold_db": -17.65,
-      "wall_clock_ms": 5.34
+      "wall_clock_ms": 17.17
     },
     {
       "iou_jaccard": 0.2274,
@@ -1447,7 +1547,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 3: + Dual-Pol (VH/VV) Gating",
       "threshold_db": -17.65,
-      "wall_clock_ms": 5.37
+      "wall_clock_ms": 15.84
     },
     {
       "iou_jaccard": 0.2327,
@@ -1468,7 +1568,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 4: + RSLM Shadow/Layover Mask",
       "threshold_db": -17.79,
-      "wall_clock_ms": 5.24
+      "wall_clock_ms": 22.29
     },
     {
       "iou_jaccard": 0.3275,
@@ -1489,7 +1589,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 5: + 15\u00b0 Slope Gate",
       "threshold_db": -17.96,
-      "wall_clock_ms": 4.69
+      "wall_clock_ms": 12.58
     },
     {
       "iou_jaccard": 0.4577,
@@ -1510,18 +1610,18 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 6: + 6\u00b0 Slope Gate (Proposed Full Pipeline)",
       "threshold_db": -17.46,
-      "wall_clock_ms": 9.32
+      "wall_clock_ms": 33.21
     }
   ],
   "diffusive_wave_faverges": {
     "model_metadata": {
       "lake_id": "lake-faverges",
-      "volume_released_mcm": 2.0,
+      "volume_released_mcm": 2.05,
       "manning_roughness_n": 0.045,
-      "initial_peak_discharge_m3s": 92.4,
+      "initial_peak_discharge_m3s": 93.7,
       "governing_equation": "1D Diffusive Wave Equation: dQ/dt + c_k*(dQ/dx) = D_h*(d^2Q/dx^2)",
       "cfl_stability_verified": true,
-      "courant_number_max": 0.123,
+      "courant_number_max": 0.124,
       "diffusive_stability_max": 0.062,
       "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2269 (Simme bei Lenk, July 2018 peak: 86.4 m3/s)"
     },
@@ -1538,9 +1638,9 @@
           46.386
         ],
         "arrival_time_min": 0.3,
-        "peak_depth_m": 0.89,
-        "velocity_ms": 7.38,
-        "peak_discharge_m3s": 92.4,
+        "peak_depth_m": 0.9,
+        "velocity_ms": 7.41,
+        "peak_discharge_m3s": 93.7,
         "threat_level": "Severe",
         "froude_number": 2.49,
         "flow_regime": "Supercritical (Rapid Torrent)",
@@ -1557,10 +1657,10 @@
           7.514,
           46.402
         ],
-        "arrival_time_min": 5.5,
-        "peak_depth_m": 0.81,
-        "velocity_ms": 6.32,
-        "peak_discharge_m3s": 92.2,
+        "arrival_time_min": 5.4,
+        "peak_depth_m": 0.82,
+        "velocity_ms": 6.35,
+        "peak_discharge_m3s": 93.5,
         "threat_level": "Severe",
         "froude_number": 2.24,
         "flow_regime": "Supercritical (Rapid Torrent)",
@@ -1577,12 +1677,12 @@
           7.484,
           46.431
         ],
-        "arrival_time_min": 10.0,
+        "arrival_time_min": 9.9,
         "peak_depth_m": 0.76,
-        "velocity_ms": 4.86,
-        "peak_discharge_m3s": 92.0,
+        "velocity_ms": 4.89,
+        "peak_discharge_m3s": 93.3,
         "threat_level": "Severe",
-        "froude_number": 1.78,
+        "froude_number": 1.79,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1599,8 +1699,8 @@
         ],
         "arrival_time_min": 15.8,
         "peak_depth_m": 0.72,
-        "velocity_ms": 3.55,
-        "peak_discharge_m3s": 91.5,
+        "velocity_ms": 3.57,
+        "peak_discharge_m3s": 92.8,
         "threat_level": "High",
         "froude_number": 1.34,
         "flow_regime": "Supercritical (Rapid Torrent)",
@@ -1617,12 +1717,12 @@
           7.442,
           46.458
         ],
-        "arrival_time_min": 31.4,
-        "peak_depth_m": 0.86,
-        "velocity_ms": 2.1,
-        "peak_discharge_m3s": 86.7,
+        "arrival_time_min": 31.2,
+        "peak_depth_m": 0.87,
+        "velocity_ms": 2.12,
+        "peak_discharge_m3s": 88.0,
         "threat_level": "Moderate",
-        "froude_number": 0.72,
+        "froude_number": 0.73,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1637,10 +1737,10 @@
           7.435,
           46.475
         ],
-        "arrival_time_min": 48.2,
-        "peak_depth_m": 0.75,
-        "velocity_ms": 1.71,
-        "peak_discharge_m3s": 76.9,
+        "arrival_time_min": 47.9,
+        "peak_depth_m": 0.76,
+        "velocity_ms": 1.72,
+        "peak_discharge_m3s": 78.0,
         "threat_level": "Moderate",
         "froude_number": 0.63,
         "flow_regime": "Subcritical (Tranquil)",
@@ -1657,10 +1757,10 @@
           7.412,
           46.512
         ],
-        "arrival_time_min": 72.5,
+        "arrival_time_min": 72.0,
         "peak_depth_m": 0.65,
-        "velocity_ms": 1.47,
-        "peak_discharge_m3s": 66.8,
+        "velocity_ms": 1.48,
+        "peak_discharge_m3s": 67.8,
         "threat_level": "Elevated",
         "froude_number": 0.58,
         "flow_regime": "Subcritical (Tranquil)",
@@ -1677,10 +1777,10 @@
           7.398,
           46.535
         ],
-        "arrival_time_min": 103.1,
-        "peak_depth_m": 0.57,
-        "velocity_ms": 1.27,
-        "peak_discharge_m3s": 58.0,
+        "arrival_time_min": 102.5,
+        "peak_depth_m": 0.58,
+        "velocity_ms": 1.28,
+        "peak_discharge_m3s": 58.9,
         "threat_level": "Elevated",
         "froude_number": 0.54,
         "flow_regime": "Subcritical (Tranquil)",
@@ -1697,10 +1797,10 @@
           7.382,
           46.554
         ],
-        "arrival_time_min": 131.7,
+        "arrival_time_min": 130.9,
         "peak_depth_m": 0.51,
-        "velocity_ms": 1.13,
-        "peak_discharge_m3s": 52.0,
+        "velocity_ms": 1.14,
+        "peak_discharge_m3s": 52.8,
         "threat_level": "Elevated",
         "froude_number": 0.51,
         "flow_regime": "Subcritical (Tranquil)",
@@ -1743,54 +1843,54 @@
       ],
       "arrival_min": [
         0.3,
-        5.5,
-        10.0,
+        5.4,
+        9.9,
         15.8,
-        31.4,
-        48.2,
-        72.5,
-        103.1,
-        131.7
+        31.2,
+        47.9,
+        72.0,
+        102.5,
+        130.9
       ],
       "peak_q_m3s": [
-        92.4,
-        92.2,
-        92.0,
-        91.5,
-        86.7,
-        76.9,
-        66.8,
-        58.0,
-        52.0
+        93.7,
+        93.5,
+        93.3,
+        92.8,
+        88.0,
+        78.0,
+        67.8,
+        58.9,
+        52.8
       ],
       "stage_m": [
-        0.89,
-        0.81,
+        0.9,
+        0.82,
         0.76,
         0.72,
-        0.86,
-        0.75,
+        0.87,
+        0.76,
         0.65,
-        0.57,
+        0.58,
         0.51
       ],
       "velocity_ms": [
-        7.38,
-        6.32,
-        4.86,
-        3.55,
-        2.1,
-        1.71,
-        1.47,
-        1.27,
-        1.13
+        7.41,
+        6.35,
+        4.89,
+        3.57,
+        2.12,
+        1.72,
+        1.48,
+        1.28,
+        1.14
       ],
       "froude": [
         2.49,
         2.24,
-        1.78,
+        1.79,
         1.34,
-        0.72,
+        0.73,
         0.63,
         0.58,
         0.54,
@@ -1809,10 +1909,10 @@
           7.514,
           46.402
         ],
-        "arrival_time_min": 5.5,
-        "peak_depth_m": 0.81,
-        "velocity_ms": 6.32,
-        "peak_discharge_m3s": 92.2,
+        "arrival_time_min": 5.4,
+        "peak_depth_m": 0.82,
+        "velocity_ms": 6.35,
+        "peak_discharge_m3s": 93.5,
         "threat_level": "Severe",
         "froude_number": 2.24,
         "flow_regime": "Supercritical (Rapid Torrent)",
@@ -1831,8 +1931,8 @@
         ],
         "arrival_time_min": 15.8,
         "peak_depth_m": 0.72,
-        "velocity_ms": 3.55,
-        "peak_discharge_m3s": 91.5,
+        "velocity_ms": 3.57,
+        "peak_discharge_m3s": 92.8,
         "threat_level": "High",
         "froude_number": 1.34,
         "flow_regime": "Supercritical (Rapid Torrent)",
@@ -1849,12 +1949,12 @@
           7.442,
           46.458
         ],
-        "arrival_time_min": 31.4,
-        "peak_depth_m": 0.86,
-        "velocity_ms": 2.1,
-        "peak_discharge_m3s": 86.7,
+        "arrival_time_min": 31.2,
+        "peak_depth_m": 0.87,
+        "velocity_ms": 2.12,
+        "peak_discharge_m3s": 88.0,
         "threat_level": "Moderate",
-        "froude_number": 0.72,
+        "froude_number": 0.73,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1869,10 +1969,10 @@
           7.412,
           46.512
         ],
-        "arrival_time_min": 72.5,
+        "arrival_time_min": 72.0,
         "peak_depth_m": 0.65,
-        "velocity_ms": 1.47,
-        "peak_discharge_m3s": 66.8,
+        "velocity_ms": 1.48,
+        "peak_discharge_m3s": 67.8,
         "threat_level": "Elevated",
         "froude_number": 0.58,
         "flow_regime": "Subcritical (Tranquil)",
@@ -1884,9 +1984,9 @@
       "basin": "Simmental Valley Basin - Bernese Alps, Switzerland",
       "metadata": {
         "source_lake": "Lake Faverges (Lac des Faverges) - Plaine Morte Glacier",
-        "breach_elevation_m": 2750,
+        "breach_elevation_m": 2674.0,
         "total_corridor_length_km": 35.0,
-        "simulation_model": "D8 Kinematic Flow + Manning Hydrodynamic Breach Routing",
+        "simulation_model": "D8 Topographic Routing + 1D Diffusive Wave (Manning)",
         "manning_roughness_n": 0.045
       },
       "features": [
@@ -1941,7 +2041,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2018,
-            "area_sqkm": 1.42,
+            "area_sqkm": 1.64,
             "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
           },
           "geometry": {
@@ -2031,7 +2131,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2026,
-            "area_sqkm": 1.42,
+            "area_sqkm": 2.11,
             "label": "2026 Current Monitored Extent"
           },
           "geometry": {
@@ -2080,10 +2180,10 @@
           "properties": {
             "type": "breach_point",
             "name": "Plaine Morte Glacier Notch / Tr\u00fcebbach Intake",
-            "elevation_m": 2750,
+            "elevation_m": 2674.0,
             "breach_width_m": 42,
             "breach_depth_m": 18,
-            "peak_discharge_m3s": 3850
+            "peak_discharge_m3s": 93.7
           },
           "geometry": {
             "type": "Point",
@@ -2167,11 +2267,13 @@
             "station_id": "stn-2",
             "name": "Tr\u00fcebbach Gorge Outflow Choke",
             "chainage_km": 3.8,
-            "elevation_m": 2180,
-            "arrival_time_min": 11.0,
-            "peak_depth_m": 14.2,
-            "velocity_ms": 13.8,
-            "threat_level": "Severe"
+            "elevation_m": 2104.0,
+            "arrival_time_min": 5.4,
+            "peak_depth_m": 0.82,
+            "velocity_ms": 6.35,
+            "threat_level": "Severe",
+            "peak_discharge_m3s": 93.5,
+            "froude_number": 2.24
           },
           "geometry": {
             "type": "Point",
@@ -2189,11 +2291,13 @@
             "station_id": "stn-3",
             "name": "Lenk im Simmental Outskirts & Campsite",
             "chainage_km": 9.2,
-            "elevation_m": 1120,
-            "arrival_time_min": 26.0,
-            "peak_depth_m": 6.8,
-            "velocity_ms": 9.4,
-            "threat_level": "High"
+            "elevation_m": 1220.0,
+            "arrival_time_min": 15.8,
+            "peak_depth_m": 0.72,
+            "velocity_ms": 3.57,
+            "threat_level": "High",
+            "peak_discharge_m3s": 92.8,
+            "froude_number": 1.34
           },
           "geometry": {
             "type": "Point",
@@ -2211,11 +2315,13 @@
             "station_id": "stn-4",
             "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
             "chainage_km": 14.5,
-            "elevation_m": 1068,
-            "arrival_time_min": 42.0,
-            "peak_depth_m": 4.1,
-            "velocity_ms": 6.8,
-            "threat_level": "Moderate"
+            "elevation_m": 1068.0,
+            "arrival_time_min": 31.2,
+            "peak_depth_m": 0.87,
+            "velocity_ms": 2.12,
+            "threat_level": "Moderate",
+            "peak_discharge_m3s": 88.0,
+            "froude_number": 0.73
           },
           "geometry": {
             "type": "Point",
@@ -2233,11 +2339,13 @@
             "station_id": "stn-5",
             "name": "St. Stephan Valley Basin",
             "chainage_km": 24.1,
-            "elevation_m": 880,
-            "arrival_time_min": 71.0,
-            "peak_depth_m": 2.8,
-            "velocity_ms": 4.9,
-            "threat_level": "Elevated"
+            "elevation_m": 930.0,
+            "arrival_time_min": 72.0,
+            "peak_depth_m": 0.65,
+            "velocity_ms": 1.48,
+            "threat_level": "Elevated",
+            "peak_discharge_m3s": 67.8,
+            "froude_number": 0.58
           },
           "geometry": {
             "type": "Point",
@@ -2253,13 +2361,13 @@
   "diffusive_wave_gornersee": {
     "model_metadata": {
       "lake_id": "gornersee",
-      "volume_released_mcm": 1.0,
+      "volume_released_mcm": 0.62,
       "manning_roughness_n": 0.045,
-      "initial_peak_discharge_m3s": 62.7,
+      "initial_peak_discharge_m3s": 48.0,
       "governing_equation": "1D Diffusive Wave Equation: dQ/dt + c_k*(dQ/dx) = D_h*(d^2Q/dx^2)",
       "cfl_stability_verified": true,
-      "courant_number_max": 0.095,
-      "diffusive_stability_max": 0.041,
+      "courant_number_max": 0.086,
+      "diffusive_stability_max": 0.031,
       "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2269 (Simme bei Lenk, July 2018 peak: 86.4 m3/s)"
     },
     "profile_stations": [
@@ -2275,11 +2383,11 @@
           45.967
         ],
         "arrival_time_min": 0.3,
-        "peak_depth_m": 0.69,
-        "velocity_ms": 5.68,
-        "peak_discharge_m3s": 62.7,
+        "peak_depth_m": 0.58,
+        "velocity_ms": 5.13,
+        "peak_discharge_m3s": 48.0,
         "threat_level": "Severe",
-        "froude_number": 2.19,
+        "froude_number": 2.14,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2294,12 +2402,12 @@
           7.755,
           45.985
         ],
-        "arrival_time_min": 6.0,
-        "peak_depth_m": 0.62,
-        "velocity_ms": 4.56,
-        "peak_discharge_m3s": 62.5,
+        "arrival_time_min": 6.6,
+        "peak_depth_m": 0.53,
+        "velocity_ms": 4.11,
+        "peak_discharge_m3s": 47.8,
         "threat_level": "Severe",
-        "froude_number": 1.84,
+        "froude_number": 1.8,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2314,12 +2422,12 @@
           7.742,
           46.002
         ],
-        "arrival_time_min": 12.8,
-        "peak_depth_m": 0.6,
-        "velocity_ms": 3.26,
-        "peak_discharge_m3s": 62.1,
+        "arrival_time_min": 14.1,
+        "peak_depth_m": 0.51,
+        "velocity_ms": 2.93,
+        "peak_discharge_m3s": 47.4,
         "threat_level": "High",
-        "froude_number": 1.35,
+        "froude_number": 1.32,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2334,12 +2442,12 @@
           7.745,
           46.015
         ],
-        "arrival_time_min": 20.2,
-        "peak_depth_m": 0.66,
-        "velocity_ms": 2.21,
-        "peak_discharge_m3s": 60.9,
+        "arrival_time_min": 22.4,
+        "peak_depth_m": 0.56,
+        "velocity_ms": 1.98,
+        "peak_discharge_m3s": 46.4,
         "threat_level": "Moderate",
-        "froude_number": 0.87,
+        "froude_number": 0.85,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2354,12 +2462,12 @@
           7.748,
           46.023
         ],
-        "arrival_time_min": 26.8,
-        "peak_depth_m": 0.67,
-        "velocity_ms": 1.75,
-        "peak_discharge_m3s": 58.5,
+        "arrival_time_min": 29.8,
+        "peak_depth_m": 0.57,
+        "velocity_ms": 1.57,
+        "peak_discharge_m3s": 44.4,
         "threat_level": "Moderate",
-        "froude_number": 0.68,
+        "froude_number": 0.67,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       }
@@ -2388,38 +2496,38 @@
       ],
       "arrival_min": [
         0.3,
-        6.0,
-        12.8,
-        20.2,
-        26.8
+        6.6,
+        14.1,
+        22.4,
+        29.8
       ],
       "peak_q_m3s": [
-        62.7,
-        62.5,
-        62.1,
-        60.9,
-        58.5
+        48.0,
+        47.8,
+        47.4,
+        46.4,
+        44.4
       ],
       "stage_m": [
-        0.69,
-        0.62,
-        0.6,
-        0.66,
-        0.67
+        0.58,
+        0.53,
+        0.51,
+        0.56,
+        0.57
       ],
       "velocity_ms": [
-        5.68,
-        4.56,
-        3.26,
-        2.21,
-        1.75
+        5.13,
+        4.11,
+        2.93,
+        1.98,
+        1.57
       ],
       "froude": [
-        2.19,
-        1.84,
-        1.35,
-        0.87,
-        0.68
+        2.14,
+        1.8,
+        1.32,
+        0.85,
+        0.67
       ]
     },
     "impact_checkpoints": [
@@ -2434,12 +2542,12 @@
           7.755,
           45.985
         ],
-        "arrival_time_min": 6.0,
-        "peak_depth_m": 0.62,
-        "velocity_ms": 4.56,
-        "peak_discharge_m3s": 62.5,
+        "arrival_time_min": 6.6,
+        "peak_depth_m": 0.53,
+        "velocity_ms": 4.11,
+        "peak_discharge_m3s": 47.8,
         "threat_level": "Severe",
-        "froude_number": 1.84,
+        "froude_number": 1.8,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2454,12 +2562,12 @@
           7.745,
           46.015
         ],
-        "arrival_time_min": 20.2,
-        "peak_depth_m": 0.66,
-        "velocity_ms": 2.21,
-        "peak_discharge_m3s": 60.9,
+        "arrival_time_min": 22.4,
+        "peak_depth_m": 0.56,
+        "velocity_ms": 1.98,
+        "peak_discharge_m3s": 46.4,
         "threat_level": "Moderate",
-        "froude_number": 0.87,
+        "froude_number": 0.85,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2474,12 +2582,12 @@
           7.748,
           46.023
         ],
-        "arrival_time_min": 26.8,
-        "peak_depth_m": 0.67,
-        "velocity_ms": 1.75,
-        "peak_discharge_m3s": 58.5,
+        "arrival_time_min": 29.8,
+        "peak_depth_m": 0.57,
+        "velocity_ms": 1.57,
+        "peak_discharge_m3s": 44.4,
         "threat_level": "Moderate",
-        "froude_number": 0.68,
+        "froude_number": 0.67,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       }
@@ -2489,9 +2597,9 @@
       "basin": "Simmental Valley Basin - Bernese Alps, Switzerland",
       "metadata": {
         "source_lake": "Lake Faverges (Lac des Faverges) - Plaine Morte Glacier",
-        "breach_elevation_m": 2750,
+        "breach_elevation_m": 2674.0,
         "total_corridor_length_km": 35.0,
-        "simulation_model": "D8 Kinematic Flow + Manning Hydrodynamic Breach Routing",
+        "simulation_model": "D8 Topographic Routing + 1D Diffusive Wave (Manning)",
         "manning_roughness_n": 0.045
       },
       "features": [
@@ -2546,7 +2654,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2018,
-            "area_sqkm": 1.42,
+            "area_sqkm": 1.64,
             "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
           },
           "geometry": {
@@ -2636,7 +2744,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2026,
-            "area_sqkm": 1.42,
+            "area_sqkm": 2.11,
             "label": "2026 Current Monitored Extent"
           },
           "geometry": {
@@ -2685,10 +2793,10 @@
           "properties": {
             "type": "breach_point",
             "name": "Plaine Morte Glacier Notch / Tr\u00fcebbach Intake",
-            "elevation_m": 2750,
+            "elevation_m": 2674.0,
             "breach_width_m": 42,
             "breach_depth_m": 18,
-            "peak_discharge_m3s": 3850
+            "peak_discharge_m3s": 93.7
           },
           "geometry": {
             "type": "Point",
@@ -2772,11 +2880,13 @@
             "station_id": "stn-2",
             "name": "Tr\u00fcebbach Gorge Outflow Choke",
             "chainage_km": 3.8,
-            "elevation_m": 2180,
-            "arrival_time_min": 11.0,
-            "peak_depth_m": 14.2,
-            "velocity_ms": 13.8,
-            "threat_level": "Severe"
+            "elevation_m": 2104.0,
+            "arrival_time_min": 5.4,
+            "peak_depth_m": 0.82,
+            "velocity_ms": 6.35,
+            "threat_level": "Severe",
+            "peak_discharge_m3s": 93.5,
+            "froude_number": 2.24
           },
           "geometry": {
             "type": "Point",
@@ -2794,11 +2904,13 @@
             "station_id": "stn-3",
             "name": "Lenk im Simmental Outskirts & Campsite",
             "chainage_km": 9.2,
-            "elevation_m": 1120,
-            "arrival_time_min": 26.0,
-            "peak_depth_m": 6.8,
-            "velocity_ms": 9.4,
-            "threat_level": "High"
+            "elevation_m": 1220.0,
+            "arrival_time_min": 15.8,
+            "peak_depth_m": 0.72,
+            "velocity_ms": 3.57,
+            "threat_level": "High",
+            "peak_discharge_m3s": 92.8,
+            "froude_number": 1.34
           },
           "geometry": {
             "type": "Point",
@@ -2816,11 +2928,13 @@
             "station_id": "stn-4",
             "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
             "chainage_km": 14.5,
-            "elevation_m": 1068,
-            "arrival_time_min": 42.0,
-            "peak_depth_m": 4.1,
-            "velocity_ms": 6.8,
-            "threat_level": "Moderate"
+            "elevation_m": 1068.0,
+            "arrival_time_min": 31.2,
+            "peak_depth_m": 0.87,
+            "velocity_ms": 2.12,
+            "threat_level": "Moderate",
+            "peak_discharge_m3s": 88.0,
+            "froude_number": 0.73
           },
           "geometry": {
             "type": "Point",
@@ -2838,11 +2952,13 @@
             "station_id": "stn-5",
             "name": "St. Stephan Valley Basin",
             "chainage_km": 24.1,
-            "elevation_m": 880,
-            "arrival_time_min": 71.0,
-            "peak_depth_m": 2.8,
-            "velocity_ms": 4.9,
-            "threat_level": "Elevated"
+            "elevation_m": 930.0,
+            "arrival_time_min": 72.0,
+            "peak_depth_m": 0.65,
+            "velocity_ms": 1.48,
+            "threat_level": "Elevated",
+            "peak_discharge_m3s": 67.8,
+            "froude_number": 0.58
           },
           "geometry": {
             "type": "Point",
@@ -2974,25 +3090,25 @@
       3.2,
       3.2,
       3.41,
-      6.6,
-      18.37,
-      39.34,
-      62.71,
-      80.01,
-      86.62,
-      82.85,
-      72.02,
-      58.11,
-      44.26,
-      32.29,
-      22.88,
-      16.01,
-      11.26,
-      8.12,
-      6.13,
-      4.9,
-      4.17,
-      3.74,
+      6.67,
+      18.66,
+      39.97,
+      63.7,
+      81.24,
+      87.91,
+      84.05,
+      73.04,
+      58.91,
+      44.85,
+      32.7,
+      23.16,
+      16.19,
+      11.37,
+      8.19,
+      6.17,
+      4.93,
+      4.18,
+      3.75,
       3.5,
       3.36,
       3.29,
@@ -3015,16 +3131,16 @@
     ],
     "baseflow_m3s": 3.2,
     "peak_obs_m3s": 86.4,
-    "peak_sim_m3s": 86.62,
-    "nse": 0.9992,
-    "rmse_m3s": 0.677,
-    "peak_discharge_error_pct": 0.26,
+    "peak_sim_m3s": 87.91,
+    "nse": 0.9988,
+    "rmse_m3s": 0.827,
+    "peak_discharge_error_pct": 1.75,
     "arrival_time_obs_min": 660.5,
-    "arrival_time_sim_min": 666.5,
-    "arrival_time_error_min": 5.9,
-    "peak_time_error_min": 5.9,
-    "courant_number_max": 0.246,
-    "diffusive_stability_max": 0.123
+    "arrival_time_sim_min": 666.3,
+    "arrival_time_error_min": 5.8,
+    "peak_time_error_min": 5.7,
+    "courant_number_max": 0.247,
+    "diffusive_stability_max": 0.125
   },
   "monte_carlo_uncertainty": {
     "lake_faverges": {
@@ -3169,8 +3285,8 @@
       "sar_otsu_threshold_db": -14.62,
       "extracted_area_sqkm": 0.626,
       "optical_pair_id": "S2B_MSIL2A_20180815T102019_R065_T32TMS_20201011T021525",
-      "fusion_agreement_iou": 0.204,
-      "sorensen_dice": 0.3389,
+      "fusion_agreement_iou": 0.2004,
+      "sorensen_dice": 0.3338,
       "speckle_filter": "Enhanced Lee 7x7",
       "terrain_masking": "RSLM + 6 deg Slope Gate"
     }

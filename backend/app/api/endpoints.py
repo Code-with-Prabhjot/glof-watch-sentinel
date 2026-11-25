@@ -36,7 +36,8 @@ def get_lakes():
             growth_rate_pct=lake.get("growth_rate_pct", 10.0),
             dam_slope_deg=lake.get("dam_slope_deg", 18.0),
             distance_to_settlement_km=lake.get("distance_to_settlement_km", 20.0),
-            estimated_volume_mcm=lake.get("estimated_volume_mcm", 35.0)
+            estimated_volume_mcm=lake.get("estimated_volume_mcm", 2.05),
+            lake_area_sqkm=lake.get("current_area_sqkm")
         )
         lake_copy = dict(lake)
         lake_copy["risk_assessment"] = risk_result
@@ -69,7 +70,8 @@ def get_lake_detail(lake_id: str):
         growth_rate_pct=lake.get("growth_rate_pct", 10.0),
         dam_slope_deg=lake.get("dam_slope_deg", 18.0),
         distance_to_settlement_km=lake.get("distance_to_settlement_km", 20.0),
-        estimated_volume_mcm=lake.get("estimated_volume_mcm", 35.0)
+        estimated_volume_mcm=lake.get("estimated_volume_mcm", 2.05),
+        lake_area_sqkm=lake.get("current_area_sqkm")
     )
     lake_copy = dict(lake)
     lake_copy["risk_assessment"] = risk_result
@@ -119,7 +121,7 @@ def get_flood_simulation(
     if hasattr(manning_n, "default"):
         manning_n = manning_n.default
 
-    target_vol = volume_mcm if volume_mcm is not None else lake.get("estimated_volume_mcm", 38.5)
+    target_vol = volume_mcm if volume_mcm is not None else lake.get("estimated_volume_mcm", 2.05)
     target_manning = manning_n if manning_n is not None else 0.045
     sim = dem_router.run_breach_simulation(
         lake_id=lake_id,
@@ -150,10 +152,14 @@ def get_sar_analysis(lake_id: str):
 @router.get("/lake/{lake_id}/d8-grid")
 def get_d8_grid(lake_id: str):
     """
-    Returns synthetic 30m resolution DEM topographic matrix,
+    Returns Copernicus GLO-30 DEM topographic matrix,
     D8 flow directions, and accumulation channels for the breach gorge.
     """
-    grid = dem_router.simulate_d8_grid(rows=16, cols=16)
+    lake = stac_service.get_lake_by_id(lake_id)
+    if not lake:
+        raise HTTPException(status_code=404, detail=f"Lake '{lake_id}' not found")
+
+    grid = dem_router.simulate_d8_grid(lake_id=lake_id, rows=16, cols=16)
     return {
         "status": "success",
         "lake_id": lake_id,

@@ -7,6 +7,7 @@ and research/ALPS_SENTINEL_Research_Paper.pdf.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 import numpy as np
@@ -14,6 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "backend" / "app" / "data"
 RESEARCH_DIR = ROOT / "research"
+FRONTEND_SRC_DIR = ROOT / "frontend" / "src"
 
 
 def assert_close(a: float, b: float, tol: float, label: str):
@@ -42,24 +44,27 @@ def main():
         sar_scenes = json.load(f)
     with open(DATA_DIR / "foen_2269_faverges_2018.json", "r", encoding="utf-8") as f:
         foen_json = json.load(f)
+    with open(DATA_DIR / "simmental_flood_corridor.geojson", "r", encoding="utf-8") as f:
+        corridor_geo = json.load(f)
 
-    # 1. Commission Error == (1 - Precision) * 100 across ALL Table II & Table III rows
-    for method, m in res["quantitative_baselines"].items():
-        tp, fp, fn = m["tp_pixels"], m["fp_pixels"], m["fn_pixels"]
-        exact_prec = tp / (tp + fp)
-        exact_rec = tp / (tp + fn)
-        exact_iou = tp / (tp + fp + fn)
-        exact_dice = (2.0 * tp) / (2.0 * tp + fp + fn)
-        exact_comm = (1.0 - exact_prec) * 100.0
-        exact_omit = (1.0 - exact_rec) * 100.0
+    # 1. Commission Error == (1 - Precision) * 100 across ALL Table II-A, Table II-B & Table III rows
+    for lake_tbl_key in ["quantitative_baselines", "gornersee_quantitative_baselines"]:
+        for method, m in res[lake_tbl_key].items():
+            tp, fp, fn = m["tp_pixels"], m["fp_pixels"], m["fn_pixels"]
+            exact_prec = tp / (tp + fp)
+            exact_rec = tp / (tp + fn)
+            exact_iou = tp / (tp + fp + fn)
+            exact_dice = (2.0 * tp) / (2.0 * tp + fp + fn)
+            exact_comm = (1.0 - exact_prec) * 100.0
+            exact_omit = (1.0 - exact_rec) * 100.0
 
-        assert_close(m["precision"], exact_prec, 1e-4, f"Table II {method} precision")
-        assert_close(m["recall"], exact_rec, 1e-4, f"Table II {method} recall")
-        assert_close(m["iou_jaccard"], exact_iou, 1e-4, f"Table II {method} IoU")
-        assert_close(m["dice_coefficient"], exact_dice, 1e-4, f"Table II {method} Dice")
-        assert_close(m["commission_error_pct"], exact_comm, 0.02, f"Table II {method} commission_error")
-        assert_close(m["commission_error_pct"], (1.0 - m["precision"]) * 100.0, 0.02, f"Table II {method} 1-Prec")
-        assert_close(m["omission_error_pct"], exact_omit, 0.02, f"Table II {method} omission_error")
+            assert_close(m["precision"], exact_prec, 1e-4, f"{lake_tbl_key} {method} precision")
+            assert_close(m["recall"], exact_rec, 1e-4, f"{lake_tbl_key} {method} recall")
+            assert_close(m["iou_jaccard"], exact_iou, 1e-4, f"{lake_tbl_key} {method} IoU")
+            assert_close(m["dice_coefficient"], exact_dice, 1e-4, f"{lake_tbl_key} {method} Dice")
+            assert_close(m["commission_error_pct"], exact_comm, 0.02, f"{lake_tbl_key} {method} commission_error")
+            assert_close(m["commission_error_pct"], (1.0 - m["precision"]) * 100.0, 0.02, f"{lake_tbl_key} {method} 1-Prec")
+            assert_close(m["omission_error_pct"], exact_omit, 0.02, f"{lake_tbl_key} {method} omission_error")
 
     for stg in res["ablation_study"]:
         s_name = stg["stage_name"]
@@ -67,7 +72,7 @@ def main():
         assert_close(stg["commission_error_pct"], (1.0 - stg["precision"]) * 100.0, 0.02, f"Table III {s_name} 1-Prec")
         assert_close(stg["commission_error_pct"], (fp / (tp + fp)) * 100.0, 0.02, f"Table III {s_name} FP/(TP+FP)")
 
-    print("[PASS] 1. Commission Error == (1 - Precision) * 100 and confusion matrix formulas verified across Table II & Table III.")
+    print("[PASS] 1. Commission Error == (1 - Precision) * 100 and confusion matrix formulas verified across Table II-A, II-B & Table III.")
 
     # 2. Figure data arrays match experimental_results.json and backend JSONs to 4 decimal places
     fig1 = res["figure1_sar_diagnostics"]
@@ -79,10 +84,14 @@ def main():
     assert_close(fig1["threshold_t_star_db"], res["quantitative_baselines"]["proposed_pipeline"]["threshold_db"], 0.01, "Fig 1 T* vs Table II Proposed")
     assert -18.5 <= fig1["threshold_t_star_db"] <= -16.0, f"T*={fig1['threshold_t_star_db']} outside [-18.5, -16.0] dB"
 
-    # Table II Proposed == Table III Stage 6
+    # Table II Proposed == Table III Stage 6 across ALL 8 segmentation metrics
     p_t2 = res["quantitative_baselines"]["proposed_pipeline"]
     p_t3 = res["ablation_study"][-1]
-    for fld in ["iou_jaccard", "precision", "recall", "commission_error_pct", "extracted_area_sqkm"]:
+    for fld in [
+        "iou_jaccard", "dice_coefficient", "precision", "recall",
+        "commission_error_pct", "shadow_commission_error_pct",
+        "extracted_area_sqkm", "threshold_db"
+    ]:
         assert_close(p_t2[fld], p_t3[fld], 1e-4, f"Table II Proposed vs Table III Stage 6 ({fld})")
 
     # Figure 3(a) FOEN 2269 matching
@@ -110,10 +119,29 @@ def main():
 
     print("[PASS] 2. All Figure 1, 2, 3 arrays match experimental_results.json and backend JSONs to 4 decimal places.")
 
-    # 3. Monotonic Q_p(x) and Sobol S_Ti >= S_i >= 0
-    q_p = res["diffusive_wave_faverges"]["longitudinal_arrays"]["peak_q_m3s"]
-    for i in range(len(q_p) - 1):
-        assert q_p[i] >= q_p[i + 1], f"Non-monotonic Q_p at index {i}: {q_p[i]} < {q_p[i+1]}"
+    # 3. Monotonic Q_p(x) for BOTH Faverges and Gornersee, CFL <= 0.5, and Sobol S_Ti >= S_i >= 0
+    for dw_key in ["diffusive_wave_faverges", "diffusive_wave_gornersee"]:
+        dw = res[dw_key]
+        assert dw["model_metadata"]["courant_number_max"] <= 0.5, f"CFL violated in {dw_key}"
+        assert dw["model_metadata"]["diffusive_stability_max"] <= 0.25, f"Diffusive stability violated in {dw_key}"
+        q_p = dw["longitudinal_arrays"]["peak_q_m3s"]
+        for i in range(len(q_p) - 1):
+            assert q_p[i] >= q_p[i + 1], f"Non-monotonic Q_p in {dw_key} at index {i}: {q_p[i]} < {q_p[i+1]}"
+
+    # GeoJSON corridor checkpoints match diffusive_wave_faverges
+    stn_by_name = {s["name"]: s for s in res["diffusive_wave_faverges"]["profile_stations"]}
+    for feat in corridor_geo.get("features", []):
+        fid = feat.get("id", "")
+        props = feat.get("properties", {})
+        if fid == "lake-boundary-2018-pre":
+            assert_close(props["area_sqkm"], round(p_t2["extracted_area_sqkm"], 2), 1e-4, "GeoJSON 2018-pre area")
+        elif fid == "glacier-outflow-notch":
+            assert_close(props["peak_discharge_m3s"], stn_by_name["Glacier Notch (Plaine Morte)"]["peak_discharge_m3s"], 0.1, "GeoJSON notch Qp")
+        elif props.get("type") == "impact_checkpoint" and props.get("name") in stn_by_name:
+            sm = stn_by_name[props["name"]]
+            assert_close(props["arrival_time_min"], sm["arrival_time_min"], 0.1, f"GeoJSON {props['name']} arrival")
+            assert_close(props["peak_depth_m"], sm["peak_depth_m"], 0.01, f"GeoJSON {props['name']} depth")
+            assert_close(props["velocity_ms"], sm["velocity_ms"], 0.01, f"GeoJSON {props['name']} vel")
 
     s_sum = 0.0
     for pname, pvals in res["sobol_sensitivity"]["parameters"].items():
@@ -121,9 +149,17 @@ def main():
         assert sti >= si >= 0.0, f"Sobol identity violated for {pname}: S_Ti={sti}, S_i={si}"
         s_sum += si
     assert_close(s_sum, 1.0, 0.01, "Sobol sum(S_i)")
-    print("[PASS] 3. Q_p(x) monotonic attenuation and Sobol S_Ti >= S_i >= 0 verified.")
+    print("[PASS] 3. Q_p(x) monotonic attenuation (Faverges & Gornersee), GeoJSON sync, and Sobol S_Ti >= S_i >= 0 verified.")
 
-    # 4. ESA platform validity & SI volume scaling across ALL JSON files
+    # 4. ESA platform validity, pre-drainage A->V propagation, & SI volume scaling across ALL JSON files
+    fav_reg = next(l for l in lakes_reg if l["id"] == "lake-faverges")
+    gor_reg = next(l for l in lakes_reg if l["id"] == "gornersee")
+    assert_close(fav_reg["current_area_sqkm"], fav_tl[0]["surface_area_sqkm"], 1e-4, "Faverges registry vs timeline area")
+    assert_close(fav_reg["current_area_sqkm"], round(p_t2["extracted_area_sqkm"], 2), 1e-4, "Faverges registry vs SAR area")
+    assert_close(fav_reg["estimated_volume_mcm"], res["diffusive_wave_faverges"]["model_metadata"]["volume_released_mcm"], 1e-4, "Faverges registry vol vs diffusive wave")
+    assert_close(gor_reg["current_area_sqkm"], gor_tl[0]["surface_area_sqkm"], 1e-4, "Gornersee registry vs timeline area")
+    assert_close(gor_reg["estimated_volume_mcm"], res["diffusive_wave_gornersee"]["model_metadata"]["volume_released_mcm"], 1e-4, "Gornersee registry vol vs diffusive wave")
+
     for name, tl in [("faverges", fav_tl), ("gornersee", gor_tl), ("gietro", gietro_tl), ("marjelensee", marj_tl)]:
         for row in tl:
             yr = int(row["year"])
@@ -140,23 +176,79 @@ def main():
         expected_v = round((0.035 * ((lr["current_area_sqkm"] * 1e6) ** 1.25)) / 1e6, 2)
         assert_close(lr["estimated_volume_mcm"], expected_v, 0.02, f"SI volume in lakes_registry {lr['id']}")
 
-    # Check sar_scenes.json matches experimental_results.json
+    # Check sar_scenes.json matches experimental_results.json (both Faverges & Gornersee)
     s0 = sar_scenes["scenes"][0]
     assert_close(s0["sar_otsu_threshold_db"], p_t2["threshold_db"], 0.01, "sar_scenes[0] threshold")
     assert_close(s0["extracted_area_sqkm"], p_t2["extracted_area_sqkm"], 1e-4, "sar_scenes[0] area")
     assert_close(s0["fusion_agreement_iou"], p_t2["iou_jaccard"], 1e-4, "sar_scenes[0] IoU")
     assert_close(s0["sorensen_dice"], p_t2["dice_coefficient"], 1e-4, "sar_scenes[0] Dice")
-    print("[PASS] 4. ESA platform validity, SI volume scaling, and sar_scenes.json consistency verified.")
 
-    # 5. Text consistency across .tex and .md
+    gor_p = res["gornersee_quantitative_baselines"]["proposed_pipeline"]
+    s2 = sar_scenes["scenes"][2]
+    assert_close(s2["sar_otsu_threshold_db"], gor_p["threshold_db"], 0.01, "sar_scenes[2] threshold")
+    assert_close(s2["extracted_area_sqkm"], gor_p["extracted_area_sqkm"], 1e-4, "sar_scenes[2] area")
+    assert_close(s2["fusion_agreement_iou"], gor_p["iou_jaccard"], 1e-4, "sar_scenes[2] IoU")
+    assert_close(s2["sorensen_dice"], gor_p["dice_coefficient"], 1e-4, "sar_scenes[2] Dice")
+    print("[PASS] 4. ESA platform validity, SI volume scaling, Faverges+Gornersee propagation, and sar_scenes.json consistency verified.")
+
+    # 5. Text consistency and obsolete-number regex scan across .tex, .md, and frontend/src/
     tex_txt = (RESEARCH_DIR / "ALPS_SENTINEL_Research_Paper.tex").read_text(encoding="utf-8")
     md_txt = (RESEARCH_DIR / "EXPERIMENTAL_RESULTS_VERIFIED.md").read_text(encoding="utf-8")
-    t_str = f"{fig1['threshold_t_star_db']:.2f}"
-    for token in [t_str, f"{p_t2['iou_jaccard']:.4f}", f"{p_t2['precision']:.4f}", f"{p_t2['commission_error_pct']:.2f}"]:
+
+    # Verify Faverges, Gornersee, FOEN, MC, Sobol, and Hydrodynamic tokens exist in both .tex and .md
+    required_tokens = [
+        f"{fig1['threshold_t_star_db']:.2f}",
+        f"{p_t2['iou_jaccard']:.4f}",
+        f"{p_t2['precision']:.4f}",
+        f"{p_t2['commission_error_pct']:.2f}",
+        f"{gor_p['threshold_db']:.2f}",
+        f"{gor_p['iou_jaccard']:.4f}",
+        f"{gor_p['precision']:.4f}",
+        f"{gor_p['shadow_commission_error_pct']:.2f}",
+        f"{foen_res['nse']:.4f}",
+        f"{foen_res['rmse_m3s']:.3f}",
+        f"{foen_res['peak_sim_m3s']:.2f}",
+        f"{res['diffusive_wave_faverges']['profile_stations'][0]['peak_discharge_m3s']:.1f}",
+        f"{res['diffusive_wave_gornersee']['profile_stations'][0]['peak_discharge_m3s']:.1f}",
+        f"{res['monte_carlo_uncertainty']['lake_faverges']['volume_median_mcm']:.2f}",
+    ]
+    for token in required_tokens:
         assert token in tex_txt, f"Missing {token} in ALPS_SENTINEL_Research_Paper.tex"
         assert token in md_txt, f"Missing {token} in EXPERIMENTAL_RESULTS_VERIFIED.md"
-    assert "-9.04" not in tex_txt and "-18.4 dB" not in tex_txt, "Stale threshold still present in .tex!"
-    print("[PASS] 5. TeX, Markdown, and JSON synchronized with zero stale thresholds.")
+
+    # Regex scan for forbidden obsolete tokens across .tex, .md, and frontend/src/
+    obsolete_patterns = [
+        r"\b38\.5\b",
+        r"\b4820\b",
+        r"4,820",
+        r"94\.1%",
+        r"0\.941",
+        r"-18\.4\s*dB",
+        r"-17\.8\s*dB",
+        r"-9\.04",
+        r"\b1\.72\s*MCM",
+        r"\b1\.42\s*km",
+    ]
+    readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
+    scan_targets = [
+        ("ALPS_SENTINEL_Research_Paper.tex", tex_txt),
+        ("EXPERIMENTAL_RESULTS_VERIFIED.md", md_txt),
+        ("README.md", readme_txt),
+    ]
+    for p in sorted(FRONTEND_SRC_DIR.rglob("*")):
+        if p.suffix in {".ts", ".tsx"}:
+            scan_targets.append((str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")))
+
+    for label, content in scan_targets:
+        for pat in obsolete_patterns:
+            m = re.search(pat, content)
+            assert not m, f"Obsolete token '{m.group(0)}' (pattern {pat}) found in {label}!"
+        # Also verify no post-2021 Sentinel-1B references in frontend/tex/md
+        for line_no, ln in enumerate(content.splitlines(), 1):
+            if "Sentinel-1B" in ln and any(yr in ln for yr in ["2022", "2023", "2024", "2025", "2026"]):
+                raise AssertionError(f"Post-2021 Sentinel-1B reference in {label}:{line_no}: {ln}")
+
+    print("[PASS] 5. TeX, Markdown, JSON, and frontend/src/ synchronized with zero obsolete numbers or post-2021 S1B references.")
     print("=" * 72)
     print("ALL CONSISTENCY ASSERTIONS PASSED (100% SYNCHRONIZED)")
     print("=" * 72)

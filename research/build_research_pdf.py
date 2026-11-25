@@ -98,6 +98,7 @@ def generate_scientific_figures():
     ax1.set_xlabel(r'Radar Backscatter $\sigma_0$ (dB)', fontsize=7.5)
     ax1.set_ylabel('Probability Density', fontsize=7.5)
     ax1.set_title('(a) Calibrated Sentinel-1 $\\sigma_0$ Distribution', fontsize=8, weight='bold')
+    ax1.set_ylim(0, max(hist_density) * 1.32)
     ax1.legend(fontsize=5.8, loc='upper right')
     ax1.grid(True, ls=':', alpha=0.6)
 
@@ -215,7 +216,7 @@ def generate_scientific_figures():
     cx1.plot(t_hrs, q_sim, 'r--', lw=1.1, label=f'1D Wave Sim ({foen["peak_sim_m3s"]:.1f} m³/s)')
     peak_idx = int(np.argmax(q_obs))
     cx1.scatter([t_hrs[peak_idx]], [q_obs[peak_idx]], color='k', s=16, zorder=5)
-    cx1.set_ylim(0, max(q_obs) * 1.15)
+    cx1.set_ylim(0, max(q_obs) * 1.35)
     cx1.text(24.0, 32.0, f'NSE = {foen["nse"]:.4f}\nRMSE = {foen["rmse_m3s"]:.2f} m³/s\nErr = {foen["peak_discharge_error_pct"]:.2f}%',
              fontsize=6.0, bbox=dict(boxstyle='round,pad=0.25', facecolor='white', alpha=0.9, edgecolor='#cbd5e1'))
     cx1.set_xlabel('Elapsed Time (hours)', fontsize=7.5)
@@ -449,8 +450,10 @@ def build_pdf_with_reportlab():
     res = load_verified_results()
     fig1_d = res["figure1_sar_diagnostics"]
     b = res["quantitative_baselines"]
+    bg = res["gornersee_quantitative_baselines"]
     ab = res["ablation_study"]
     dw_fav = res["diffusive_wave_faverges"]
+    dw_gor = res["diffusive_wave_gornersee"]
     foen = res["foen_2269_validation"]
     mc_fav = res["monte_carlo_uncertainty"]["lake_faverges"]
     mc_gor = res["monte_carlo_uncertainty"]["gornersee"]
@@ -463,6 +466,9 @@ def build_pdf_with_reportlab():
     mu_i = fig1_d["mean_ice_class_db"]
     t_s1 = ab[0]["threshold_db"]
     t_s6 = ab[-1]["threshold_db"]
+    bp = b["proposed_pipeline"]
+    fav_px = 327 * 392
+    norm_tile_s = round((bp["wall_clock_ms"] / 1000.0) * (1e6 / fav_px), 2)
 
     story = []
 
@@ -492,7 +498,7 @@ def build_pdf_with_reportlab():
         "Downstream flood propagation is routed through a continuous 1D Diffusive Wave finite-difference hydrodynamic cascade (Cr &le; 0.5) down steep mountain gorges. "
         f"Calibrated against the historic July 28, 2018 Lake Faverges drainage event (<i>A</i> = {mc_fav['area_sqkm']:.2f} km<sup>2</sup>, <i>V</i><sub>med</sub> = {mc_fav['volume_median_mcm']:.2f} MCM) on the Plaine Morte "
         "Glacier and validated with Swiss Federal Office for the Environment (FOEN/BAFU) Station 2269 hydrometric records along the Simme River corridor "
-        f"(<i>Q</i><sub>obs</sub> = {foen['peak_obs_m3s']:.1f} m<sup>3</sup>/s vs. <i>Q</i><sub>sim</sub> = {foen['peak_sim_m3s']:.2f} m<sup>3</sup>/s, NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m<sup>3</sup>/s), the framework delivers sub-second operational execution (&lt;0.35 s) with verifiable physical consistency.</b>"
+        f"(<i>Q</i><sub>obs</sub> = {foen['peak_obs_m3s']:.1f} m<sup>3</sup>/s vs. <i>Q</i><sub>sim</sub> = {foen['peak_sim_m3s']:.2f} m<sup>3</sup>/s, NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m<sup>3</sup>/s), the framework delivers sub-second operational execution ({bp['wall_clock_ms']:.1f} ms/tile; {norm_tile_s:.2f} s per 10<sup>6</sup> px) with verifiable physical consistency.</b>"
     )
 
     keywords_text = (
@@ -600,12 +606,12 @@ def build_pdf_with_reportlab():
         body_style
     ))
 
-    story.append(make_eq("<i>I&#770;</i> = <i>I&#772;</i> + <i>W</i> &middot; (<i>I</i> &minus; <i>I&#772;</i>), &nbsp; <i>W</i> = Var(<i>x</i>) / [Var(<i>x</i>) + <i>I&#772;</i><sup>2</sup> / <i>N</i><sub>looks</sub>]", 5))
+    story.append(make_eq("<i>I&#770;</i> = <i>I&#772;</i> + <i>W</i> &middot; (<i>I</i> &minus; <i>I&#772;</i>), &nbsp; <i>W</i> = max(0, [Var(<i>I</i>) &minus; <i>I&#772;</i><sup>2</sup>/<i>N</i><sub>looks</sub>] / [Var(<i>I</i>)(1 + 1/<i>N</i><sub>looks</sub>)])", 5))
 
     story.append(Paragraph("B. Radar Shadow and Layover Masking (RSLM) & Slope Gating", subsec_style))
     story.append(Paragraph(
-        "Steep topography creates radar shadows mimicking water. Orbit-specific RSLM calculates local illumination angle &psi; "
-        "from Copernicus GLO-30 DEM. Pixels with cos &psi; &le; 0 or surface slope &theta; &gt; 6.0&deg; are deterministically purged:",
+        "Steep topography creates radar shadows mimicking water. Orbit-specific RSLM calculates local incidence angle &theta;<sub>loc</sub> "
+        "from Copernicus GLO-30 DEM slope &theta; and aspect &psi;<sub>asp</sub>. Pixels with cos &theta;<sub>loc</sub> &le; 0 or surface slope &theta; &gt; 6.0&deg; are deterministically purged:",
         body_style
     ))
 
@@ -667,10 +673,9 @@ def build_pdf_with_reportlab():
         body_style
     ))
 
-    # TABLE II Insertion: Baseline Comparisons (dynamically built from experimental_results.json)
+    # TABLE II-A Insertion: Baseline Comparisons (Lake Faverges)
     story.append(Spacer(1, 4))
-    story.append(Paragraph("<b>TABLE II: Quantitative Baseline Comparisons (Lake Faverges July 2018)</b>", table_title_style))
-    bp = b["proposed_pipeline"]
+    story.append(Paragraph("<b>TABLE II-A: Quantitative Baseline Comparisons (Lake Faverges July 2018)</b>", table_title_style))
     b1 = b["baseline_1_global_otsu"]
     b2 = b["baseline_2_split_otsu"]
     b3 = b["baseline_3_random_forest"]
@@ -691,6 +696,31 @@ def build_pdf_with_reportlab():
         ('BOTTOMPADDING', (0,0), (-1,-1), 1.3),
     ]))
     story.append(t2)
+    story.append(Spacer(1, 4))
+
+    # TABLE II-B Insertion: Baseline Comparisons (Gornersee Same-Day Synchronous Pair)
+    story.append(Paragraph("<b>TABLE II-B: Gornersee Same-Day Synchronous Pair (2018-08-15 S1A vs. S2B)</b>", table_title_style))
+    bgp = bg["proposed_pipeline"]
+    bg1 = bg["baseline_1_global_otsu"]
+    bg2 = bg["baseline_2_split_otsu"]
+    bg3 = bg["baseline_3_random_forest"]
+    data_t2b = [
+        [Paragraph('<b>Methodology</b>', th_style), Paragraph('<b>IoU</b>', th_style), Paragraph('<b>Dice</b>', th_style), Paragraph('<b>Prec.</b>', th_style), Paragraph('<b>Recall</b>', th_style), Paragraph('<b>Comm.</b>', th_style), Paragraph('<b>Shad.</b>', th_style)],
+        [Paragraph('<b>Proposed Pipeline</b>', td_left), Paragraph(f"<b>{bgp['iou_jaccard']:.4f}</b>", td_style), Paragraph(f"<b>{bgp['dice_coefficient']:.4f}</b>", td_style), Paragraph(f"<b>{bgp['precision']:.4f}</b>", td_style), Paragraph(f"{bgp['recall']:.4f}", td_style), Paragraph(f"<b>{bgp['commission_error_pct']:.2f}%</b>", td_style), Paragraph(f"<b>{bgp['shadow_commission_error_pct']:.2f}%</b>", td_style)],
+        [Paragraph('Global Otsu', td_left), Paragraph(f"{bg1['iou_jaccard']:.4f}", td_style), Paragraph(f"{bg1['dice_coefficient']:.4f}", td_style), Paragraph(f"{bg1['precision']:.4f}", td_style), Paragraph(f"{bg1['recall']:.4f}", td_style), Paragraph(f"{bg1['commission_error_pct']:.2f}%", td_style), Paragraph(f"{bg1['shadow_commission_error_pct']:.2f}%", td_style)],
+        [Paragraph('Split Local Otsu', td_left), Paragraph(f"{bg2['iou_jaccard']:.4f}", td_style), Paragraph(f"{bg2['dice_coefficient']:.4f}", td_style), Paragraph(f"{bg2['precision']:.4f}", td_style), Paragraph(f"{bg2['recall']:.4f}", td_style), Paragraph(f"{bg2['commission_error_pct']:.2f}%", td_style), Paragraph(f"{bg2['shadow_commission_error_pct']:.2f}%", td_style)],
+        [Paragraph('Random Forest (B1) [7]', td_left), Paragraph(f"{bg3['iou_jaccard']:.4f}", td_style), Paragraph(f"{bg3['dice_coefficient']:.4f}", td_style), Paragraph(f"{bg3['precision']:.4f}", td_style), Paragraph(f"{bg3['recall']:.4f}", td_style), Paragraph(f"{bg3['commission_error_pct']:.2f}%", td_style), Paragraph(f"{bg3['shadow_commission_error_pct']:.2f}%", td_style)]
+    ]
+    t2b = Table(data_t2b, colWidths=[66, 30, 30, 30, 30, 34, 32])
+    t2b.setStyle(TableStyle([
+        ('LINEABOVE', (0,0), (-1,0), 0.8, colors.black),
+        ('LINEBELOW', (0,0), (-1,0), 0.5, colors.black),
+        ('LINEBELOW', (0,-1), (-1,-1), 0.8, colors.black),
+        ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+        ('TOPPADDING', (0,0), (-1,-1), 1.3),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 1.3),
+    ]))
+    story.append(t2b)
     story.append(Spacer(1, 4))
 
     story.append(Paragraph("B. Volume Scaling Units & Monte Carlo Analysis", subsec_style))
@@ -744,9 +774,12 @@ def build_pdf_with_reportlab():
 
     story.append(make_eq("<i>v</i> = (1 / <i>n</i>) &middot; <i>R</i><sub><i>h</i></sub><sup>2/3</sup> &middot; <i>S</i><sub>0</sub><sup>1/2</sup>", 10))
 
+    meta_fav = dw_fav["model_metadata"]
+    meta_gor = dw_gor["model_metadata"]
     story.append(Paragraph(
-        "with <i>n</i> = 0.045 s/m<sup>1/3</sup>. Numerical stability is enforced via adaptive sub-stepping (&Delta;<i>t</i> = 1.0 s, &Delta;<i>x</i> = 100 m) "
-        "satisfying Courant number Cr = <i>c</i><sub><i>k</i></sub> &Delta;<i>t</i> / &Delta;<i>x</i> &le; 0.123 &le; 0.5 and diffusive stability &le; 0.062 &le; 0.25.",
+        f"with <i>n</i> = 0.045 s/m<sup>1/3</sup>. Numerical stability is enforced via adaptive sub-stepping (&Delta;<i>t</i> &le; 1.0 s, &Delta;<i>x</i> = 100 m) "
+        f"satisfying Courant number Cr = <i>c</i><sub><i>k</i></sub> &Delta;<i>t</i> / &Delta;<i>x</i> &le; {meta_fav['courant_number_max']:.3f} &le; 0.5 and diffusive stability &le; {meta_fav['diffusive_stability_max']:.3f} &le; 0.25 "
+        f"(Gornersee: Cr &le; {meta_gor['courant_number_max']:.3f}, diffusive &le; {meta_gor['diffusive_stability_max']:.3f}).",
         body_style
     ))
 
@@ -800,13 +833,17 @@ def build_pdf_with_reportlab():
     story.append(Paragraph("V. SCIENTIFIC VALIDATION & ACCURACY METRICS", sec_style))
     story.append(Paragraph("A. Hydrodynamic Telemetry Validation: July 2018 Event", subsec_style))
     stns = dw_fav["profile_stations"]
+    stns_gor = dw_gor["profile_stations"]
+    v_gor_min_s = min(s["velocity_ms"] for s in stns_gor if s["froude_number"] > 1.0)
+    v_gor_max_s = max(s["velocity_ms"] for s in stns_gor if s["froude_number"] > 1.0)
     story.append(Paragraph(
-        f"Peak outflow at the glacier notch (<i>Q</i><sub>peak</sub> = {stns[0]['peak_discharge_m3s']:.1f} m<sup>3</sup>/s) attenuates strictly monotonically down the corridor: "
-        f"{stns[0]['peak_discharge_m3s']:.1f} &rarr; {stns[3]['peak_discharge_m3s']:.1f} &rarr; {stns[4]['peak_discharge_m3s']:.1f} &rarr; {stns[-1]['peak_discharge_m3s']:.1f} m<sup>3</sup>/s. "
+        f"Peak outflow at the Plaine Morte glacier notch (<i>Q</i><sub>peak</sub> = {stns[0]['peak_discharge_m3s']:.1f} m<sup>3</sup>/s) attenuates strictly monotonically down the corridor: "
+        f"{stns[0]['peak_discharge_m3s']:.1f} &rarr; {stns[3]['peak_discharge_m3s']:.1f} &rarr; {stns[4]['peak_discharge_m3s']:.1f} &rarr; {stns[-1]['peak_discharge_m3s']:.1f} m<sup>3</sup>/s "
+        f"(Gornersee toward Zermatt: {stns_gor[0]['peak_discharge_m3s']:.1f} &rarr; {stns_gor[-1]['peak_discharge_m3s']:.1f} m<sup>3</sup>/s, arriving at {stns_gor[-1]['arrival_time_min']:.1f} min). "
         f"Over the full 48-hour July 27–29, 2018 event hydrograph at Lenk Center (FOEN Station 2269, 14.5 km), the 1D Diffusive Wave model reproduces "
         f"the observed peak ({foen['peak_obs_m3s']:.1f} m<sup>3</sup>/s vs. {foen['peak_sim_m3s']:.2f} m<sup>3</sup>/s, peak error {foen['peak_discharge_error_pct']:.2f}%) "
         f"with Nash–Sutcliffe Efficiency NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} m<sup>3</sup>/s, and onset timing error &Delta;<i>t</i><sub>arr</sub> = {foen['arrival_time_error_min']:.1f} min. "
-        "Froude numbers accurately capture supercritical flow (Fr = 2.49 &rarr; 1.34 &gt; 1.0) in the steep upper gorge and subcritical flow (Fr = 0.72 &rarr; 0.51 &lt; 1.0) on the flat alluvial valley floor.",
+        f"Froude numbers accurately capture supercritical flow (Fr = {stns[0]['froude_number']:.2f} &rarr; {stns[3]['froude_number']:.2f} &gt; 1.0; Gornersee v = {v_gor_min_s:.2f}–{v_gor_max_s:.2f} m/s) in steep upper gorges and subcritical flow (Fr = {stns[4]['froude_number']:.2f} &rarr; {stns[-1]['froude_number']:.2f} &lt; 1.0) on alluvial valley floors.",
         body_style
     ))
 
@@ -823,7 +860,7 @@ def build_pdf_with_reportlab():
     # =========================================================================
     story.append(Paragraph("VI. COMPUTATIONAL EFFICIENCY & ZERO-GPU PARADIGM", sec_style))
     story.append(Paragraph(
-        "Total runtime is strictly linear (<i>O</i>(<i>N</i>) for Otsu segmentation, <i>O</i>(<i>M</i>) for 1D routing), completing in &lt;0.35 s on consumer CPUs without GPU VRAM dependencies.",
+        f"Total runtime is strictly linear (<i>O</i>(<i>N</i>) for Otsu segmentation, <i>O</i>(<i>M</i>) for 1D routing), completing in {bp['wall_clock_ms']:.1f} ms per tile ({norm_tile_s:.2f} s normalized per 10<sup>6</sup> px) on consumer CPUs without GPU VRAM dependencies.",
         body_style
     ))
 
@@ -835,8 +872,8 @@ def build_pdf_with_reportlab():
         [Paragraph('Hardware Target', td_left), Paragraph('NVIDIA A100', td_style), Paragraph('RTX 4090', td_style), Paragraph('<b>Intel Core i5</b>', td_style)],
         [Paragraph('Required VRAM', td_left), Paragraph('16.2 GB', td_style), Paragraph('8.4 GB', td_style), Paragraph('<b>0 MB (Zero-GPU)</b>', td_style)],
         [Paragraph('Host System RAM', td_left), Paragraph('32 GB', td_style), Paragraph('16 GB', td_style), Paragraph('<b>< 200 MB</b>', td_style)],
-        [Paragraph('Tile Latency (10⁶ px)', td_left), Paragraph('4.82 s', td_style), Paragraph('1.64 s', td_style), Paragraph('<b>0.34 s</b>', td_style)],
-        [Paragraph('Shadow Hallucination', td_left), Paragraph('> 18%', td_style), Paragraph('9%', td_style), Paragraph('<b>0.0% (Purged)</b>', td_style)],
+        [Paragraph('Tile Latency (10⁶ px)', td_left), Paragraph('4.82 s', td_style), Paragraph('1.64 s', td_style), Paragraph(f"<b>{norm_tile_s:.2f} s ({bp['wall_clock_ms']:.1f} ms)</b>", td_style)],
+        [Paragraph('Shadow Hallucination', td_left), Paragraph('> 18%', td_style), Paragraph('9%', td_style), Paragraph(f"<b>{bp['shadow_commission_error_pct']:.2f}% (Purged)</b>", td_style)],
         [Paragraph('Deterministic Audit', td_left), Paragraph('No (Stochastic)', td_style), Paragraph('No (Weights)', td_style), Paragraph('<b>Yes (Analytical)</b>', td_style)]
     ]
     t4 = Table(data_t4, colWidths=[78, 56, 56, 62])
@@ -859,9 +896,9 @@ def build_pdf_with_reportlab():
         "This study presented a fully autonomous, zero-GPU deterministic remote sensing and hydroinformatics framework for "
         "glacial lake outburst flood hazards in high-relief alpine environments. By exploiting the microwave physics of Sentinel-1 C-band SAR "
         "backscatter, calm water specular reflection is reliably extracted under persistent cloud cover, while Copernicus GLO-30 DEM slope gating "
-        f"systematically eliminates radar shadow false positives ({b['proposed_pipeline']['shadow_commission_error_pct']:.2f}% shadow commission vs. {b['baseline_1_global_otsu']['shadow_commission_error_pct']:.2f}% for Global Otsu). Standardizing volume scaling in SI units resolves orders-of-magnitude volume distortion "
-        f"({mc_fav['volume_median_mcm']:.2f} MCM vs. historic 38.5 MCM anomalies), and continuous 1D Diffusive Wave routing guarantees physical monotonic flood wave attenuation and "
-        "appropriate supercritical/subcritical Froude regimes.",
+        f"systematically eliminates radar shadow false positives ({bp['shadow_commission_error_pct']:.2f}% shadow commission vs. {b1['shadow_commission_error_pct']:.2f}% for Global Otsu at Faverges; {bgp['shadow_commission_error_pct']:.2f}% vs. {bg1['shadow_commission_error_pct']:.2f}% at Gornersee). Standardizing volume scaling in SI units resolves orders-of-magnitude volume distortion "
+        f"({mc_fav['volume_median_mcm']:.2f} MCM matching field bathymetry ~2.0 MCM), and continuous 1D Diffusive Wave routing guarantees physical monotonic flood wave attenuation and "
+        f"appropriate supercritical/subcritical Froude regimes (NSE = {foen['nse']:.4f} at FOEN Station 2269).",
         body_style
     ))
 

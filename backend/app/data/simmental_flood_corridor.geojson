@@ -3,9 +3,9 @@
   "basin": "Simmental Valley Basin - Bernese Alps, Switzerland",
   "metadata": {
     "source_lake": "Lake Faverges (Lac des Faverges) - Plaine Morte Glacier",
-    "breach_elevation_m": 2750,
+    "breach_elevation_m": 2674.0,
     "total_corridor_length_km": 35.0,
-    "simulation_model": "D8 Kinematic Flow + Manning Hydrodynamic Breach Routing",
+    "simulation_model": "D8 Topographic Routing + 1D Diffusive Wave (Manning)",
     "manning_roughness_n": 0.045
   },
   "features": [
@@ -22,13 +22,34 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [7.495, 46.378],
-            [7.502, 46.384],
-            [7.509, 46.386],
-            [7.512, 46.382],
-            [7.508, 46.376],
-            [7.500, 46.375],
-            [7.495, 46.378]
+            [
+              7.495,
+              46.378
+            ],
+            [
+              7.502,
+              46.384
+            ],
+            [
+              7.509,
+              46.386
+            ],
+            [
+              7.512,
+              46.382
+            ],
+            [
+              7.508,
+              46.376
+            ],
+            [
+              7.5,
+              46.375
+            ],
+            [
+              7.495,
+              46.378
+            ]
           ]
         ]
       }
@@ -39,21 +60,45 @@
       "properties": {
         "type": "lake_polygon",
         "year": 2018,
-        "area_sqkm": 1.42,
+        "area_sqkm": 1.64,
         "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [7.488, 46.375],
-            [7.496, 46.386],
-            [7.508, 46.390],
-            [7.518, 46.387],
-            [7.516, 46.377],
-            [7.506, 46.372],
-            [7.494, 46.371],
-            [7.488, 46.375]
+            [
+              7.488,
+              46.375
+            ],
+            [
+              7.496,
+              46.386
+            ],
+            [
+              7.508,
+              46.39
+            ],
+            [
+              7.518,
+              46.387
+            ],
+            [
+              7.516,
+              46.377
+            ],
+            [
+              7.506,
+              46.372
+            ],
+            [
+              7.494,
+              46.371
+            ],
+            [
+              7.488,
+              46.375
+            ]
           ]
         ]
       }
@@ -71,12 +116,30 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [7.499, 46.379],
-            [7.503, 46.383],
-            [7.507, 46.382],
-            [7.506, 46.378],
-            [7.501, 46.377],
-            [7.499, 46.379]
+            [
+              7.499,
+              46.379
+            ],
+            [
+              7.503,
+              46.383
+            ],
+            [
+              7.507,
+              46.382
+            ],
+            [
+              7.506,
+              46.378
+            ],
+            [
+              7.501,
+              46.377
+            ],
+            [
+              7.499,
+              46.379
+            ]
           ]
         ]
       }
@@ -87,21 +150,45 @@
       "properties": {
         "type": "lake_polygon",
         "year": 2026,
-        "area_sqkm": 1.42,
+        "area_sqkm": 2.11,
         "label": "2026 Current Monitored Extent"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [7.489, 46.375],
-            [7.497, 46.386],
-            [7.507, 46.389],
-            [7.517, 46.386],
-            [7.515, 46.377],
-            [7.505, 46.372],
-            [7.494, 46.372],
-            [7.489, 46.375]
+            [
+              7.489,
+              46.375
+            ],
+            [
+              7.497,
+              46.386
+            ],
+            [
+              7.507,
+              46.389
+            ],
+            [
+              7.517,
+              46.386
+            ],
+            [
+              7.515,
+              46.377
+            ],
+            [
+              7.505,
+              46.372
+            ],
+            [
+              7.494,
+              46.372
+            ],
+            [
+              7.489,
+              46.375
+            ]
           ]
         ]
       }
@@ -111,15 +198,18 @@
       "id": "glacier-outflow-notch",
       "properties": {
         "type": "breach_point",
-        "name": "Plaine Morte Glacier Notch / Trüebbach Intake",
-        "elevation_m": 2750,
+        "name": "Plaine Morte Glacier Notch / Tr\u00fcebbach Intake",
+        "elevation_m": 2674.0,
         "breach_width_m": 42,
         "breach_depth_m": 18,
-        "peak_discharge_m3s": 3850
+        "peak_discharge_m3s": 93.7
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [7.508, 46.386]
+        "coordinates": [
+          7.508,
+          46.386
+        ]
       }
     },
     {
@@ -127,25 +217,64 @@
       "id": "simmental-flood-path",
       "properties": {
         "type": "flowline",
-        "name": "Trüebbach Gorge to Simme River Flood Wave Path",
+        "name": "Tr\u00fcebbach Gorge to Simme River Flood Wave Path",
         "avg_gradient_pct": 5.3
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [7.508, 46.386],
-          [7.512, 46.395],
-          [7.514, 46.402],
-          [7.502, 46.418],
-          [7.484, 46.431],
-          [7.464, 46.442],
-          [7.451, 46.450],
-          [7.442, 46.458],
-          [7.435, 46.475],
-          [7.424, 46.495],
-          [7.412, 46.512],
-          [7.398, 46.535],
-          [7.382, 46.554]
+          [
+            7.508,
+            46.386
+          ],
+          [
+            7.512,
+            46.395
+          ],
+          [
+            7.514,
+            46.402
+          ],
+          [
+            7.502,
+            46.418
+          ],
+          [
+            7.484,
+            46.431
+          ],
+          [
+            7.464,
+            46.442
+          ],
+          [
+            7.451,
+            46.45
+          ],
+          [
+            7.442,
+            46.458
+          ],
+          [
+            7.435,
+            46.475
+          ],
+          [
+            7.424,
+            46.495
+          ],
+          [
+            7.412,
+            46.512
+          ],
+          [
+            7.398,
+            46.535
+          ],
+          [
+            7.382,
+            46.554
+          ]
         ]
       }
     },
@@ -155,17 +284,22 @@
       "properties": {
         "type": "impact_checkpoint",
         "station_id": "stn-2",
-        "name": "Trüebbach Gorge Outflow Choke",
+        "name": "Tr\u00fcebbach Gorge Outflow Choke",
         "chainage_km": 3.8,
-        "elevation_m": 2180,
-        "arrival_time_min": 11.0,
-        "peak_depth_m": 14.2,
-        "velocity_ms": 13.8,
-        "threat_level": "Severe"
+        "elevation_m": 2104.0,
+        "arrival_time_min": 5.4,
+        "peak_depth_m": 0.82,
+        "velocity_ms": 6.35,
+        "threat_level": "Severe",
+        "peak_discharge_m3s": 93.5,
+        "froude_number": 2.24
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [7.514, 46.402]
+        "coordinates": [
+          7.514,
+          46.402
+        ]
       }
     },
     {
@@ -176,15 +310,20 @@
         "station_id": "stn-3",
         "name": "Lenk im Simmental Outskirts & Campsite",
         "chainage_km": 9.2,
-        "elevation_m": 1120,
-        "arrival_time_min": 26.0,
-        "peak_depth_m": 6.8,
-        "velocity_ms": 9.4,
-        "threat_level": "High"
+        "elevation_m": 1220.0,
+        "arrival_time_min": 15.8,
+        "peak_depth_m": 0.72,
+        "velocity_ms": 3.57,
+        "threat_level": "High",
+        "peak_discharge_m3s": 92.8,
+        "froude_number": 1.34
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [7.464, 46.442]
+        "coordinates": [
+          7.464,
+          46.442
+        ]
       }
     },
     {
@@ -193,17 +332,22 @@
       "properties": {
         "type": "impact_checkpoint",
         "station_id": "stn-4",
-        "name": "Lenk Town Center & Simmenfälle Bridge",
+        "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
         "chainage_km": 14.5,
-        "elevation_m": 1068,
-        "arrival_time_min": 42.0,
-        "peak_depth_m": 4.1,
-        "velocity_ms": 6.8,
-        "threat_level": "Moderate"
+        "elevation_m": 1068.0,
+        "arrival_time_min": 31.2,
+        "peak_depth_m": 0.87,
+        "velocity_ms": 2.12,
+        "threat_level": "Moderate",
+        "peak_discharge_m3s": 88.0,
+        "froude_number": 0.73
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [7.442, 46.458]
+        "coordinates": [
+          7.442,
+          46.458
+        ]
       }
     },
     {
@@ -214,15 +358,20 @@
         "station_id": "stn-5",
         "name": "St. Stephan Valley Basin",
         "chainage_km": 24.1,
-        "elevation_m": 880,
-        "arrival_time_min": 71.0,
-        "peak_depth_m": 2.8,
-        "velocity_ms": 4.9,
-        "threat_level": "Elevated"
+        "elevation_m": 930.0,
+        "arrival_time_min": 72.0,
+        "peak_depth_m": 0.65,
+        "velocity_ms": 1.48,
+        "threat_level": "Elevated",
+        "peak_discharge_m3s": 67.8,
+        "froude_number": 0.58
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [7.412, 46.512]
+        "coordinates": [
+          7.412,
+          46.512
+        ]
       }
     }
   ]

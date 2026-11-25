@@ -129,13 +129,20 @@ export interface SARAnalysisResponse {
   };
   validation_metrics: {
     sar_optical_iou: number;
-    cloud_obscuration_pct: number;
+    sorensen_dice?: number;
+    precision?: number;
+    recall?: number;
+    commission_error_pct?: number;
+    shadow_commission_error_pct?: number;
+    extracted_area_sqkm?: number;
+    ground_truth_area_sqkm?: number;
+    cloud_obscuration_pct?: number;
     confidence_score: number;
     classification_verdict: string;
   };
   distribution_analysis: {
     histogram: Array<{ db: number; count: number }>;
-    variance_curve: Array<{ db: number; variance: number }>;
+    variance_curve?: Array<{ db: number; variance: number }>;
     mean_water_class: number;
     mean_land_class: number;
     optimal_threshold_db: number;

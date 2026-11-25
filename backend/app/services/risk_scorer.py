@@ -5,7 +5,7 @@ R_GLOF = w1*(dA/dt) + w2*(alpha_dam) + w3*(1/D_settlement) + w4*(V_lake)
 with zero hardcoded static benchmarks.
 Includes:
 - Monte Carlo uncertainty quantification (N = 10,000) propagating pixel quantization & volume-area scaling errors.
-- Variance-based Sobol sensitivity analysis (Saltelli estimator, N = 10,000) computing first-order (S_i) and total-effect (S_Ti) indices.
+- Variance-based Sobol sensitivity analysis (Saltelli estimator, N = 16,384) computing first-order (S_i) and total-effect (S_Ti) indices.
 """
 
 from typing import Dict, Any, List, Optional, Tuple
@@ -51,8 +51,8 @@ class RiskScorer:
         proximity_factor = (1.0 / dist) * 1000.0
         norm_proximity = min(100.0, max(5.0, proximity_factor))
 
-        # 4. Volume normalization (0 MCM -> 0, 3.0 MCM -> 100)
-        # Scaled to maximum Alpine breach volume (~2.5 - 3.0 MCM, e.g. Plaine Morte July 2018 drained ~2.0 MCM)
+        # 4. Volume normalization (0 MCM -> 0, 2.5 MCM -> 100)
+        # Scaled to Alpine breach volume (2.5 MCM saturation; Plaine Morte July 2018 impounded 2.05 MCM)
         norm_volume = min(100.0, max(0.0, (estimated_volume_mcm / 2.5) * 100.0))
 
         # Composite Hazard Score
@@ -94,8 +94,9 @@ class RiskScorer:
         # Optional Monte Carlo uncertainty quantification
         mc_result = None
         if run_mc:
-            area = lake_area_sqkm or (estimated_volume_mcm / 27.0) ** 0.8
-            perim = lake_perimeter_km or (4.0 * np.sqrt(max(0.1, area)))
+            # Inverse SI Cook & Quincey (2015): V_m3 = 0.035 * A_m2^1.25 => A_km2 = ((V_MCM * 1e6) / 0.035)^0.8 / 1e6
+            area = lake_area_sqkm or (((max(0.01, estimated_volume_mcm) * 1e6) / 0.035) ** 0.8) / 1e6
+            perim = lake_perimeter_km or (4.5 * np.sqrt(max(0.1, area)))
             mc_result = self.run_monte_carlo_uncertainty(area, perim, n_iter=10000)
 
         return {

@@ -95,13 +95,26 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
     ];
   }, [lake]);
 
-  // SAR backscatter distribution histogram data
+  // SAR backscatter distribution histogram data & dynamic metrics
   const histData = useMemo(() => {
     if (sarAnalysis?.distribution_analysis?.histogram) {
       return sarAnalysis.distribution_analysis.histogram.filter((_, idx) => idx % 2 === 0);
     }
     return [];
   }, [sarAnalysis]);
+
+  const otsuThresh = sarAnalysis?.sar_metadata.otsu_calculated_threshold_db ?? -17.46;
+  const meanWaterDb = sarAnalysis?.distribution_analysis.mean_water_class ?? -20.95;
+  const meanLandDb = sarAnalysis?.distribution_analysis.mean_land_class ?? -14.68;
+  const valIoU = sarAnalysis?.validation_metrics.sar_optical_iou ?? 0.4577;
+  const valPrecPct = ((sarAnalysis?.validation_metrics.precision ?? 0.9671) * 100).toFixed(2);
+  const valShadowPct = (sarAnalysis?.validation_metrics.shadow_commission_error_pct ?? 0.0).toFixed(2);
+  const closestOtsuBin = useMemo(() => {
+    if (histData.length === 0) return otsuThresh;
+    return histData.reduce((best, item) =>
+      Math.abs(item.db - otsuThresh) < Math.abs(best.db - otsuThresh) ? item : best
+    ).db;
+  }, [histData, otsuThresh]);
 
   return (
     <div className="space-y-6">
@@ -196,8 +209,8 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#F0ECE1" />
               <XAxis dataKey="year" stroke="#9E988F" tick={{ fill: '#6B665E', fontSize: 11, fontFamily: 'monospace' }} />
-              <YAxis yAxisId="left" stroke="#D96B43" tick={{ fill: '#D96B43', fontSize: 11, fontFamily: 'monospace' }} domain={[0, 2.0]} label={{ value: 'Area (km²)', angle: -90, position: 'insideLeft', fill: '#D96B43', fontSize: 10 }} />
-              <YAxis yAxisId="right" orientation="right" stroke="#2563EB" tick={{ fill: '#2563EB', fontSize: 11, fontFamily: 'monospace' }} domain={[0, 60]} label={{ value: 'Volume (MCM)', angle: 90, position: 'insideRight', fill: '#2563EB', fontSize: 10 }} />
+              <YAxis yAxisId="left" stroke="#D96B43" tick={{ fill: '#D96B43', fontSize: 11, fontFamily: 'monospace' }} domain={[0, 'auto']} label={{ value: 'Area (km²)', angle: -90, position: 'insideLeft', fill: '#D96B43', fontSize: 10 }} />
+              <YAxis yAxisId="right" orientation="right" stroke="#2563EB" tick={{ fill: '#2563EB', fontSize: 11, fontFamily: 'monospace' }} domain={[0, 'auto']} label={{ value: 'Volume (MCM)', angle: 90, position: 'insideRight', fill: '#2563EB', fontSize: 10 }} />
               <Tooltip 
                 contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E5E0D8', borderRadius: '10px', fontSize: '12px', fontFamily: 'monospace', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}
                 formatter={(value: any, name: any) => [value, name === 'surface_area' ? 'Surface Area (km²)' : 'Volume (MCM)']}
@@ -270,11 +283,11 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
                 <span>Deterministic Otsu Radar Thresholding</span>
               </h3>
               <p className="text-xs text-[#6B665E] font-mono mt-0.5">
-                Sentinel-1 Backscatter showing calm specular water &lt; -17.8 dB
+                Sentinel-1 Backscatter showing calm specular water &le; {otsuThresh.toFixed(2)} dB
               </p>
             </div>
             <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#D1FAE5] text-[#059669] border border-[#A7F3D0] font-medium">
-              IoU: 0.941
+              Prec: {valPrecPct}% | IoU: {valIoU.toFixed(4)}
             </span>
           </div>
 
@@ -288,7 +301,7 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
                   contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E5E0D8', borderRadius: '8px', fontSize: '11px', fontFamily: 'monospace', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}
                   formatter={(val: any) => [val, 'Pixel Frequency']}
                 />
-                <ReferenceLine x={-18.4} stroke="#DC2626" strokeWidth={2} label={{ value: 'OTSU T* = -18.4 dB', fill: '#DC2626', fontSize: 10, position: 'top' }} />
+                <ReferenceLine x={closestOtsuBin} stroke="#DC2626" strokeWidth={2} label={{ value: `OTSU T* = ${otsuThresh.toFixed(2)} dB`, fill: '#DC2626', fontSize: 10, position: 'top' }} />
                 <Bar dataKey="count" fill="#D96B43" opacity={0.85} radius={[2, 2, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -297,12 +310,12 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
           <div className="grid grid-cols-2 gap-2.5 mt-2 pt-3 border-t border-[#E5E0D8] text-xs font-mono">
             <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E5E0D8]">
               <span className="text-[#2563EB] font-medium">Calm Water Signature</span>
-              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: -22.6 dB (&lt; -17.8 dB)</div>
+              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: {meanWaterDb.toFixed(2)} dB (&le; {otsuThresh.toFixed(2)} dB)</div>
               <div className="text-[10px] text-[#6B665E]">Specular microwave reflection</div>
             </div>
             <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E5E0D8]">
               <span className="text-[#6B665E] font-medium">Crystalline Ice / Moraine</span>
-              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: -9.3 dB (&gt; -9.5 dB)</div>
+              <div className="text-[#2D2A26] mt-0.5 font-bold">Mean: {meanLandDb.toFixed(2)} dB (&gt; {otsuThresh.toFixed(2)} dB)</div>
               <div className="text-[10px] text-[#6B665E]">Rough diffuse volume scattering</div>
             </div>
           </div>
@@ -320,14 +333,14 @@ export const HydrologicalAnalytics: React.FC<HydrologicalAnalyticsProps> = ({
           <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
             <div className="text-[#D96B43] font-bold text-sm mb-1">1. SAR Radar Thresholding</div>
             <p className="text-[#6B665E] text-[11px] leading-relaxed">
-              Sentinel-1 dual-polarization (VV/VH) microwaves penetrate cloud decks and precipitation. Deterministic Otsu thresholding maximizes variance between specular water (&lt; -17.8 dB) and high-roughness glacier ice and moraines (&gt; -9.5 dB).
+              Sentinel-1 dual-polarization (VV/VH) microwaves penetrate cloud decks with 7×7 Enhanced Lee filtering (ENL 4.4) and RSLM + 6° slope gating. Deterministic Otsu thresholding separates specular water (T* = {otsuThresh.toFixed(2)} dB) from rough glacier ice and moraines.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
             <div className="text-[#2563EB] font-bold text-sm mb-1">2. Optical MNDWI Validation</div>
             <p className="text-[#6B665E] text-[11px] leading-relaxed">
-              Modified Normalized Difference Water Index utilizes Sentinel-2 Green (B3, 560nm) and SWIR-1 (B11, 1610nm). High green reflectance and total SWIR absorption provides an independent 94.1% IoU cross-check during cloudless passes.
+              Modified Normalized Difference Water Index utilizes Sentinel-2 Green (B3, 560nm) and SWIR-1 (B11, 1610nm) at MNDWI &gt; +0.14. Cross-validation yields {valPrecPct}% precision and {valShadowPct}% shadow commission (IoU {valIoU.toFixed(4)}) during cloudless passes.
             </p>
           </div>
 

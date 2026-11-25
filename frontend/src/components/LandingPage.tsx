@@ -10,11 +10,17 @@ import {
   Cpu
 } from 'lucide-react';
 
+import type { SARAnalysisResponse } from '../types';
+
 interface LandingPageProps {
   onNavigate: (page: string) => void;
+  sarAnalysis?: SARAnalysisResponse | null;
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, sarAnalysis }) => {
+  const thresholdDb = sarAnalysis?.sar_metadata.otsu_calculated_threshold_db ?? -17.46;
+  const precisionPct = ((sarAnalysis?.validation_metrics.precision ?? 0.9671) * 100).toFixed(2);
+  const shadowCommPct = (sarAnalysis?.validation_metrics.shadow_commission_error_pct ?? 0.0).toFixed(2);
   return (
     <div className="space-y-12 py-4">
       {/* 1. Hero Section */}
@@ -131,11 +137,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 All-Weather SAR Radar Forensics
               </h3>
               <p className="text-xs text-[#6B665E] leading-relaxed">
-                Penetrates persistent Alpine cloud and snow decks using Sentinel-1 C-Band synthetic aperture radar (5.405 GHz). Deterministic Otsu thresholding extracts specular calm water where backscatter is &lt; -17.8 dB, cross-validated with optical Sentinel-2 MNDWI.
+                Penetrates persistent Alpine cloud and snow decks using Sentinel-1 C-Band synthetic aperture radar (5.405 GHz). Deterministic Otsu thresholding extracts specular calm water where backscatter is &le; {thresholdDb.toFixed(2)} dB, cross-validated with optical Sentinel-2 MNDWI (&gt; +0.14).
               </p>
             </div>
             <div className="pt-2 border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#D96B43] font-medium">
-              <span>94.1% IoU Agreement</span>
+              <span>{precisionPct}% Precision ({shadowCommPct}% Shadow)</span>
               <button 
                 onClick={() => onNavigate('analytics')}
                 className="hover:underline flex items-center gap-1 cursor-pointer"
@@ -179,7 +185,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 Downstream Manning Inundation
               </h3>
               <p className="text-xs text-[#6B665E] leading-relaxed">
-                Solves open-channel Manning flow equations <code>v = (1/n) · R^(2/3) · S^(1/2)</code> down the Trüebbach gorge. Accurately predicts flood wave crest velocities and arrival times at Trüebbach Choke (11m), Lenk Outskirts (26m), Lenk Town Center (42m), and St. Stephan (71m).
+                Solves 1D Diffusive Wave and open-channel Manning flow equations <code>v = (1/n) · R^(2/3) · S^(1/2)</code> down the Trüebbach gorge. Predicts flood wave crest velocities and arrival times at Trüebbach Choke (5.4m), Lenk Outskirts (15.8m), Lenk Town Center (31.2m), and St. Stephan (72.0m).
               </p>
             </div>
             <div className="pt-2 border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#DC2626] font-medium">

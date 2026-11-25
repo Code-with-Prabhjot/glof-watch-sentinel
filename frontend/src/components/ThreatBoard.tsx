@@ -153,7 +153,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
               </span>
             </div>
             <p className="text-[#6B665E] text-xs mt-1 leading-relaxed max-w-3xl">
-              Subglacial lake drainage released &gt;2.0 MCM flood wave down the Trüebbach Gorge in under 4 hours, flooding Lenk im Simmental (9.2 km downstream in 26 mins). Active Sentinel-1 SAR telemetry tracks glacier basin re-expansion and artificial relief trench efficiency.
+              Subglacial lake drainage released 2.05 MCM flood wave down the Trüebbach Gorge, reaching Lenk Outskirts (9.2 km) in 15.8 mins and Lenk Town Center (14.5 km, FOEN Station 2269) in 31.2 mins. Active Sentinel-1 SAR telemetry tracks glacier basin re-expansion and artificial relief trench efficiency.
             </p>
           </div>
         </div>
@@ -257,7 +257,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
                     </td>
 
                     <td className="py-3.5 px-3 text-right text-[#2563EB] font-semibold">
-                      {lake.estimated_volume_mcm.toFixed(1)}
+                      {lake.estimated_volume_mcm.toFixed(2)}
                     </td>
 
                     <td className="py-3.5 px-3 text-center">

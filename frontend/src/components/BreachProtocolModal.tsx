@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   AlertTriangle, 
   X, 
@@ -8,7 +8,8 @@ import {
   Send,
   Clock
 } from 'lucide-react';
-import type { LakeInfo } from '../types';
+import type { LakeInfo, FloodSimulationResponse } from '../types';
+import { fetchFloodSimulation } from '../services/api';
 
 interface BreachProtocolModalProps {
   isOpen: boolean;
@@ -22,12 +23,26 @@ export const BreachProtocolModal: React.FC<BreachProtocolModalProps> = ({
   lake
 }) => {
   const [radioBroadcastSent, setRadioBroadcastSent] = useState<boolean>(false);
+  const [simData, setSimData] = useState<FloodSimulationResponse | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let mounted = true;
+    fetchFloodSimulation(lake.id, lake.estimated_volume_mcm).then((res) => {
+      if (mounted && res) setSimData(res);
+    });
+    return () => { mounted = false; };
+  }, [isOpen, lake.id, lake.estimated_volume_mcm]);
 
   if (!isOpen) return null;
 
   const handleBroadcastDispatch = () => {
     setRadioBroadcastSent(true);
   };
+
+  const portalVel = simData?.profile_stations?.[0]?.velocity_ms ?? 7.41;
+  const portalQ = simData?.model_metadata.initial_peak_discharge_m3s ?? 93.7;
+  const topCheckpoints = (simData?.impact_checkpoints || []).slice(0, 3);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
@@ -58,38 +73,26 @@ export const BreachProtocolModal: React.FC<BreachProtocolModalProps> = ({
               </span>
             </div>
             <div className="text-[#6B665E] text-[11px] leading-relaxed">
-              Englacial/subglacial drainage failure confirmed by Sentinel-1 SAR radar telemetry. Estimated initial surge release: <strong className="text-[#2D2A26]">{lake.estimated_volume_mcm} MCM</strong> at peak velocity <strong className="text-[#2D2A26]">13.8 m/s</strong> into Trüebbach Gorge.
+              Englacial/subglacial drainage failure confirmed by Sentinel-1 SAR radar telemetry. Estimated surge release: <strong className="text-[#2D2A26]">{lake.estimated_volume_mcm.toFixed(2)} MCM</strong> (<strong className="text-[#2D2A26]">{portalQ.toFixed(1)} m³/s</strong> at <strong className="text-[#2D2A26]">{portalVel.toFixed(2)} m/s</strong>) into {lake.basin}.
             </div>
           </div>
 
           {/* Impact Countdown Windows */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#FECACA]">
-              <div className="flex items-center gap-1.5 text-[#DC2626] font-bold">
-                <Clock className="w-4 h-4" />
-                <span>Trüebbach Choke</span>
-              </div>
-              <div className="text-2xl font-bold text-[#2D2A26] mt-1 font-mono">11 MINS</div>
-              <div className="text-[10px] text-[#DC2626]">Peak depth: 14.2m</div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#FDE68A]">
-              <div className="flex items-center gap-1.5 text-[#D97706] font-bold">
-                <Clock className="w-4 h-4" />
-                <span>Lenk Campsite</span>
-              </div>
-              <div className="text-2xl font-bold text-[#2D2A26] mt-1 font-mono">26 MINS</div>
-              <div className="text-[10px] text-[#D97706]">Peak depth: 6.8m</div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#DBEAFE]">
-              <div className="flex items-center gap-1.5 text-[#2563EB] font-bold">
-                <Clock className="w-4 h-4" />
-                <span>Lenk Town Center</span>
-              </div>
-              <div className="text-2xl font-bold text-[#2D2A26] mt-1 font-mono">42 MINS</div>
-              <div className="text-[10px] text-[#2563EB]">Peak depth: 4.1m</div>
-            </div>
+            {topCheckpoints.map((cp, idx) => {
+              const cardBorder = idx === 0 ? 'border-[#FECACA]' : idx === 1 ? 'border-[#FDE68A]' : 'border-[#DBEAFE]';
+              const textColor = idx === 0 ? 'text-[#DC2626]' : idx === 1 ? 'text-[#D97706]' : 'text-[#2563EB]';
+              return (
+                <div key={cp.station_id} className={`p-3.5 rounded-xl bg-[#FAF8F5] border ${cardBorder}`}>
+                  <div className={`flex items-center gap-1.5 ${textColor} font-bold`}>
+                    <Clock className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{cp.name}</span>
+                  </div>
+                  <div className="text-2xl font-bold text-[#2D2A26] mt-1 font-mono">{cp.arrival_time_min.toFixed(1)} MINS</div>
+                  <div className={`text-[10px] ${textColor}`}>Peak depth: {cp.peak_depth_m.toFixed(2)}m • {cp.peak_discharge_m3s.toFixed(1)} m³/s</div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Emergency Broadcast Channels */}

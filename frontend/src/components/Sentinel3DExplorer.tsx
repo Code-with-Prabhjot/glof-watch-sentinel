@@ -63,22 +63,24 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
     const found = timeline.find(t => t.year === selectedYear);
     if (found) return found;
 
-    // Resilient fallback entry for active lake
+    // Resilient fallback entry for active lake (strict SI volume scaling)
     const isOpt = sensorMode === 'optical';
     const sName = isOpt ? 'Sentinel-2 MSI' : 'Sentinel-1A SAR';
+    const fallbackArea = lake.current_area_sqkm || 1.64;
+    const fallbackVol = Math.round(((0.035 * Math.pow(fallbackArea * 1e6, 1.25)) / 1e6) * 100) / 100;
     return {
       date: `${selectedYear}-08-01`,
       year: selectedYear,
       sensor: sName,
       sensor_utilized: sName,
-      surface_area_sqkm: selectedYear === 2018 ? lake.current_area_sqkm : selectedYear === 2019 ? 0.52 : lake.current_area_sqkm * 0.85,
-      volume_mcm: selectedYear === 2018 ? lake.estimated_volume_mcm : selectedYear === 2019 ? 14.2 : lake.estimated_volume_mcm * 0.8,
+      surface_area_sqkm: fallbackArea,
+      volume_mcm: fallbackVol,
       mndwi_score: 0.76,
-      sar_threshold_db: isOpt ? null : -18.2,
-      optical_threshold: isOpt ? '+0.15 MNDWI' : undefined,
-      threshold: isOpt ? '> +0.14' : '-18.2 dB',
-      perimeter_km: 5.2,
-      expansion_rate_annual_pct: selectedYear === 2018 ? lake.growth_rate_pct : selectedYear === 2019 ? -63.4 : 8.5,
+      sar_threshold_db: isOpt ? null : -17.46,
+      optical_threshold: isOpt ? '+0.14 MNDWI' : undefined,
+      threshold: isOpt ? '> +0.14' : '-17.46 dB',
+      perimeter_km: Math.round(4.5 * Math.sqrt(Math.max(0.1, fallbackArea)) * 100) / 100,
+      expansion_rate_annual_pct: selectedYear === 2018 ? lake.growth_rate_pct : 0.0,
       confidence_pct: 98.8,
       status: selectedYear === 2018 || selectedYear >= 2025 ? 'CRITICAL' : 'ELEVATED',
       notes: `Alpine cryospheric surveillance over ${lake.name}`
@@ -357,7 +359,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
     if (!lakeMeshRef.current || !haloMeshRef.current) return;
 
     // Normalize scaling dynamically to the active lake's max historical area
-    const maxLakeArea = lake?.current_area_sqkm || 1.42;
+    const maxLakeArea = lake?.current_area_sqkm || 1.64;
     const targetScale = Math.max(0.65, (currentEntry.surface_area_sqkm / maxLakeArea) * 1.15);
     targetScaleRef.current = targetScale;
 
@@ -395,7 +397,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
 
     if (sensorMode === 'sar') {
       // 1. Sentinel-1 SAR Radar:
-      // Deep navy/black water body (#0F172A) showing specular microwave absorption (< -17.8dB),
+      // Deep navy/black water body (#0F172A) showing specular microwave absorption (T* = -17.46 dB),
       // high-speckle rough glacier ice surface (#64748B), and bright bedrock reflection.
       terrainMat.vertexColors = false;
       terrainMat.color.setHex(0x64748B);
@@ -610,7 +612,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
               }`}
             >
               <Radio className="w-3.5 h-3.5" />
-              <span>Sentinel-1 SAR Radar (&lt; -17.8dB)</span>
+              <span>Sentinel-1 SAR Radar ({currentEntry.sar_threshold_db != null ? `${currentEntry.sar_threshold_db.toFixed(2)} dB` : 'C-Band'})</span>
             </button>
 
             <button
@@ -799,7 +801,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
             <div className="flex items-center justify-between text-[11px] font-mono text-[#6B665E]">
               <span>2018 Baseline</span>
               <span className={`font-semibold ${isCurrentCritical ? 'text-[#DC2626] font-bold' : 'text-[#D97706]'}`}>
-                {selectedYear}: {currentEntry.surface_area_sqkm.toFixed(2)} km² • {currentEntry.volume_mcm.toFixed(1)} MCM ({currentEntry.status?.toUpperCase()})
+                {selectedYear}: {currentEntry.surface_area_sqkm.toFixed(2)} km² • {currentEntry.volume_mcm.toFixed(2)} MCM ({currentEntry.status?.toUpperCase()})
               </span>
               <span>2026 Surveillance</span>
             </div>

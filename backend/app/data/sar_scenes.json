@@ -46,8 +46,8 @@
       "sar_otsu_threshold_db": -14.62,
       "extracted_area_sqkm": 0.626,
       "optical_pair_id": "S2B_MSIL2A_20180815T102019_R065_T32TMS_20201011T021525",
-      "fusion_agreement_iou": 0.204,
-      "sorensen_dice": 0.3389,
+      "fusion_agreement_iou": 0.2004,
+      "sorensen_dice": 0.3338,
       "speckle_filter": "Enhanced Lee 7x7",
       "terrain_masking": "RSLM + 6 deg Slope Gate"
     }

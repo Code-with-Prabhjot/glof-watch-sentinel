@@ -29,7 +29,7 @@ GLOF Watch / ALPS-SENTINEL/
 │   │   ├── services/
 │   │   │   ├── __init__.py
 │   │   │   ├── stac_service.py              # STAC API client with 100% offline pre-cached datasets (2018-2026)
-│   │   │   ├── sar_processor.py             # Deterministic Otsu radar thresholding (< -17.8 dB) & MNDWI cross-check
+│   │   │   ├── sar_processor.py             # Deterministic Otsu radar thresholding (T* = -17.46 dB) & MNDWI cross-check
 │   │   │   ├── dem_router.py                # D8 flow routing & Manning open-channel hydraulics: v = (1/n)*R^(2/3)*S^(1/2)
 │   │   │   └── risk_scorer.py               # Multi-factor hazard rating: R_GLOF = w1(dA/dt) + w2(α_dam) + w3(1/D) + w4(V)
 │   │   └── data/
@@ -75,13 +75,13 @@ Where:
 - $S$: Channel bed energy slope ($\Delta z / \Delta L$, $S = 0.12 - 0.18$ in the gorge descending to $0.015 - 0.008$ on the floodplain).
 
 ### 2. Multi-Sensor SAR Radar vs Optical MNDWI
-- **Sentinel-1 SAR C-band (5.405 GHz)**: Microwaves penetrate cloud decks and snowstorms. Calm water acts as a specular reflector ($\sigma_0 < -17.8\text{ dB}$, mean $-22.6\text{ dB}$), while rugged moraine and crystalline glacier ice cause diffuse backscatter ($\sigma_0 > -9.5\text{ dB}$, mean $-9.3\text{ dB}$).
+- **Sentinel-1 SAR C-band (5.405 GHz)**: Microwaves penetrate cloud decks and snowstorms. Calm water acts as a specular reflector ($\mu_0 = -20.95\text{ dB}$, $T^* = -17.46\text{ dB}$ at Lake Faverges), while rugged moraine and crystalline glacier ice cause diffuse backscatter ($\mu_1 = -14.68\text{ dB}$ on flat plateau; $\sigma_0 \ge -9.5\text{ dB}$ on steep moraine).
 - **Otsu Thresholding**: Maximizes between-class variance:
   $$\sigma_b^2(t) = \omega_0(t)\omega_1(t)[\mu_0(t) - \mu_1(t)]^2$$
-- **Copernicus DEM Slope Filter**: Pixels tilted $> 6.0^\circ$ are purged as steep cliff shadows, eliminating false alarms.
+- **Copernicus DEM Slope Filter**: RSLM + pixels tilted $> 6.0^\circ$ are purged as steep cliff shadows, reducing shadow commission to **0.00%** at Lake Faverges.
 - **Sentinel-2 MNDWI Validation**:
   $$\text{MNDWI} = \frac{\text{Green} - \text{SWIR}}{\text{Green} + \text{SWIR}} = \frac{B03 - B11}{B03 + B11}$$
-  Achieves **94.1% IoU agreement** with radar boundaries during cloud-free baseline windows.
+  Cross-validated at $\text{MNDWI} > +0.14$ with **96.71% water precision** ($\text{IoU} = 0.4577$, $\text{Dice} = 0.6280$) during cloudless baseline windows.
 
 ### 3. Composite Hazard Rating ($R_{\text{GLOF}}$)
 $$R_{\text{GLOF}} = w_1 \cdot \left(\frac{dA}{dt}\right) + w_2 \cdot (\alpha_{\text{dam}}) + w_3 \cdot \left(\frac{1}{D_{\text{settlement}}}\right) + w_4 \cdot (V_{\text{lake}})$$
@@ -121,14 +121,14 @@ npm run dev
 
 ---
 
-## 🛡️ Downstream Simmental River Impact Checkpoints
+## 🛡️ Downstream Simmental River Impact Checkpoints (V = 2.05 MCM)
 
 | Checkpoint | Valley Distance | Elevation | Wave Arrival | Peak Depth | Velocity | Threat Level |
 |---|---|---|---|---|---|---|
-| **Trüebbach Gorge Outflow Choke** | 3.8 km | 2,180 m | **11 mins** | 14.2 m | 13.8 m/s | **Severe** |
-| **Lenk im Simmental Outskirts & Campsite** | 9.2 km | 1,120 m | **26 mins** | 6.8 m | 9.4 m/s | **High** |
-| **Lenk Town Center & Simmenfälle Bridge** | 14.5 km | 1,068 m | **42 mins** | 4.1 m | 6.8 m/s | **Moderate** |
-| **St. Stephan Valley Basin** | 24.1 km | 880 m | **71 mins** | 2.8 m | 4.9 m/s | **Elevated** |
+| **Trüebbach Gorge Outflow Choke** | 3.8 km | 2,104 m | **5.4 mins** | 0.82 m | 6.35 m/s | **Severe** |
+| **Lenk im Simmental Outskirts & Campsite** | 9.2 km | 1,220 m | **15.8 mins** | 0.72 m | 3.57 m/s | **High** |
+| **Lenk Town Center & Simmenfälle Bridge** | 14.5 km | 1,068 m | **31.2 mins** | 0.87 m | 2.12 m/s | **Moderate** |
+| **St. Stephan Valley Basin** | 24.1 km | 930 m | **72.0 mins** | 0.65 m | 1.48 m/s | **Elevated** |
 
 ---
 
