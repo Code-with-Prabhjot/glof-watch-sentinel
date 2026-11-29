@@ -4,9 +4,9 @@ for IEEE Alps Glacial Lake Outburst Flood (GLOF) Paper.
 
 Computes:
 1. Real Dual-Pol SAR Otsu segmentation, multi-temporal area series, and S2 cross-validation.
-2. 3 Quantitative Baselines (Global Otsu, Split-Based Local Otsu, Random Forest B1).
-3. 6-Stage Ablation Study (Raw Otsu vs +Lee vs +Dual-Pol vs +RSLM vs 15° vs 6° slope gates).
-4. Real Copernicus GLO-30 DEM 1D Diffusive Wave routing across Simmental and Mattertal corridors.
+7. 3 Quantitative Baselines (Global Otsu, Split-Based Local Otsu, Random Forest B1).
+8. 7-Stage Ablation Study (Raw Otsu vs +Lee vs +Dual-Pol vs +RSLM vs 15° vs 6° Core vs +Hysteresis +1.5 dB & Mask Closing).
+9. Real Copernicus GLO-30 DEM 1D Diffusive Wave routing across Simmental and Mattertal corridors.
 5. Monte Carlo (N=10,000) Volume Uncertainty Quantification.
 6. Variance-based Sobol Global Sensitivity Analysis (N=10,000).
 7. Reconciles all JSON registries (enforcing ESA mission validity, S1B strictly forbidden >2021).
@@ -219,14 +219,14 @@ def run_experiments():
     b03_fav, b11_fav, s2_meta_fav = stac_service.load_s2_rasters("lake-faverges", "2018_predrainage")
     dem_fav_lake, _ = stac_service.load_dem_raster("lake-faverges", corridor=False)
 
-    vv_fav, vh_fav, b03_fav, b11_fav, dem_fav_lake = sar_processor.align_shapes(
+    vv_fav, vh_fav, b03_fav, b11_fav, dem_fav_pre = sar_processor.align_shapes(
         [vv_fav, vh_fav, b03_fav, b11_fav, dem_fav_lake]
     )
 
     vv_fav_db = sar_processor.calibrate_to_sigma0_db(vv_fav, "VV")
     vh_fav_db = sar_processor.calibrate_to_sigma0_db(vh_fav, "VH")
 
-    rslm_eval = sar_processor.compute_rslm(dem_fav_lake, orbit_state="descending", slope_gate_deg=6.0)
+    rslm_eval = sar_processor.compute_rslm(dem_fav_pre, orbit_state="descending", slope_gate_deg=6.0)
     mndwi_eval, opt_gt_fav = sar_processor.compute_optical_mndwi(b03_fav, b11_fav, slope_deg=rslm_eval["slope_deg"])
 
     # Proposed Method
@@ -241,7 +241,7 @@ def run_experiments():
     prop_metrics = sar_processor.compute_validation_metrics(prop_mask, opt_gt_fav, shadow_mask=terrain_excl_fav)
     prop_metrics["wall_clock_ms"] = round(dt_prop * 1000.0, 2)
     prop_metrics["threshold_db"] = round(prop_t, 2)
-    prop_metrics["method_name"] = "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
+    prop_metrics["method_name"] = "Proposed Pipeline (Enhanced Lee + RSLM + Hysteresis Dual-Pol Otsu)"
 
     # Export real Figure 1 histogram, Otsu variance curve, and DEM slope distribution
     slope_flat = rslm_eval["slope_deg"].flatten()
@@ -268,7 +268,7 @@ def run_experiments():
 
     # Baselines
     baseline_results = sar_processor.run_baselines(
-        vv_fav_db, vh_fav_db, dem_fav_lake, rslm_eval["slope_deg"], opt_gt_fav,
+        vv_fav_db, vh_fav_db, dem_fav_pre, rslm_eval["slope_deg"], opt_gt_fav,
         terrain_exclusion_mask=terrain_excl_fav
     )
     baseline_results["proposed_pipeline"] = prop_metrics
@@ -314,7 +314,7 @@ def run_experiments():
     gor_metrics = sar_processor.compute_validation_metrics(mask_g, gt_g, shadow_mask=terrain_excl_gor)
     gor_metrics["threshold_db"] = round(float(t_g), 2)
     gor_metrics["wall_clock_ms"] = round(dt_gor * 1000.0, 2)
-    gor_metrics["method_name"] = "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
+    gor_metrics["method_name"] = "Proposed Pipeline (Enhanced Lee + RSLM + Hysteresis Dual-Pol Otsu)"
 
     gor_baselines = sar_processor.run_baselines(
         vv_g_db, vh_g_db, dem_g, rslm_g["slope_deg"], gt_g,
@@ -326,7 +326,7 @@ def run_experiments():
 
     # Ablation Study
     ablation_records = sar_processor.run_ablation_study(
-        vv_fav, vh_fav, dem_fav_lake, opt_gt_fav, orbit_state="descending"
+        vv_fav, vh_fav, dem_fav_pre, opt_gt_fav, orbit_state="descending"
     )
     results["ablation_study"] = ablation_records
     print("\nAblation Study Results:")
@@ -343,18 +343,24 @@ def run_experiments():
     gor_perim_ref = round(4.2 * np.sqrt(max(0.1, gor_area_ref)), 2)
 
     # ------------------------------------------------------------------
-    # 4. 1D DIFFUSIVE WAVE FLOOD HYDRODYNAMICS SIMULATION & FOEN 2269 VALIDATION
+    # 4. 1D DIFFUSIVE WAVE FLOOD HYDRODYNAMICS SIMULATION & FOEN 2219 VALIDATION
     # ------------------------------------------------------------------
-    print("\n--- 4. Running 1D Diffusive Wave Inundation Simulations & FOEN 2269 Validation ---")
+    print("\n--- 4. Running 1D Diffusive Wave Inundation Simulations & FOEN 2219 Validation ---")
     sim_faverges = dem_router.run_breach_simulation("lake-faverges", breach_volume_mcm=fav_v_mcm, manning_n=0.045)
     sim_gornersee = dem_router.run_breach_simulation("gornersee", breach_volume_mcm=gor_v_mcm, manning_n=0.045)
-    foen_validation = dem_router.run_foen_2269_event_validation(breach_volume_mcm=fav_v_mcm, manning_n=0.045)
+    foen_validation = dem_router.run_foen_2219_event_validation(breach_volume_mcm=fav_v_mcm, manning_n=0.045)
     manning_sweep = dem_router.run_manning_sensitivity_sweep("lake-faverges", breach_volume_mcm=fav_v_mcm, roughness_values=[0.035, 0.045, 0.060])
+    manning_kge_sweep = dem_router.run_foen_2219_roughness_kge_sweep(breach_volume_mcm=fav_v_mcm, roughness_values=[0.035, 0.045, 0.060])
+    grid_convergence = dem_router.run_grid_convergence_verification("lake-faverges", breach_volume_mcm=fav_v_mcm, manning_n=0.045)
+    huss_crosscheck = dem_router.compute_huss2007_crosscheck(gornersee_volume_mcm=gor_v_mcm)
 
     results["diffusive_wave_faverges"] = sim_faverges
     results["diffusive_wave_gornersee"] = sim_gornersee
-    results["foen_2269_validation"] = foen_validation
+    results["foen_2219_validation"] = foen_validation
     results["manning_sensitivity_faverges"] = manning_sweep
+    results["manning_kge_sweep_foen2219"] = manning_kge_sweep
+    results["grid_convergence_faverges"] = grid_convergence
+    results["huss2007_gornersee_crosscheck"] = huss_crosscheck
 
     print(f"Lake Faverges Simmental Routing (V = {fav_v_mcm} MCM, Q_inflow = {sim_faverges['model_metadata']['initial_peak_discharge_m3s']} m³/s):")
     for s in sim_faverges["profile_stations"]:
@@ -362,10 +368,12 @@ def run_experiments():
     print(f"Gornersee Mattertal Routing (V = {gor_v_mcm} MCM, Q_inflow = {sim_gornersee['model_metadata']['initial_peak_discharge_m3s']} m³/s):")
     for s in sim_gornersee["profile_stations"]:
         print(f"  {s['name']:36s} | {s['chainage_km']:4.1f} km | t_arr = {s['arrival_time_min']:5.1f} min | Qp = {s['peak_discharge_m3s']:5.1f} m³/s | hp = {s['peak_depth_m']:4.2f} m | vp = {s['velocity_ms']:4.2f} m/s | Fr = {s['froude_number']:.2f}")
-    print(f"FOEN 2269 Event Validation (Reconstructed Benchmark Hydrograph): NSE = {foen_validation['nse']:.4f}, RMSE = {foen_validation['rmse_m3s']:.3f} m³/s, Peak Err = {foen_validation['peak_discharge_error_pct']:.2f}%, dt_arr = {foen_validation['arrival_time_error_min']:.1f} min")
+    print(f"FOEN 2219 Event Validation (Reconstructed Benchmark Hydrograph): NSE = {foen_validation['nse']:.4f}, KGE = {foen_validation['kge']:.4f} (r={foen_validation['kge_r']:.4f}, alpha={foen_validation['kge_alpha']:.4f}, beta={foen_validation['kge_beta']:.4f}), RMSE = {foen_validation['rmse_m3s']:.3f} m³/s, Peak Err = {foen_validation['peak_discharge_error_pct']:.2f}%, dt_arr = {foen_validation['arrival_time_error_min']:.1f} min")
+    print(f"Grid Convergence (dx=50/100/200m): Lenk drift (100 vs 50m) = {grid_convergence['discretization_drift_pct']['lenk_100m_vs_50m_pct']:.2f}%, Zweisimmen drift = {grid_convergence['discretization_drift_pct']['zweisimmen_100m_vs_50m_pct']:.2f}%, Mass err (100m) = {grid_convergence['discretizations']['dx_100m']['mass_conservation_error_pct']:.4f}%")
+    print(f"Gornersee Huss (2007) Cross-Check: Huss Q_max = {huss_crosscheck['huss2007_q_max_m3s']:.2f} m³/s vs Nye-Clarke = {huss_crosscheck['nye_clarke_q_peak_m3s']:.2f} m³/s")
     print("Manning Roughness Sensitivity Sweep (Lake Faverges):")
     for c in manning_sweep["cases"]:
-        lk = c["foen_2269_lenk_14_5km"]
+        lk = c["foen_2219_lenk_14_5km"]
         zw = c["zweisimmen_35_0km"]
         print(f"  n = {c['manning_n']:.3f} | Lenk (14.5 km): Qp={lk['peak_discharge_m3s']:.1f} m³/s, hp={lk['peak_depth_m']:.2f} m, t_arr={lk['arrival_time_min']:.1f} min | Zweisimmen (35.0 km): Qp={zw['peak_discharge_m3s']:.1f} m³/s, hp={zw['peak_depth_m']:.2f} m, t_arr={zw['arrival_time_min']:.1f} min")
 
@@ -416,7 +424,7 @@ def run_experiments():
                 "fusion_agreement_iou": prop_metrics["iou_jaccard"],
                 "sorensen_dice": prop_metrics["dice_coefficient"],
                 "speckle_filter": "Enhanced Lee 7x7",
-                "terrain_masking": "RSLM + 6 deg Slope Gate"
+                "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
             },
             {
                 "scene_id": "S1B_IW_GRDH_1SDV_20180728T172234_20180728T172259_012014_0161E3",
@@ -433,7 +441,7 @@ def run_experiments():
                 "fusion_agreement_iou": fav_post_metrics["iou_jaccard"],
                 "sorensen_dice": fav_post_metrics["dice_coefficient"],
                 "speckle_filter": "Enhanced Lee 7x7",
-                "terrain_masking": "RSLM + 6 deg Slope Gate"
+                "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
             },
             {
                 "scene_id": "S1A_IW_GRDH_1SDV_20180815T172322_20180815T172347_023260_028751",
@@ -450,7 +458,7 @@ def run_experiments():
                 "fusion_agreement_iou": gor_metrics["iou_jaccard"],
                 "sorensen_dice": gor_metrics["dice_coefficient"],
                 "speckle_filter": "Enhanced Lee 7x7",
-                "terrain_masking": "RSLM + 6 deg Slope Gate"
+                "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
             }
         ]
     }
@@ -554,6 +562,14 @@ def run_experiments():
     # ------------------------------------------------------------------
     print("\n--- 7. Exporting Verified Research Artifacts ---")
     json_path = RESEARCH_DIR / "experimental_results.json"
+    if json_path.exists():
+        try:
+            with open(json_path, "r", encoding="utf-8") as f_prev:
+                prev_res = json.load(f_prev)
+            if "advanced_benchmarks" in prev_res and "advanced_benchmarks" not in results:
+                results["advanced_benchmarks"] = prev_res["advanced_benchmarks"]
+        except Exception:
+            pass
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     print(f"  [+] Saved machine-readable results to {json_path}")
@@ -619,11 +635,12 @@ def export_markdown_report(res: Dict[str, Any], out_path: Path):
     for stg in ab:
         md.append(f"| {stg['stage_name']} | {stg['threshold_db']:.2f} dB | {stg['iou_jaccard']:.4f} | {stg['dice_coefficient']:.4f} | {stg['precision']:.4f} | {stg['recall']:.4f} | {stg['commission_error_pct']:.2f}% | {stg['shadow_commission_error_pct']:.2f}% | {stg['extracted_area_sqkm']:.2f} |")
 
-    # Table 4A: Diffusive Wave Routing & FOEN 2269 Goodness-of-Fit (Lake Faverges)
-    foen = res["foen_2269_validation"]
+    # Table 4A: Diffusive Wave Routing & FOEN 2219 Goodness-of-Fit (Lake Faverges)
+    foen = res["foen_2219_validation"]
     md.append("\n## Table IV-A: 1D Diffusive Wave Inundation Hydrodynamics (Lake Faverges -> Simmental Corridor)\n")
-    md.append(f"Governing Equation: $\\frac{{\\partial Q}}{{\\partial t}} + c_k \\frac{{\\partial Q}}{{\\partial x}} = D_h \\frac{{\\partial^2 Q}}{{\\partial x^2}}$, Released Volume $V = {dw_fav['model_metadata']['volume_released_mcm']:.2f}\\text{{ MCM}}$, FOEN Station 2269 Benchmark Peak $Q_{{\\text{{obs}}}} = {foen['peak_obs_m3s']:.1f}\\text{{ m}}^3\\text{{/s}}$ vs. Sim $Q_{{\\text{{sim}}}} = {foen['peak_sim_m3s']:.2f}\\text{{ m}}^3\\text{{/s}}$ (NSE = {foen['nse']:.4f}, RMSE = {foen['rmse_m3s']:.3f} $\\text{{m}}^3\\text{{/s}}$, Peak Error = {foen['peak_discharge_error_pct']:.2f}%).")
-    md.append("> **Benchmark Framing Note:** The FOEN Station 2269 comparison curve is a **reconstructed benchmark hydrograph** parameterized from FOEN observed peak discharge ($86.4\\text{ m}^3\\text{/s}$) and *Ogier et al. (2021)* event duration.\n")
+    kge_txt = f", KGE = {foen['kge']:.4f} (r = {foen['kge_r']:.4f}, alpha = {foen['kge_alpha']:.4f}, beta = {foen['kge_beta']:.4f})" if "kge" in foen else ""
+    md.append(f"Governing Equation: $\\frac{{\\partial Q}}{{\\partial t}} + c_k \\frac{{\\partial Q}}{{\\partial x}} = D_h \\frac{{\\partial^2 Q}}{{\\partial x^2}}$, Released Volume $V = {dw_fav['model_metadata']['volume_released_mcm']:.2f}\\text{{ MCM}}$, FOEN Station 2219 (Simme - Oberried / Lenk) Benchmark Peak $Q_{{\\text{{obs}}}} = {foen['peak_obs_m3s']:.1f}\\text{{ m}}^3\\text{{/s}}$ vs. Sim $Q_{{\\text{{sim}}}} = {foen['peak_sim_m3s']:.2f}\\text{{ m}}^3\\text{{/s}}$ (NSE = {foen['nse']:.4f}{kge_txt}, RMSE = {foen['rmse_m3s']:.3f} $\\text{{m}}^3\\text{{/s}}$, Peak Error = {foen['peak_discharge_error_pct']:.2f}%).")
+    md.append("> **Benchmark Framing Note:** The FOEN Station 2219 comparison curve is a **reconstructed benchmark hydrograph** parameterized from FOEN observed peak discharge ($86.4\\text{ m}^3\\text{/s}$) and *Ogier et al. (2021)* event duration.\n")
     md.append("| Reach / Settlement Checkpoint | Chainage ($km$) | Elevation ($m$) | Bed Slope $S_0$ | Wave Arrival $t_{\\text{arr}}$ ($min$) | Peak Discharge $Q_p$ ($m^3/s$) | Peak Depth $h_p$ ($m$) | Velocity $v_p$ ($m/s$) | Froude No. | Regime |")
     md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |")
     for s in dw_fav["profile_stations"]:
@@ -643,7 +660,7 @@ def export_markdown_report(res: Dict[str, Any], out_path: Path):
     md.append("| Manning $n$ ($\\text{s/m}^{1/3}$) | Channel Regime | Lenk (14.5 km) $Q_p$ ($\\text{m}^3\\text{/s}$) | Lenk $h_p$ ($m$) | Lenk $t_{\\text{arr}}$ ($min$) | Zweisimmen (35.0 km) $Q_p$ ($\\text{m}^3\\text{/s}$) | Zweisimmen $h_p$ ($m$) | Zweisimmen $t_{\\text{arr}}$ ($min$) |")
     md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
     for c in msweep["cases"]:
-        lk = c["foen_2269_lenk_14_5km"]
+        lk = c["foen_2219_lenk_14_5km"]
         zw = c["zweisimmen_35_0km"]
         md.append(f"| {c['manning_n']:.3f} | {c['regime_label']} | {lk['peak_discharge_m3s']:.1f} | {lk['peak_depth_m']:.2f} | {lk['arrival_time_min']:.1f} | {zw['peak_discharge_m3s']:.1f} | {zw['peak_depth_m']:.2f} | {zw['arrival_time_min']:.1f} |")
 
@@ -661,6 +678,45 @@ def export_markdown_report(res: Dict[str, Any], out_path: Path):
     for p_k, p_v in sobol["parameters"].items():
         clean_name = p_k.replace("_", " ").title()
         md.append(f"| `{p_k}` | {clean_name} | {p_v['first_order_S_i']:.4f} | {p_v['total_effect_S_Ti']:.4f} | {p_v['nominal_weight']:.2f} |")
+
+    if "grid_convergence_faverges" in res:
+        gc = res["grid_convergence_faverges"]
+        md.append("\n## Table VI: PDE Grid-Convergence & Mass-Conservation Verification (Eq. 11)\n")
+        md.append("| $\\Delta x$ (m) | $\\Delta t$ (s) | $\\mathrm{Cr}_{\\max}$ | Lenk $Q_p$ ($t_{\\text{arr}}$) | Zweisimmen $Q_p$ ($t_{\\text{arr}}$) | Mass Conservation Error |")
+        md.append("| :---: | :---: | :---: | :---: | :---: | :---: |")
+        for dk, dv in gc["discretizations"].items():
+            lk = dv["lenk_14_5km"]
+            zw = dv["zweisimmen_35_0km"]
+            md.append(f"| {dv['dx_m']:.0f} | {dv['dt_s']:.4f} | {dv['courant_number_max']:.3f} | {lk['peak_discharge_m3s']:.1f} ({lk['arrival_time_min']:.1f} min) | {zw['peak_discharge_m3s']:.1f} ({zw['arrival_time_min']:.1f} min) | {dv['mass_conservation_error_pct']:.4f}% |")
+        dr = gc["discretization_drift_pct"]
+        md.append(f"\nRelative discretization drift ($100\\text{{ m}}$ vs. $50\\text{{ m}}$): Lenk = {dr['lenk_100m_vs_50m_pct']:.2f}%, Zweisimmen = {dr['zweisimmen_100m_vs_50m_pct']:.2f}%.")
+
+    if "huss2007_gornersee_crosscheck" in res:
+        hc = res["huss2007_gornersee_crosscheck"]
+        md.append(f"\nGornersee Huss et al. (2007) Cross-Check ($V = {hc['gornersee_volume_mcm']:.2f}\\text{{ MCM}}$): $Q_{{\\max}} = 10 V_{{\\text{{MCM}}}}^{{2/3}} = {hc['huss2007_q_max_m3s']:.2f}\\text{{ m}}^3\\text{{/s}}$ vs. Nye-Clarke $Q_{{\\text{{peak}}}} = {hc['nye_clarke_q_peak_m3s']:.2f}\\text{{ m}}^3\\text{{/s}}$.")
+
+    if "advanced_benchmarks" in res:
+        adv = res["advanced_benchmarks"]
+        md.append("\n## Table VII: Cross-Basin LOLO Random Forest & Kittler-Illingworth MET Baselines\n")
+        md.append("| Method | Scene | IoU | Dice | Precision | Recall | Shadow Comm. (%) |")
+        md.append("| :--- | :--- | :---: | :---: | :---: | :---: | :---: |")
+        for mlabel, mdict in [
+            ("MET (Global)", adv["kittler_illingworth_met"]["global_met"]),
+            ("MET (M_valid)", adv["kittler_illingworth_met"]["m_valid_met"]),
+            ("LOLO RF (Physics)", adv["random_forest_cross_basin_lolo"]["physics_vv_vh_slope_rslm"]["scenes"]),
+            ("LOLO RF (w/ DEM)", adv["random_forest_cross_basin_lolo"]["wangchuk_bolch_with_dem"]["scenes"]),
+        ]:
+            for sc in ["Faverges Pre", "Faverges Post", "Gornersee"]:
+                mv = mdict[sc]
+                md.append(f"| {mlabel} | {sc} | {mv['iou_jaccard']:.4f} | {mv['dice_coefficient']:.4f} | {mv['precision']:.4f} | {mv['recall']:.4f} | {mv['shadow_commission_error_pct']:.2f}% |")
+
+        md.append("\n### Coupled Delta_T Pareto Sweep (Candidate D)\n")
+        md.append("| $\\Delta T$ (dB) | Fav IoU | Fav Rec | Area ($km^2$) | Vol (MCM) | FOEN $Q_p$ ($m^3/s$) | NSE | KGE | Gor IoU | Gor Rec |")
+        md.append("| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+        for row in adv["delta_t_pareto_sweep"]:
+            fp = row["faverges_pre"]
+            gr = row["gornersee"]
+            md.append(f"| {row['delta_t_db']:.1f} | {fp['iou']:.4f} | {fp['recall']:.4f} | {fp['extracted_area_km2']:.2f} | {fp['volume_mcm']:.2f} | {fp['foen_2219_q_sim_m3s']:.2f} | {fp['foen_2219_nse']:.4f} | {fp['foen_2219_kge']:.4f} | {gr['iou']:.4f} | {gr['recall']:.4f} |")
 
     # LaTeX Ready Snippet
     md.append("\n## LaTeX Code Snippet (Ready for IEEE Overleaf Draft)\n")

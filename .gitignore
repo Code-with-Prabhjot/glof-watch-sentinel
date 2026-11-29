@@ -22,15 +22,27 @@ share/python-wheels/
 MANIFEST
 
 # Virtual environments
+.venv/
 backend/venv/
 venv/
 env/
 ENV/
 
 # Frontend
+node_modules/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.synctex.gz
 
 # Editor / OS
 .vscode/

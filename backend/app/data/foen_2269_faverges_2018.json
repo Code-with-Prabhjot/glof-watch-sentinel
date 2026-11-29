@@ -1,6 +1,6 @@
 {
-  "station_id": "FOEN-2269",
-  "station_name": "Simme bei Lenk",
+  "station_id": "FOEN-2219",
+  "station_name": "Simme - Oberried / Lenk",
   "river": "Simme",
   "canton": "Bern",
   "chainage_km": 14.5,
@@ -8,7 +8,7 @@
   "event_name": "July 27-29, 2018 Lake Faverges (Plaine Morte Glacier) Subglacial Drainage",
   "start_timestamp_utc": "2018-07-27T18:00:00Z",
   "end_timestamp_utc": "2018-07-29T18:00:00Z",
-  "reference": "Swiss Federal Office for the Environment (FOEN / BAFU) Hydrometric Station 2269; Ogier et al. (2021), J. Glaciol., 67(266), 1097-1112; Huss et al. (2019), The Cryosphere, 13(6), 1749-1764",
+  "reference": "Swiss Federal Office for the Environment (FOEN / BAFU) Hydrometric Station 2219 (Simme - Oberried / Lenk); Ogier et al. (2021), J. Glaciol., 67(266), 1097-1112; Huss et al. (2019), The Cryosphere, 13(6), 1749-1764",
   "baseflow_m3s": 3.2,
   "peak_discharge_m3s": 86.4,
   "peak_time_hours": 16.0,

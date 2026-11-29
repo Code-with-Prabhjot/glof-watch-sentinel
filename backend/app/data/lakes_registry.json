@@ -9,7 +9,7 @@
       46.381
     ],
     "elevation_m": 2750,
-    "current_area_sqkm": 1.64,
+    "current_area_sqkm": 2.25,
     "initial_area_2018_sqkm": 0.85,
     "growth_rate_pct": 67.1,
     "danger_tier": "CRITICAL",
@@ -17,9 +17,9 @@
     "dam_slope_deg": 18.2,
     "nearest_settlement": "Lenk im Simmental",
     "distance_to_settlement_km": 9.2,
-    "estimated_volume_mcm": 2.05,
-    "hazard_score": 84.6,
-    "breach_risk_score": 84.6,
+    "estimated_volume_mcm": 3.05,
+    "hazard_score": 88.2,
+    "breach_risk_score": 88.2,
     "historical_breach": "2018-07-27",
     "summary": "Supraglacial lake on Plaine Morte glacier plateau. Sudden englacial drainage in July 2018 released over 2.0M m\u00b3 into Tr\u00fcebbach Gorge, flooding Lenk im Simmental. Monitored post-drainage channel excavation by FOEN."
   },
@@ -33,7 +33,7 @@
       45.967
     ],
     "elevation_m": 2530,
-    "current_area_sqkm": 0.63,
+    "current_area_sqkm": 1.3,
     "initial_area_2018_sqkm": 0.62,
     "growth_rate_pct": 53.2,
     "danger_tier": "ELEVATED",
@@ -41,9 +41,9 @@
     "dam_slope_deg": 21.2,
     "nearest_settlement": "Zermatt Municipality",
     "distance_to_settlement_km": 12.4,
-    "estimated_volume_mcm": 0.62,
-    "hazard_score": 71.3,
-    "breach_risk_score": 71.3,
+    "estimated_volume_mcm": 1.54,
+    "hazard_score": 78.7,
+    "breach_risk_score": 78.7,
     "historical_breach": "2004-07-05",
     "summary": "Formed at the confluence of Gorner and Grenz glaciers above Zermatt. Seasonally fills and empties via subglacial conduits, generating peak surges along Gornera and Mattervispa rivers."
   },

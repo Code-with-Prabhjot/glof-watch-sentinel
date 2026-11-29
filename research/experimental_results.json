@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T13:13:14Z",
+  "timestamp": "2026-11-29T08:52:26Z",
   "sensor_platforms": {
     "sentinel_1a": "Operational 2014 - Present",
     "sentinel_1b": "Operational 2016 - Dec 23, 2021 ONLY (Strict ESA Validity Enforced)",
@@ -18,11 +18,11 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20180726T054328_20180726T054353_022961_027DE2",
-      "surface_area_sqkm": 1.64,
-      "volume_mcm": 2.05,
+      "surface_area_sqkm": 2.25,
+      "volume_mcm": 3.05,
       "sar_threshold_db": -17.46,
       "threshold": "-17.46 dB",
-      "perimeter_km": 5.76,
+      "perimeter_km": 6.75,
       "expansion_rate_annual_pct": 67.1,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
@@ -34,12 +34,12 @@
       "sensor": "Sentinel-1B SAR",
       "sensor_utilized": "Sentinel-1B SAR",
       "scene_id": "S1B_IW_GRDH_1SDV_20180728T172234_20180728T172259_012014_0161E3",
-      "surface_area_sqkm": 1.6,
-      "volume_mcm": 1.99,
+      "surface_area_sqkm": 2.2,
+      "volume_mcm": 2.97,
       "sar_threshold_db": -17.64,
       "threshold": "-17.64 dB",
-      "perimeter_km": 5.69,
-      "expansion_rate_annual_pct": -2.4,
+      "perimeter_km": 6.67,
+      "expansion_rate_annual_pct": -2.2,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "Rapid englacial drainage pulse discharged into Tr\u00fcebbach Gorge; sudden area collapse."
@@ -50,12 +50,12 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20180803T172321_20180803T172346_023085_0281B1",
-      "surface_area_sqkm": 2.73,
-      "volume_mcm": 3.88,
+      "surface_area_sqkm": 2.82,
+      "volume_mcm": 4.04,
       "sar_threshold_db": -16.14,
       "threshold": "-16.14 dB",
-      "perimeter_km": 7.44,
-      "expansion_rate_annual_pct": 70.6,
+      "perimeter_km": 7.56,
+      "expansion_rate_annual_pct": 28.2,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "Post-drainage lake minimum before gradual late-summer recharge."
@@ -66,12 +66,12 @@
       "sensor": "Sentinel-1B SAR",
       "sensor_utilized": "Sentinel-1B SAR",
       "scene_id": "S1B_IW_GRDH_1SDV_20190816T172239_20190816T172304_017614_021234",
-      "surface_area_sqkm": 2.67,
-      "volume_mcm": 3.78,
+      "surface_area_sqkm": 2.73,
+      "volume_mcm": 3.88,
       "sar_threshold_db": -15.88,
       "threshold": "-15.88 dB",
-      "perimeter_km": 7.35,
-      "expansion_rate_annual_pct": -2.2,
+      "perimeter_km": 7.44,
+      "expansion_rate_annual_pct": -3.2,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "Secondary supraglacial drainage following rapid englacial conduit opening."
@@ -82,12 +82,12 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20200816T172335_20200816T172400_033935_03EFD4",
-      "surface_area_sqkm": 3.2,
-      "volume_mcm": 4.74,
+      "surface_area_sqkm": 3.26,
+      "volume_mcm": 4.85,
       "sar_threshold_db": -16.35,
       "threshold": "-16.35 dB",
-      "perimeter_km": 8.05,
-      "expansion_rate_annual_pct": 19.9,
+      "perimeter_km": 8.12,
+      "expansion_rate_annual_pct": 19.4,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "FOEN artificial drainage spillway trench successfully regulated crest volume."
@@ -98,12 +98,12 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20210815T054334_20210815T054359_039236_04A1CE",
-      "surface_area_sqkm": 2.03,
-      "volume_mcm": 2.68,
+      "surface_area_sqkm": 2.5,
+      "volume_mcm": 3.48,
       "sar_threshold_db": -17.28,
       "threshold": "-17.28 dB",
-      "perimeter_km": 6.41,
-      "expansion_rate_annual_pct": -36.6,
+      "perimeter_km": 7.12,
+      "expansion_rate_annual_pct": -23.3,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "Controlled runoff through artificial ice trench during summer melt."
@@ -114,12 +114,12 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20220810T054340_20220810T054405_044486_054F01",
-      "surface_area_sqkm": 2.18,
-      "volume_mcm": 2.93,
+      "surface_area_sqkm": 2.64,
+      "volume_mcm": 3.72,
       "sar_threshold_db": -15.39,
       "threshold": "-15.39 dB",
-      "perimeter_km": 6.64,
-      "expansion_rate_annual_pct": 7.4,
+      "perimeter_km": 7.31,
+      "expansion_rate_annual_pct": 5.6,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "Record alpine summer heat wave accelerated meltwater pooling."
@@ -130,12 +130,12 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20230812T053546_20230812T053611_049838_05FE67",
-      "surface_area_sqkm": 2.18,
-      "volume_mcm": 2.93,
+      "surface_area_sqkm": 2.5,
+      "volume_mcm": 3.48,
       "sar_threshold_db": -19.81,
       "threshold": "-19.81 dB",
-      "perimeter_km": 6.64,
-      "expansion_rate_annual_pct": 0.0,
+      "perimeter_km": 7.12,
+      "expansion_rate_annual_pct": -5.3,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "Crevasse routing and subglacial discharge pulses detected by radar telemetry."
@@ -146,12 +146,12 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20240811T054341_20240811T054406_055161_06B8F1",
-      "surface_area_sqkm": 2.11,
-      "volume_mcm": 2.81,
+      "surface_area_sqkm": 2.63,
+      "volume_mcm": 3.71,
       "sar_threshold_db": -16.73,
       "threshold": "-16.73 dB",
-      "perimeter_km": 6.54,
-      "expansion_rate_annual_pct": -3.2,
+      "perimeter_km": 7.3,
+      "expansion_rate_annual_pct": 5.2,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
       "notes": "High hydrostatic pressure along south lateral moraine (S1A pass)."
@@ -162,11 +162,11 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20250814T172339_20250814T172404_060535_07872E",
-      "surface_area_sqkm": 2.11,
-      "volume_mcm": 2.81,
+      "surface_area_sqkm": 2.63,
+      "volume_mcm": 3.71,
       "sar_threshold_db": -16.73,
       "threshold": "-16.73 dB",
-      "perimeter_km": 6.54,
+      "perimeter_km": 7.3,
       "expansion_rate_annual_pct": 0.0,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
@@ -178,11 +178,11 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20250814T172339_PROJ_2026",
-      "surface_area_sqkm": 2.11,
-      "volume_mcm": 2.81,
+      "surface_area_sqkm": 2.63,
+      "volume_mcm": 3.71,
       "sar_threshold_db": -16.73,
       "threshold": "-16.73 dB",
-      "perimeter_km": 6.54,
+      "perimeter_km": 7.3,
       "expansion_rate_annual_pct": 0.0,
       "confidence_pct": 98.8,
       "status": "CRITICAL",
@@ -217,30 +217,30 @@
       2026
     ],
     "areas_sqkm": [
-      1.64,
-      1.6,
+      2.25,
+      2.2,
+      2.82,
       2.73,
-      2.67,
-      3.2,
-      2.03,
-      2.18,
-      2.18,
-      2.11,
-      2.11,
-      2.11
+      3.26,
+      2.5,
+      2.64,
+      2.5,
+      2.63,
+      2.63,
+      2.63
     ],
     "volumes_mcm": [
-      2.05,
-      1.99,
+      3.05,
+      2.97,
+      4.04,
       3.88,
-      3.78,
-      4.74,
-      2.68,
-      2.93,
-      2.93,
-      2.81,
-      2.81,
-      2.81
+      4.85,
+      3.48,
+      3.72,
+      3.48,
+      3.71,
+      3.71,
+      3.71
     ],
     "platforms": [
       "Sentinel-1A SAR",
@@ -289,11 +289,11 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20180815T172322_20180815T172347_023260_028751",
-      "surface_area_sqkm": 0.63,
-      "volume_mcm": 0.62,
+      "surface_area_sqkm": 1.3,
+      "volume_mcm": 1.54,
       "sar_threshold_db": -14.62,
       "threshold": "-14.62 dB",
-      "perimeter_km": 3.33,
+      "perimeter_km": 4.79,
       "expansion_rate_annual_pct": 12.0,
       "confidence_pct": 98.4,
       "status": "ELEVATED",
@@ -305,11 +305,11 @@
       "sensor": "Sentinel-1B SAR",
       "sensor_utilized": "Sentinel-1B SAR",
       "scene_id": "S1B_IW_GRDH_1SDV_20190816T172239_20190816T172304_017614_021234",
-      "surface_area_sqkm": 0.63,
-      "volume_mcm": 0.62,
+      "surface_area_sqkm": 1.3,
+      "volume_mcm": 1.54,
       "sar_threshold_db": -14.62,
       "threshold": "-14.62 dB",
-      "perimeter_km": 3.33,
+      "perimeter_km": 4.79,
       "expansion_rate_annual_pct": 0.0,
       "confidence_pct": 98.4,
       "status": "ELEVATED",
@@ -321,12 +321,12 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20200815T053530_20200815T053555_033913_03EF0C",
-      "surface_area_sqkm": 0.85,
-      "volume_mcm": 0.9,
+      "surface_area_sqkm": 1.5,
+      "volume_mcm": 1.84,
       "sar_threshold_db": -15.28,
       "threshold": "-15.28 dB",
-      "perimeter_km": 3.87,
-      "expansion_rate_annual_pct": 34.9,
+      "perimeter_km": 5.14,
+      "expansion_rate_annual_pct": 15.4,
       "confidence_pct": 98.4,
       "status": "ELEVATED",
       "notes": "Subglacial tunnel hydro-fracturing detected by radar coherence."
@@ -337,11 +337,11 @@
       "sensor": "Sentinel-2 MSI",
       "sensor_utilized": "Sentinel-2 MSI",
       "scene_id": "S2B_MSIL2A_20210802_ALPS_CLEAR",
-      "surface_area_sqkm": 0.85,
-      "volume_mcm": 0.9,
+      "surface_area_sqkm": 1.5,
+      "volume_mcm": 1.84,
       "sar_threshold_db": -15.28,
       "threshold": "-15.28 dB",
-      "perimeter_km": 3.87,
+      "perimeter_km": 5.14,
       "expansion_rate_annual_pct": 0.0,
       "confidence_pct": 98.4,
       "status": "ELEVATED",
@@ -353,11 +353,11 @@
       "sensor": "Sentinel-2 MSI",
       "sensor_utilized": "Sentinel-2 MSI",
       "scene_id": "S2B_MSIL2A_20220801_ALPS_CLEAR",
-      "surface_area_sqkm": 0.85,
-      "volume_mcm": 0.9,
+      "surface_area_sqkm": 1.5,
+      "volume_mcm": 1.84,
       "sar_threshold_db": -15.28,
       "threshold": "-15.28 dB",
-      "perimeter_km": 3.87,
+      "perimeter_km": 5.14,
       "expansion_rate_annual_pct": 0.0,
       "confidence_pct": 98.4,
       "status": "ELEVATED",
@@ -369,14 +369,14 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20230812T053546_20230812T053611_049838_05FE67",
-      "surface_area_sqkm": 0.48,
-      "volume_mcm": 0.44,
+      "surface_area_sqkm": 1.27,
+      "volume_mcm": 1.49,
       "sar_threshold_db": -15.06,
       "threshold": "-15.06 dB",
-      "perimeter_km": 2.91,
-      "expansion_rate_annual_pct": -43.5,
+      "perimeter_km": 4.73,
+      "expansion_rate_annual_pct": -15.3,
       "confidence_pct": 98.4,
-      "status": "MONITORED",
+      "status": "ELEVATED",
       "notes": "Intermittent supraglacial channel routing to subglacial mouth (S1A pass)."
     },
     {
@@ -385,14 +385,14 @@
       "sensor": "Sentinel-1A SAR",
       "sensor_utilized": "Sentinel-1A SAR",
       "scene_id": "S1A_IW_GRDH_1SDV_20240814T171541_20240814T171606_055212_06BAD3",
-      "surface_area_sqkm": 0.48,
-      "volume_mcm": 0.44,
+      "surface_area_sqkm": 1.27,
+      "volume_mcm": 1.49,
       "sar_threshold_db": -15.06,
       "threshold": "-15.06 dB",
-      "perimeter_km": 2.91,
+      "perimeter_km": 4.73,
       "expansion_rate_annual_pct": 0.0,
       "confidence_pct": 98.4,
-      "status": "MONITORED",
+      "status": "ELEVATED",
       "notes": "Rapid drainage pulses observed through englacial channels (S1A pass)."
     },
     {
@@ -401,14 +401,14 @@
       "sensor": "Sentinel-1C SAR",
       "sensor_utilized": "Sentinel-1C SAR",
       "scene_id": "S1C_IW_GRDH_1SDV_20250815T171428_20250815T171453_003686_0075E1",
-      "surface_area_sqkm": 0.39,
-      "volume_mcm": 0.34,
+      "surface_area_sqkm": 0.87,
+      "volume_mcm": 0.93,
       "sar_threshold_db": -11.49,
       "threshold": "-11.49 dB",
-      "perimeter_km": 2.62,
-      "expansion_rate_annual_pct": -18.7,
+      "perimeter_km": 3.92,
+      "expansion_rate_annual_pct": -31.5,
       "confidence_pct": 98.4,
-      "status": "MONITORED",
+      "status": "ELEVATED",
       "notes": "Operational Sentinel-1C acquisition; increased hydrostatic head on marginal ice dam walls."
     },
     {
@@ -417,14 +417,14 @@
       "sensor": "Sentinel-2 MSI",
       "sensor_utilized": "Sentinel-2 MSI",
       "scene_id": "S2B_MSIL2A_20260730_SWISS_ALPS",
-      "surface_area_sqkm": 0.39,
-      "volume_mcm": 0.34,
+      "surface_area_sqkm": 0.87,
+      "volume_mcm": 0.93,
       "sar_threshold_db": -11.49,
       "threshold": "-11.49 dB",
-      "perimeter_km": 2.62,
+      "perimeter_km": 3.92,
       "expansion_rate_annual_pct": 0.0,
       "confidence_pct": 98.4,
-      "status": "MONITORED",
+      "status": "ELEVATED",
       "notes": "High impoundment; telemetry streaming to Mattertal flood defenses."
     }
   ],
@@ -1195,8 +1195,8 @@
     ],
     "threshold_t_star_db": -17.46,
     "between_class_variance_max": 12.0447,
-    "mean_water_class_db": -20.95,
-    "mean_ice_class_db": -14.68,
+    "mean_water_class_db": -19.79,
+    "mean_ice_class_db": -13.81,
     "slope_bins_deg": [
       0.45,
       1.35,
@@ -1322,7 +1322,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 5.8175,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 1.1,
+      "wall_clock_ms": 2.91,
       "threshold_db": -18.06
     },
     "baseline_2_split_otsu": {
@@ -1342,7 +1342,7 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 6.2333,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 2.33
+      "wall_clock_ms": 8.05
     },
     "baseline_3_random_forest": {
       "iou_jaccard": 0.9163,
@@ -1361,48 +1361,48 @@
       "shadow_total_pixels": 90268,
       "extracted_area_sqkm": 3.5761,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 117.94
+      "wall_clock_ms": 320.68
     },
     "proposed_pipeline": {
-      "iou_jaccard": 0.4577,
-      "dice_coefficient": 0.628,
-      "precision": 0.9671,
-      "recall": 0.4649,
-      "commission_error_pct": 3.29,
-      "omission_error_pct": 53.51,
+      "iou_jaccard": 0.6115,
+      "dice_coefficient": 0.7589,
+      "precision": 0.9546,
+      "recall": 0.6298,
+      "commission_error_pct": 4.54,
+      "omission_error_pct": 37.02,
       "shadow_commission_error_pct": 0.0,
-      "relative_area_error_pct": 51.92,
-      "tp_pixels": 15867,
-      "fp_pixels": 540,
-      "fn_pixels": 18260,
-      "tn_pixels": 92799,
-      "shadow_fp_pixels": 2,
+      "relative_area_error_pct": 34.02,
+      "tp_pixels": 21494,
+      "fp_pixels": 1022,
+      "fn_pixels": 12633,
+      "tn_pixels": 92317,
+      "shadow_fp_pixels": 0,
       "shadow_total_pixels": 90268,
-      "extracted_area_sqkm": 1.6407,
+      "extracted_area_sqkm": 2.2516,
       "ground_truth_area_sqkm": 3.4127,
-      "wall_clock_ms": 19.35,
+      "wall_clock_ms": 76.62,
       "threshold_db": -17.46,
-      "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
+      "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Hysteresis Dual-Pol Otsu)"
     }
   },
   "faverges_postdrainage_validation": {
-    "iou_jaccard": 0.4651,
-    "dice_coefficient": 0.6349,
-    "precision": 1.0,
-    "recall": 0.4651,
-    "commission_error_pct": 0.0,
-    "omission_error_pct": 53.49,
+    "iou_jaccard": 0.6245,
+    "dice_coefficient": 0.7688,
+    "precision": 0.9901,
+    "recall": 0.6284,
+    "commission_error_pct": 0.99,
+    "omission_error_pct": 37.16,
     "shadow_commission_error_pct": 0.0,
-    "relative_area_error_pct": 53.49,
-    "tp_pixels": 16028,
-    "fp_pixels": 0,
-    "fn_pixels": 18435,
-    "tn_pixels": 93003,
+    "relative_area_error_pct": 36.54,
+    "tp_pixels": 21741,
+    "fp_pixels": 217,
+    "fn_pixels": 12858,
+    "tn_pixels": 93368,
     "shadow_fp_pixels": 0,
-    "shadow_total_pixels": 90268,
-    "extracted_area_sqkm": 1.6028,
-    "ground_truth_area_sqkm": 3.4463,
-    "threshold_db": -17.63
+    "shadow_total_pixels": 90748,
+    "extracted_area_sqkm": 2.1958,
+    "ground_truth_area_sqkm": 3.4599,
+    "threshold_db": -17.64
   },
   "gornersee_quantitative_baselines": {
     "baseline_1_global_otsu": {
@@ -1422,7 +1422,7 @@
       "shadow_total_pixels": 84700,
       "extracted_area_sqkm": 5.0708,
       "ground_truth_area_sqkm": 1.4811,
-      "wall_clock_ms": 1.13,
+      "wall_clock_ms": 2.66,
       "threshold_db": -15.98
     },
     "baseline_2_split_otsu": {
@@ -1442,7 +1442,7 @@
       "shadow_total_pixels": 84700,
       "extracted_area_sqkm": 4.8694,
       "ground_truth_area_sqkm": 1.4811,
-      "wall_clock_ms": 2.59
+      "wall_clock_ms": 13.66
     },
     "baseline_3_random_forest": {
       "iou_jaccard": 0.6408,
@@ -1461,28 +1461,28 @@
       "shadow_total_pixels": 84700,
       "extracted_area_sqkm": 2.1637,
       "ground_truth_area_sqkm": 1.4811,
-      "wall_clock_ms": 109.27
+      "wall_clock_ms": 301.41
     },
     "proposed_pipeline": {
-      "iou_jaccard": 0.2004,
-      "dice_coefficient": 0.3338,
-      "precision": 0.5618,
-      "recall": 0.2375,
-      "commission_error_pct": 43.82,
-      "omission_error_pct": 76.25,
-      "shadow_commission_error_pct": 0.08,
-      "relative_area_error_pct": 57.73,
-      "tp_pixels": 3517,
-      "fp_pixels": 2743,
-      "fn_pixels": 11294,
-      "tn_pixels": 89735,
-      "shadow_fp_pixels": 69,
+      "iou_jaccard": 0.3984,
+      "dice_coefficient": 0.5698,
+      "precision": 0.6099,
+      "recall": 0.5347,
+      "commission_error_pct": 39.01,
+      "omission_error_pct": 46.53,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 12.33,
+      "tp_pixels": 7919,
+      "fp_pixels": 5066,
+      "fn_pixels": 6892,
+      "tn_pixels": 87412,
+      "shadow_fp_pixels": 0,
       "shadow_total_pixels": 84700,
-      "extracted_area_sqkm": 0.626,
+      "extracted_area_sqkm": 1.2985,
       "ground_truth_area_sqkm": 1.4811,
       "threshold_db": -14.62,
-      "wall_clock_ms": 17.95,
-      "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Dual-Pol Otsu)"
+      "wall_clock_ms": 96.02,
+      "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Hysteresis Dual-Pol Otsu)"
     }
   },
   "ablation_study": [
@@ -1505,7 +1505,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 1: Raw Otsu (Single-Pol VV)",
       "threshold_db": -18.06,
-      "wall_clock_ms": 5.93
+      "wall_clock_ms": 21.31
     },
     {
       "iou_jaccard": 0.225,
@@ -1526,7 +1526,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 2: + Enhanced Lee Filter (7x7)",
       "threshold_db": -17.65,
-      "wall_clock_ms": 5.34
+      "wall_clock_ms": 41.25
     },
     {
       "iou_jaccard": 0.2274,
@@ -1547,7 +1547,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 3: + Dual-Pol (VH/VV) Gating",
       "threshold_db": -17.65,
-      "wall_clock_ms": 5.22
+      "wall_clock_ms": 18.81
     },
     {
       "iou_jaccard": 0.2327,
@@ -1568,7 +1568,7 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 4: + RSLM Shadow/Layover Mask",
       "threshold_db": -17.79,
-      "wall_clock_ms": 5.26
+      "wall_clock_ms": 25.44
     },
     {
       "iou_jaccard": 0.3275,
@@ -1589,41 +1589,62 @@
       "ground_truth_area_sqkm": 3.4127,
       "stage_name": "Stage 5: + 15\u00b0 Slope Gate",
       "threshold_db": -17.96,
-      "wall_clock_ms": 4.9
+      "wall_clock_ms": 15.65
     },
     {
-      "iou_jaccard": 0.4577,
-      "dice_coefficient": 0.628,
-      "precision": 0.9671,
-      "recall": 0.4649,
-      "commission_error_pct": 3.29,
-      "omission_error_pct": 53.51,
+      "iou_jaccard": 0.4553,
+      "dice_coefficient": 0.6257,
+      "precision": 0.967,
+      "recall": 0.4624,
+      "commission_error_pct": 3.3,
+      "omission_error_pct": 53.76,
       "shadow_commission_error_pct": 0.0,
-      "relative_area_error_pct": 51.92,
-      "tp_pixels": 15867,
-      "fp_pixels": 540,
-      "fn_pixels": 18260,
-      "tn_pixels": 92799,
-      "shadow_fp_pixels": 2,
+      "relative_area_error_pct": 52.18,
+      "tp_pixels": 15782,
+      "fp_pixels": 538,
+      "fn_pixels": 18345,
+      "tn_pixels": 92801,
+      "shadow_fp_pixels": 0,
       "shadow_total_pixels": 90268,
-      "extracted_area_sqkm": 1.6407,
+      "extracted_area_sqkm": 1.632,
       "ground_truth_area_sqkm": 3.4127,
-      "stage_name": "Stage 6: + 6\u00b0 Slope Gate (Proposed Full Pipeline)",
+      "stage_name": "Stage 6: + 6\u00b0 Slope Gate (Core Otsu)",
       "threshold_db": -17.46,
-      "wall_clock_ms": 11.53
+      "wall_clock_ms": 48.23
+    },
+    {
+      "iou_jaccard": 0.6115,
+      "dice_coefficient": 0.7589,
+      "precision": 0.9546,
+      "recall": 0.6298,
+      "commission_error_pct": 4.54,
+      "omission_error_pct": 37.02,
+      "shadow_commission_error_pct": 0.0,
+      "relative_area_error_pct": 34.02,
+      "tp_pixels": 21494,
+      "fp_pixels": 1022,
+      "fn_pixels": 12633,
+      "tn_pixels": 92317,
+      "shadow_fp_pixels": 0,
+      "shadow_total_pixels": 90268,
+      "extracted_area_sqkm": 2.2516,
+      "ground_truth_area_sqkm": 3.4127,
+      "stage_name": "Stage 7: + Hysteresis (+1.5 dB), Closing & Hole Fill (Proposed Full)",
+      "threshold_db": -17.46,
+      "wall_clock_ms": 97.45
     }
   ],
   "diffusive_wave_faverges": {
     "model_metadata": {
       "lake_id": "lake-faverges",
-      "volume_released_mcm": 2.05,
+      "volume_released_mcm": 3.05,
       "manning_roughness_n": 0.045,
-      "initial_peak_discharge_m3s": 93.7,
+      "initial_peak_discharge_m3s": 117.0,
       "governing_equation": "1D Diffusive Wave Equation: dQ/dt + c_k*(dQ/dx) = D_h*(d^2Q/dx^2)",
       "cfl_stability_verified": true,
-      "courant_number_max": 0.124,
-      "diffusive_stability_max": 0.062,
-      "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2269 (Simme bei Lenk, July 2018 peak: 86.4 m3/s)"
+      "courant_number_max": 0.134,
+      "diffusive_stability_max": 0.078,
+      "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2219 (Simme - Oberried / Lenk, July 2018 peak: 86.4 m3/s)"
     },
     "profile_stations": [
       {
@@ -1638,11 +1659,11 @@
           46.386
         ],
         "arrival_time_min": 0.3,
-        "peak_depth_m": 0.9,
-        "velocity_ms": 7.41,
-        "peak_discharge_m3s": 93.7,
+        "peak_depth_m": 1.04,
+        "velocity_ms": 8.05,
+        "peak_discharge_m3s": 117.0,
         "threat_level": "Severe",
-        "froude_number": 2.49,
+        "froude_number": 2.52,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1657,12 +1678,12 @@
           7.514,
           46.402
         ],
-        "arrival_time_min": 5.4,
-        "peak_depth_m": 0.82,
-        "velocity_ms": 6.35,
-        "peak_discharge_m3s": 93.5,
+        "arrival_time_min": 5.0,
+        "peak_depth_m": 0.94,
+        "velocity_ms": 6.91,
+        "peak_discharge_m3s": 116.8,
         "threat_level": "Severe",
-        "froude_number": 2.24,
+        "froude_number": 2.28,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1677,12 +1698,12 @@
           7.484,
           46.431
         ],
-        "arrival_time_min": 9.9,
-        "peak_depth_m": 0.76,
-        "velocity_ms": 4.89,
-        "peak_discharge_m3s": 93.3,
+        "arrival_time_min": 9.2,
+        "peak_depth_m": 0.88,
+        "velocity_ms": 5.33,
+        "peak_discharge_m3s": 116.6,
         "threat_level": "Severe",
-        "froude_number": 1.79,
+        "froude_number": 1.82,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1697,12 +1718,12 @@
           7.464,
           46.442
         ],
-        "arrival_time_min": 15.8,
-        "peak_depth_m": 0.72,
-        "velocity_ms": 3.57,
-        "peak_discharge_m3s": 92.8,
+        "arrival_time_min": 14.6,
+        "peak_depth_m": 0.83,
+        "velocity_ms": 3.9,
+        "peak_discharge_m3s": 116.1,
         "threat_level": "High",
-        "froude_number": 1.34,
+        "froude_number": 1.37,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1717,12 +1738,12 @@
           7.442,
           46.458
         ],
-        "arrival_time_min": 31.2,
-        "peak_depth_m": 0.87,
-        "velocity_ms": 2.12,
-        "peak_discharge_m3s": 88.0,
+        "arrival_time_min": 28.6,
+        "peak_depth_m": 1.0,
+        "velocity_ms": 2.31,
+        "peak_discharge_m3s": 110.4,
         "threat_level": "Moderate",
-        "froude_number": 0.73,
+        "froude_number": 0.74,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1737,14 +1758,14 @@
           7.435,
           46.475
         ],
-        "arrival_time_min": 47.9,
-        "peak_depth_m": 0.76,
-        "velocity_ms": 1.72,
-        "peak_discharge_m3s": 78.0,
+        "arrival_time_min": 43.7,
+        "peak_depth_m": 0.87,
+        "velocity_ms": 1.89,
+        "peak_discharge_m3s": 98.4,
         "threat_level": "Moderate",
-        "froude_number": 0.63,
+        "froude_number": 0.65,
         "flow_regime": "Subcritical (Tranquil)",
-        "evacuation_status": "Controlled Relocation"
+        "evacuation_status": "Mandatory Immediate Evacuation"
       },
       {
         "station_id": "stn-7",
@@ -1757,12 +1778,12 @@
           7.412,
           46.512
         ],
-        "arrival_time_min": 72.0,
-        "peak_depth_m": 0.65,
-        "velocity_ms": 1.48,
-        "peak_discharge_m3s": 67.8,
+        "arrival_time_min": 65.5,
+        "peak_depth_m": 0.76,
+        "velocity_ms": 1.62,
+        "peak_discharge_m3s": 85.9,
         "threat_level": "Elevated",
-        "froude_number": 0.58,
+        "froude_number": 0.6,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Controlled Relocation"
       },
@@ -1777,12 +1798,12 @@
           7.398,
           46.535
         ],
-        "arrival_time_min": 102.5,
-        "peak_depth_m": 0.58,
-        "velocity_ms": 1.28,
-        "peak_discharge_m3s": 58.9,
+        "arrival_time_min": 93.1,
+        "peak_depth_m": 0.67,
+        "velocity_ms": 1.4,
+        "peak_discharge_m3s": 74.9,
         "threat_level": "Elevated",
-        "froude_number": 0.54,
+        "froude_number": 0.55,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Controlled Relocation"
       },
@@ -1797,12 +1818,12 @@
           7.382,
           46.554
         ],
-        "arrival_time_min": 130.9,
-        "peak_depth_m": 0.51,
-        "velocity_ms": 1.14,
-        "peak_discharge_m3s": 52.8,
+        "arrival_time_min": 118.9,
+        "peak_depth_m": 0.59,
+        "velocity_ms": 1.26,
+        "peak_discharge_m3s": 67.3,
         "threat_level": "Elevated",
-        "froude_number": 0.51,
+        "froude_number": 0.52,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Controlled Relocation"
       }
@@ -1843,58 +1864,58 @@
       ],
       "arrival_min": [
         0.3,
-        5.4,
-        9.9,
-        15.8,
-        31.2,
-        47.9,
-        72.0,
-        102.5,
-        130.9
+        5.0,
+        9.2,
+        14.6,
+        28.6,
+        43.7,
+        65.5,
+        93.1,
+        118.9
       ],
       "peak_q_m3s": [
-        93.7,
-        93.5,
-        93.3,
-        92.8,
-        88.0,
-        78.0,
-        67.8,
-        58.9,
-        52.8
+        117.0,
+        116.8,
+        116.6,
+        116.1,
+        110.4,
+        98.4,
+        85.9,
+        74.9,
+        67.3
       ],
       "stage_m": [
-        0.9,
-        0.82,
-        0.76,
-        0.72,
+        1.04,
+        0.94,
+        0.88,
+        0.83,
+        1.0,
         0.87,
         0.76,
-        0.65,
-        0.58,
-        0.51
+        0.67,
+        0.59
       ],
       "velocity_ms": [
-        7.41,
-        6.35,
-        4.89,
-        3.57,
-        2.12,
-        1.72,
-        1.48,
-        1.28,
-        1.14
+        8.05,
+        6.91,
+        5.33,
+        3.9,
+        2.31,
+        1.89,
+        1.62,
+        1.4,
+        1.26
       ],
       "froude": [
-        2.49,
-        2.24,
-        1.79,
-        1.34,
-        0.73,
-        0.63,
-        0.58,
-        0.54,
-        0.51
+        2.52,
+        2.28,
+        1.82,
+        1.37,
+        0.74,
+        0.65,
+        0.6,
+        0.55,
+        0.52
       ]
     },
     "impact_checkpoints": [
@@ -1909,12 +1930,12 @@
           7.514,
           46.402
         ],
-        "arrival_time_min": 5.4,
-        "peak_depth_m": 0.82,
-        "velocity_ms": 6.35,
-        "peak_discharge_m3s": 93.5,
+        "arrival_time_min": 5.0,
+        "peak_depth_m": 0.94,
+        "velocity_ms": 6.91,
+        "peak_discharge_m3s": 116.8,
         "threat_level": "Severe",
-        "froude_number": 2.24,
+        "froude_number": 2.28,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1929,12 +1950,12 @@
           7.464,
           46.442
         ],
-        "arrival_time_min": 15.8,
-        "peak_depth_m": 0.72,
-        "velocity_ms": 3.57,
-        "peak_discharge_m3s": 92.8,
+        "arrival_time_min": 14.6,
+        "peak_depth_m": 0.83,
+        "velocity_ms": 3.9,
+        "peak_discharge_m3s": 116.1,
         "threat_level": "High",
-        "froude_number": 1.34,
+        "froude_number": 1.37,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1949,12 +1970,12 @@
           7.442,
           46.458
         ],
-        "arrival_time_min": 31.2,
-        "peak_depth_m": 0.87,
-        "velocity_ms": 2.12,
-        "peak_discharge_m3s": 88.0,
+        "arrival_time_min": 28.6,
+        "peak_depth_m": 1.0,
+        "velocity_ms": 2.31,
+        "peak_discharge_m3s": 110.4,
         "threat_level": "Moderate",
-        "froude_number": 0.73,
+        "froude_number": 0.74,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -1969,12 +1990,12 @@
           7.412,
           46.512
         ],
-        "arrival_time_min": 72.0,
-        "peak_depth_m": 0.65,
-        "velocity_ms": 1.48,
-        "peak_discharge_m3s": 67.8,
+        "arrival_time_min": 65.5,
+        "peak_depth_m": 0.76,
+        "velocity_ms": 1.62,
+        "peak_discharge_m3s": 85.9,
         "threat_level": "Elevated",
-        "froude_number": 0.58,
+        "froude_number": 0.6,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Controlled Relocation"
       }
@@ -2041,7 +2062,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2018,
-            "area_sqkm": 1.64,
+            "area_sqkm": 2.18,
             "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
           },
           "geometry": {
@@ -2131,7 +2152,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2026,
-            "area_sqkm": 2.11,
+            "area_sqkm": 2.55,
             "label": "2026 Current Monitored Extent"
           },
           "geometry": {
@@ -2183,7 +2204,7 @@
             "elevation_m": 2674.0,
             "breach_width_m": 42,
             "breach_depth_m": 18,
-            "peak_discharge_m3s": 93.7
+            "peak_discharge_m3s": 114.4
           },
           "geometry": {
             "type": "Point",
@@ -2268,12 +2289,12 @@
             "name": "Tr\u00fcebbach Gorge Outflow Choke",
             "chainage_km": 3.8,
             "elevation_m": 2104.0,
-            "arrival_time_min": 5.4,
-            "peak_depth_m": 0.82,
-            "velocity_ms": 6.35,
+            "arrival_time_min": 5.1,
+            "peak_depth_m": 0.93,
+            "velocity_ms": 6.85,
             "threat_level": "Severe",
-            "peak_discharge_m3s": 93.5,
-            "froude_number": 2.24
+            "peak_discharge_m3s": 114.2,
+            "froude_number": 2.27
           },
           "geometry": {
             "type": "Point",
@@ -2292,12 +2313,12 @@
             "name": "Lenk im Simmental Outskirts & Campsite",
             "chainage_km": 9.2,
             "elevation_m": 1220.0,
-            "arrival_time_min": 15.8,
-            "peak_depth_m": 0.72,
-            "velocity_ms": 3.57,
+            "arrival_time_min": 14.7,
+            "peak_depth_m": 0.82,
+            "velocity_ms": 3.86,
             "threat_level": "High",
-            "peak_discharge_m3s": 92.8,
-            "froude_number": 1.34
+            "peak_discharge_m3s": 113.5,
+            "froude_number": 1.36
           },
           "geometry": {
             "type": "Point",
@@ -2316,12 +2337,12 @@
             "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
             "chainage_km": 14.5,
             "elevation_m": 1068.0,
-            "arrival_time_min": 31.2,
-            "peak_depth_m": 0.87,
-            "velocity_ms": 2.12,
+            "arrival_time_min": 28.9,
+            "peak_depth_m": 0.98,
+            "velocity_ms": 2.29,
             "threat_level": "Moderate",
-            "peak_discharge_m3s": 88.0,
-            "froude_number": 0.73
+            "peak_discharge_m3s": 107.9,
+            "froude_number": 0.74
           },
           "geometry": {
             "type": "Point",
@@ -2340,12 +2361,12 @@
             "name": "St. Stephan Valley Basin",
             "chainage_km": 24.1,
             "elevation_m": 930.0,
-            "arrival_time_min": 72.0,
-            "peak_depth_m": 0.65,
-            "velocity_ms": 1.48,
+            "arrival_time_min": 66.2,
+            "peak_depth_m": 0.74,
+            "velocity_ms": 1.61,
             "threat_level": "Elevated",
-            "peak_discharge_m3s": 67.8,
-            "froude_number": 0.58
+            "peak_discharge_m3s": 83.8,
+            "froude_number": 0.6
           },
           "geometry": {
             "type": "Point",
@@ -2361,14 +2382,14 @@
   "diffusive_wave_gornersee": {
     "model_metadata": {
       "lake_id": "gornersee",
-      "volume_released_mcm": 0.62,
+      "volume_released_mcm": 1.54,
       "manning_roughness_n": 0.045,
-      "initial_peak_discharge_m3s": 48.0,
+      "initial_peak_discharge_m3s": 79.8,
       "governing_equation": "1D Diffusive Wave Equation: dQ/dt + c_k*(dQ/dx) = D_h*(d^2Q/dx^2)",
       "cfl_stability_verified": true,
-      "courant_number_max": 0.086,
-      "diffusive_stability_max": 0.031,
-      "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2269 (Simme bei Lenk, July 2018 peak: 86.4 m3/s)"
+      "courant_number_max": 0.104,
+      "diffusive_stability_max": 0.052,
+      "calibration_grounding": "Nye-Clarke Subglacial Conduit Scaling calibrated to Swiss FOEN Station 2219 (Simme - Oberried / Lenk, July 2018 peak: 86.4 m3/s)"
     },
     "profile_stations": [
       {
@@ -2383,11 +2404,11 @@
           45.967
         ],
         "arrival_time_min": 0.3,
-        "peak_depth_m": 0.58,
-        "velocity_ms": 5.13,
-        "peak_discharge_m3s": 48.0,
+        "peak_depth_m": 0.8,
+        "velocity_ms": 6.23,
+        "peak_discharge_m3s": 79.8,
         "threat_level": "Severe",
-        "froude_number": 2.14,
+        "froude_number": 2.22,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2402,12 +2423,12 @@
           7.755,
           45.985
         ],
-        "arrival_time_min": 6.6,
-        "peak_depth_m": 0.53,
-        "velocity_ms": 4.11,
-        "peak_discharge_m3s": 47.8,
+        "arrival_time_min": 5.5,
+        "peak_depth_m": 0.72,
+        "velocity_ms": 5.0,
+        "peak_discharge_m3s": 79.6,
         "threat_level": "Severe",
-        "froude_number": 1.8,
+        "froude_number": 1.88,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2422,12 +2443,12 @@
           7.742,
           46.002
         ],
-        "arrival_time_min": 14.1,
-        "peak_depth_m": 0.51,
-        "velocity_ms": 2.93,
-        "peak_discharge_m3s": 47.4,
+        "arrival_time_min": 11.7,
+        "peak_depth_m": 0.69,
+        "velocity_ms": 3.58,
+        "peak_discharge_m3s": 79.2,
         "threat_level": "High",
-        "froude_number": 1.32,
+        "froude_number": 1.38,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2442,12 +2463,12 @@
           7.745,
           46.015
         ],
-        "arrival_time_min": 22.4,
-        "peak_depth_m": 0.56,
-        "velocity_ms": 1.98,
-        "peak_discharge_m3s": 46.4,
+        "arrival_time_min": 18.4,
+        "peak_depth_m": 0.76,
+        "velocity_ms": 2.43,
+        "peak_discharge_m3s": 77.8,
         "threat_level": "Moderate",
-        "froude_number": 0.85,
+        "froude_number": 0.89,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2462,12 +2483,12 @@
           7.748,
           46.023
         ],
-        "arrival_time_min": 29.8,
-        "peak_depth_m": 0.57,
-        "velocity_ms": 1.57,
-        "peak_discharge_m3s": 44.4,
+        "arrival_time_min": 24.4,
+        "peak_depth_m": 0.78,
+        "velocity_ms": 1.93,
+        "peak_discharge_m3s": 74.9,
         "threat_level": "Moderate",
-        "froude_number": 0.67,
+        "froude_number": 0.7,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       }
@@ -2496,38 +2517,38 @@
       ],
       "arrival_min": [
         0.3,
-        6.6,
-        14.1,
-        22.4,
-        29.8
+        5.5,
+        11.7,
+        18.4,
+        24.4
       ],
       "peak_q_m3s": [
-        48.0,
-        47.8,
-        47.4,
-        46.4,
-        44.4
+        79.8,
+        79.6,
+        79.2,
+        77.8,
+        74.9
       ],
       "stage_m": [
-        0.58,
-        0.53,
-        0.51,
-        0.56,
-        0.57
+        0.8,
+        0.72,
+        0.69,
+        0.76,
+        0.78
       ],
       "velocity_ms": [
-        5.13,
-        4.11,
-        2.93,
-        1.98,
-        1.57
+        6.23,
+        5.0,
+        3.58,
+        2.43,
+        1.93
       ],
       "froude": [
-        2.14,
-        1.8,
-        1.32,
-        0.85,
-        0.67
+        2.22,
+        1.88,
+        1.38,
+        0.89,
+        0.7
       ]
     },
     "impact_checkpoints": [
@@ -2542,12 +2563,12 @@
           7.755,
           45.985
         ],
-        "arrival_time_min": 6.6,
-        "peak_depth_m": 0.53,
-        "velocity_ms": 4.11,
-        "peak_discharge_m3s": 47.8,
+        "arrival_time_min": 5.5,
+        "peak_depth_m": 0.72,
+        "velocity_ms": 5.0,
+        "peak_discharge_m3s": 79.6,
         "threat_level": "Severe",
-        "froude_number": 1.8,
+        "froude_number": 1.88,
         "flow_regime": "Supercritical (Rapid Torrent)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2562,12 +2583,12 @@
           7.745,
           46.015
         ],
-        "arrival_time_min": 22.4,
-        "peak_depth_m": 0.56,
-        "velocity_ms": 1.98,
-        "peak_discharge_m3s": 46.4,
+        "arrival_time_min": 18.4,
+        "peak_depth_m": 0.76,
+        "velocity_ms": 2.43,
+        "peak_discharge_m3s": 77.8,
         "threat_level": "Moderate",
-        "froude_number": 0.85,
+        "froude_number": 0.89,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       },
@@ -2582,12 +2603,12 @@
           7.748,
           46.023
         ],
-        "arrival_time_min": 29.8,
-        "peak_depth_m": 0.57,
-        "velocity_ms": 1.57,
-        "peak_discharge_m3s": 44.4,
+        "arrival_time_min": 24.4,
+        "peak_depth_m": 0.78,
+        "velocity_ms": 1.93,
+        "peak_discharge_m3s": 74.9,
         "threat_level": "Moderate",
-        "froude_number": 0.67,
+        "froude_number": 0.7,
         "flow_regime": "Subcritical (Tranquil)",
         "evacuation_status": "Mandatory Immediate Evacuation"
       }
@@ -2654,7 +2675,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2018,
-            "area_sqkm": 1.64,
+            "area_sqkm": 2.18,
             "label": "July 2018 Pre-Drainage Peak (Extreme Hazard)"
           },
           "geometry": {
@@ -2744,7 +2765,7 @@
           "properties": {
             "type": "lake_polygon",
             "year": 2026,
-            "area_sqkm": 2.11,
+            "area_sqkm": 2.55,
             "label": "2026 Current Monitored Extent"
           },
           "geometry": {
@@ -2796,7 +2817,7 @@
             "elevation_m": 2674.0,
             "breach_width_m": 42,
             "breach_depth_m": 18,
-            "peak_discharge_m3s": 93.7
+            "peak_discharge_m3s": 114.4
           },
           "geometry": {
             "type": "Point",
@@ -2881,12 +2902,12 @@
             "name": "Tr\u00fcebbach Gorge Outflow Choke",
             "chainage_km": 3.8,
             "elevation_m": 2104.0,
-            "arrival_time_min": 5.4,
-            "peak_depth_m": 0.82,
-            "velocity_ms": 6.35,
+            "arrival_time_min": 5.1,
+            "peak_depth_m": 0.93,
+            "velocity_ms": 6.85,
             "threat_level": "Severe",
-            "peak_discharge_m3s": 93.5,
-            "froude_number": 2.24
+            "peak_discharge_m3s": 114.2,
+            "froude_number": 2.27
           },
           "geometry": {
             "type": "Point",
@@ -2905,12 +2926,12 @@
             "name": "Lenk im Simmental Outskirts & Campsite",
             "chainage_km": 9.2,
             "elevation_m": 1220.0,
-            "arrival_time_min": 15.8,
-            "peak_depth_m": 0.72,
-            "velocity_ms": 3.57,
+            "arrival_time_min": 14.7,
+            "peak_depth_m": 0.82,
+            "velocity_ms": 3.86,
             "threat_level": "High",
-            "peak_discharge_m3s": 92.8,
-            "froude_number": 1.34
+            "peak_discharge_m3s": 113.5,
+            "froude_number": 1.36
           },
           "geometry": {
             "type": "Point",
@@ -2929,12 +2950,12 @@
             "name": "Lenk Town Center & Simmenf\u00e4lle Bridge",
             "chainage_km": 14.5,
             "elevation_m": 1068.0,
-            "arrival_time_min": 31.2,
-            "peak_depth_m": 0.87,
-            "velocity_ms": 2.12,
+            "arrival_time_min": 28.9,
+            "peak_depth_m": 0.98,
+            "velocity_ms": 2.29,
             "threat_level": "Moderate",
-            "peak_discharge_m3s": 88.0,
-            "froude_number": 0.73
+            "peak_discharge_m3s": 107.9,
+            "froude_number": 0.74
           },
           "geometry": {
             "type": "Point",
@@ -2953,12 +2974,12 @@
             "name": "St. Stephan Valley Basin",
             "chainage_km": 24.1,
             "elevation_m": 930.0,
-            "arrival_time_min": 72.0,
-            "peak_depth_m": 0.65,
-            "velocity_ms": 1.48,
+            "arrival_time_min": 66.2,
+            "peak_depth_m": 0.74,
+            "velocity_ms": 1.61,
             "threat_level": "Elevated",
-            "peak_discharge_m3s": 67.8,
-            "froude_number": 0.58
+            "peak_discharge_m3s": 83.8,
+            "froude_number": 0.6
           },
           "geometry": {
             "type": "Point",
@@ -2971,12 +2992,12 @@
       ]
     }
   },
-  "foen_2269_validation": {
-    "station_id": "FOEN-2269",
-    "station_name": "Simme bei Lenk",
+  "foen_2219_validation": {
+    "station_id": "FOEN-2219",
+    "station_name": "Simme - Oberried / Lenk",
     "chainage_km": 14.5,
-    "reference": "Swiss Federal Office for the Environment (FOEN / BAFU) Hydrometric Station 2269; Ogier et al. (2021), J. Glaciol., 67(266), 1097-1112; Huss et al. (2019), The Cryosphere, 13(6), 1749-1764",
-    "benchmark_framing": "Reconstructed benchmark hydrograph parameterized from FOEN Station 2269 observed peak discharge (86.4 m3/s) and Ogier et al. (2021) event duration",
+    "reference": "Swiss Federal Office for the Environment (FOEN / BAFU) Hydrometric Station 2219 (Simme - Oberried / Lenk); Ogier et al. (2021), J. Glaciol., 67(266), 1097-1112; Huss et al. (2019), The Cryosphere, 13(6), 1749-1764",
+    "benchmark_framing": "Reconstructed benchmark hydrograph parameterized from FOEN Station 2219 (Simme - Oberried / Lenk) observed peak discharge (86.4 m3/s) and Ogier et al. (2021) event duration",
     "time_hours": [
       0.0,
       1.0,
@@ -3090,32 +3111,32 @@
       3.2,
       3.2,
       3.2,
-      3.41,
-      6.67,
-      18.66,
-      39.97,
-      63.7,
-      81.24,
-      87.91,
-      84.05,
-      73.04,
-      58.91,
-      44.85,
-      32.7,
-      23.16,
-      16.19,
-      11.37,
-      8.19,
-      6.17,
-      4.93,
-      4.18,
-      3.75,
-      3.5,
-      3.36,
-      3.29,
-      3.25,
+      3.52,
+      8.06,
+      23.99,
+      51.59,
+      81.7,
+      103.48,
+      111.29,
+      105.8,
+      91.45,
+      73.36,
+      55.5,
+      40.15,
+      28.15,
+      19.41,
+      13.38,
+      9.41,
+      6.89,
+      5.34,
+      4.42,
+      3.88,
+      3.57,
+      3.4,
+      3.31,
+      3.26,
+      3.23,
       3.22,
-      3.21,
       3.21,
       3.2,
       3.2,
@@ -3132,20 +3153,24 @@
     ],
     "baseflow_m3s": 3.2,
     "peak_obs_m3s": 86.4,
-    "peak_sim_m3s": 87.91,
-    "nse": 0.9988,
-    "rmse_m3s": 0.827,
-    "peak_discharge_error_pct": 1.75,
+    "peak_sim_m3s": 111.29,
+    "nse": 0.8864,
+    "kge": 0.6178,
+    "kge_r": 0.9999,
+    "kge_alpha": 1.2994,
+    "kge_beta": 1.2375,
+    "rmse_m3s": 8.011,
+    "peak_discharge_error_pct": 28.8,
     "arrival_time_obs_min": 660.5,
-    "arrival_time_sim_min": 666.3,
-    "arrival_time_error_min": 5.8,
-    "peak_time_error_min": 5.7,
-    "courant_number_max": 0.247,
-    "diffusive_stability_max": 0.125
+    "arrival_time_sim_min": 663.4,
+    "arrival_time_error_min": 2.9,
+    "peak_time_error_min": 2.8,
+    "courant_number_max": 0.268,
+    "diffusive_stability_max": 0.156
   },
   "manning_sensitivity_faverges": {
     "lake_id": "lake-faverges",
-    "volume_released_mcm": 2.05,
+    "volume_released_mcm": 3.05,
     "roughness_values": [
       0.035,
       0.045,
@@ -3155,66 +3180,66 @@
       {
         "manning_n": 0.035,
         "regime_label": "Smooth Bed / Low Roughness",
-        "courant_number_max": 0.145,
-        "diffusive_stability_max": 0.062,
-        "foen_2269_lenk_14_5km": {
+        "courant_number_max": 0.157,
+        "diffusive_stability_max": 0.078,
+        "foen_2219_lenk_14_5km": {
           "chainage_km": 14.5,
-          "peak_discharge_m3s": 89.8,
-          "peak_depth_m": 0.75,
-          "arrival_time_min": 27.2,
-          "velocity_ms": 2.48,
-          "froude_number": 0.91
+          "peak_discharge_m3s": 112.6,
+          "peak_depth_m": 0.86,
+          "arrival_time_min": 24.9,
+          "velocity_ms": 2.71,
+          "froude_number": 0.93
         },
         "zweisimmen_35_0km": {
           "chainage_km": 35.0,
-          "peak_discharge_m3s": 59.6,
-          "peak_depth_m": 0.48,
-          "arrival_time_min": 114.2,
-          "velocity_ms": 1.39,
-          "froude_number": 0.65
+          "peak_discharge_m3s": 75.9,
+          "peak_depth_m": 0.55,
+          "arrival_time_min": 103.8,
+          "velocity_ms": 1.53,
+          "froude_number": 0.66
         }
       },
       {
         "manning_n": 0.045,
         "regime_label": "Nominal Boulder Gorge",
-        "courant_number_max": 0.124,
-        "diffusive_stability_max": 0.062,
-        "foen_2269_lenk_14_5km": {
+        "courant_number_max": 0.134,
+        "diffusive_stability_max": 0.078,
+        "foen_2219_lenk_14_5km": {
           "chainage_km": 14.5,
-          "peak_discharge_m3s": 88.0,
-          "peak_depth_m": 0.87,
-          "arrival_time_min": 31.2,
-          "velocity_ms": 2.12,
-          "froude_number": 0.73
+          "peak_discharge_m3s": 110.4,
+          "peak_depth_m": 1.0,
+          "arrival_time_min": 28.6,
+          "velocity_ms": 2.31,
+          "froude_number": 0.74
         },
         "zweisimmen_35_0km": {
           "chainage_km": 35.0,
-          "peak_discharge_m3s": 52.8,
-          "peak_depth_m": 0.51,
-          "arrival_time_min": 130.9,
-          "velocity_ms": 1.14,
-          "froude_number": 0.51
+          "peak_discharge_m3s": 67.3,
+          "peak_depth_m": 0.59,
+          "arrival_time_min": 118.9,
+          "velocity_ms": 1.26,
+          "froude_number": 0.52
         }
       },
       {
         "manning_n": 0.06,
         "regime_label": "Dense Macro-Roughness / Debris",
-        "courant_number_max": 0.103,
-        "diffusive_stability_max": 0.062,
-        "foen_2269_lenk_14_5km": {
+        "courant_number_max": 0.112,
+        "diffusive_stability_max": 0.078,
+        "foen_2219_lenk_14_5km": {
           "chainage_km": 14.5,
-          "peak_discharge_m3s": 85.0,
-          "peak_depth_m": 1.01,
-          "arrival_time_min": 36.7,
-          "velocity_ms": 1.75,
-          "froude_number": 0.56
+          "peak_discharge_m3s": 106.8,
+          "peak_depth_m": 1.16,
+          "arrival_time_min": 33.6,
+          "velocity_ms": 1.91,
+          "froude_number": 0.57
         },
         "zweisimmen_35_0km": {
           "chainage_km": 35.0,
-          "peak_discharge_m3s": 45.0,
-          "peak_depth_m": 0.56,
-          "arrival_time_min": 153.2,
-          "velocity_ms": 0.9,
+          "peak_discharge_m3s": 57.4,
+          "peak_depth_m": 0.64,
+          "arrival_time_min": 138.9,
+          "velocity_ms": 0.99,
           "froude_number": 0.39
         }
       }
@@ -3223,29 +3248,29 @@
   "monte_carlo_uncertainty": {
     "lake_faverges": {
       "n_iterations": 10000,
-      "area_sqkm": 1.64,
-      "area_uncertainty_sigma_sqkm": 0.12,
-      "volume_median_mcm": 2.05,
-      "volume_mean_mcm": 2.21,
-      "volume_std_mcm": 0.89,
+      "area_sqkm": 2.25,
+      "area_uncertainty_sigma_sqkm": 0.1299,
+      "volume_median_mcm": 3.04,
+      "volume_mean_mcm": 3.29,
+      "volume_std_mcm": 1.34,
       "confidence_interval_95_mcm": [
-        0.97,
-        4.42
+        1.44,
+        6.65
       ],
-      "relative_uncertainty_pct": 84.4
+      "relative_uncertainty_pct": 85.8
     },
     "gornersee": {
       "n_iterations": 10000,
-      "area_sqkm": 0.63,
-      "area_uncertainty_sigma_sqkm": 0.0912,
-      "volume_median_mcm": 0.61,
-      "volume_mean_mcm": 0.66,
-      "volume_std_mcm": 0.27,
+      "area_sqkm": 1.3,
+      "area_uncertainty_sigma_sqkm": 0.1094,
+      "volume_median_mcm": 1.53,
+      "volume_mean_mcm": 1.65,
+      "volume_std_mcm": 0.66,
       "confidence_interval_95_mcm": [
-        0.28,
-        1.33
+        0.72,
+        3.27
       ],
-      "relative_uncertainty_pct": 85.2
+      "relative_uncertainty_pct": 83.5
     }
   },
   "sobol_sensitivity": {
@@ -3279,20 +3304,20 @@
       "id": "lake-faverges",
       "name": "Lake Faverges (Lac des Faverges)",
       "elevation_m": 2750,
-      "current_area_sqkm": 1.64,
+      "current_area_sqkm": 2.25,
       "growth_rate_pct": 67.1,
-      "estimated_volume_mcm": 2.05,
-      "hazard_score": 84.6,
+      "estimated_volume_mcm": 3.05,
+      "hazard_score": 88.2,
       "danger_tier": "CRITICAL"
     },
     {
       "id": "gornersee",
       "name": "Gornersee (Gorner Lake)",
       "elevation_m": 2530,
-      "current_area_sqkm": 0.63,
+      "current_area_sqkm": 1.3,
       "growth_rate_pct": 53.2,
-      "estimated_volume_mcm": 0.62,
-      "hazard_score": 71.3,
+      "estimated_volume_mcm": 1.54,
+      "hazard_score": 78.7,
       "danger_tier": "ELEVATED"
     },
     {
@@ -3327,12 +3352,12 @@
       "relative_orbit": 139,
       "polarization": "VV + VH",
       "sar_otsu_threshold_db": -17.46,
-      "extracted_area_sqkm": 1.6407,
+      "extracted_area_sqkm": 2.2516,
       "optical_pair_id": "S2B_MSIL2A_20180709T103019_R108_T32TLS_20201011T135436",
-      "fusion_agreement_iou": 0.4577,
-      "sorensen_dice": 0.628,
+      "fusion_agreement_iou": 0.6115,
+      "sorensen_dice": 0.7589,
       "speckle_filter": "Enhanced Lee 7x7",
-      "terrain_masking": "RSLM + 6 deg Slope Gate"
+      "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
     },
     {
       "scene_id": "S1B_IW_GRDH_1SDV_20180728T172234_20180728T172259_012014_0161E3",
@@ -3343,13 +3368,13 @@
       "orbit_pass": "Ascending",
       "relative_orbit": 88,
       "polarization": "VV + VH",
-      "sar_otsu_threshold_db": -17.63,
-      "extracted_area_sqkm": 1.6028,
+      "sar_otsu_threshold_db": -17.64,
+      "extracted_area_sqkm": 2.1958,
       "optical_pair_id": "S2B_MSIL2A_20180729T103019_R108_T32TLS_20201011T212821",
-      "fusion_agreement_iou": 0.4651,
-      "sorensen_dice": 0.6349,
+      "fusion_agreement_iou": 0.6245,
+      "sorensen_dice": 0.7688,
       "speckle_filter": "Enhanced Lee 7x7",
-      "terrain_masking": "RSLM + 6 deg Slope Gate"
+      "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
     },
     {
       "scene_id": "S1A_IW_GRDH_1SDV_20180815T172322_20180815T172347_023260_028751",
@@ -3361,12 +3386,1745 @@
       "relative_orbit": 88,
       "polarization": "VV + VH",
       "sar_otsu_threshold_db": -14.62,
-      "extracted_area_sqkm": 0.626,
+      "extracted_area_sqkm": 1.2985,
       "optical_pair_id": "S2B_MSIL2A_20180815T102019_R065_T32TMS_20201011T021525",
-      "fusion_agreement_iou": 0.2004,
-      "sorensen_dice": 0.3338,
+      "fusion_agreement_iou": 0.3984,
+      "sorensen_dice": 0.5698,
       "speckle_filter": "Enhanced Lee 7x7",
-      "terrain_masking": "RSLM + 6 deg Slope Gate"
+      "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
     }
-  ]
+  ],
+  "manning_kge_sweep_foen2219": [
+    {
+      "manning_n": 0.035,
+      "peak_sim_m3s": 111.31,
+      "nse": 0.8865,
+      "kge": 0.6178,
+      "kge_r": 1.0,
+      "kge_alpha": 1.2995,
+      "kge_beta": 1.2375,
+      "rmse_m3s": 8.009,
+      "arrival_time_error_min": 1.7
+    },
+    {
+      "manning_n": 0.045,
+      "peak_sim_m3s": 111.29,
+      "nse": 0.8864,
+      "kge": 0.6178,
+      "kge_r": 0.9999,
+      "kge_alpha": 1.2994,
+      "kge_beta": 1.2375,
+      "rmse_m3s": 8.011,
+      "arrival_time_error_min": 2.9
+    },
+    {
+      "manning_n": 0.06,
+      "peak_sim_m3s": 111.12,
+      "nse": 0.8842,
+      "kge": 0.618,
+      "kge_r": 0.999,
+      "kge_alpha": 1.2992,
+      "kge_beta": 1.2375,
+      "rmse_m3s": 8.087,
+      "arrival_time_error_min": 9.1
+    }
+  ],
+  "grid_convergence_faverges": {
+    "lake_id": "lake-faverges",
+    "volume_released_mcm": 3.05,
+    "manning_n": 0.045,
+    "discretizations": {
+      "dx_50m": {
+        "dx_m": 50.0,
+        "dt_s": 0.7049,
+        "courant_number_max": 0.189,
+        "diffusive_stability_max": 0.22,
+        "vol_in_m3": 267237.7,
+        "vol_out_m3": 267235.1,
+        "mass_conservation_error_pct": 0.001,
+        "lenk_14_5km": {
+          "peak_discharge_m3s": 111.8,
+          "peak_discharge_exact_m3s": 111.768,
+          "peak_depth_m": 1.0,
+          "arrival_time_min": 29.2
+        },
+        "zweisimmen_35_0km": {
+          "peak_discharge_m3s": 69.1,
+          "peak_discharge_exact_m3s": 69.134,
+          "peak_depth_m": 0.6,
+          "arrival_time_min": 120.0
+        }
+      },
+      "dx_100m": {
+        "dx_m": 100.0,
+        "dt_s": 1.0,
+        "courant_number_max": 0.134,
+        "diffusive_stability_max": 0.078,
+        "vol_in_m3": 267237.7,
+        "vol_out_m3": 267234.7,
+        "mass_conservation_error_pct": 0.0011,
+        "lenk_14_5km": {
+          "peak_discharge_m3s": 110.4,
+          "peak_discharge_exact_m3s": 110.425,
+          "peak_depth_m": 1.0,
+          "arrival_time_min": 28.6
+        },
+        "zweisimmen_35_0km": {
+          "peak_discharge_m3s": 67.3,
+          "peak_discharge_exact_m3s": 67.268,
+          "peak_depth_m": 0.59,
+          "arrival_time_min": 118.9
+        }
+      },
+      "dx_200m": {
+        "dx_m": 200.0,
+        "dt_s": 1.0,
+        "courant_number_max": 0.067,
+        "diffusive_stability_max": 0.02,
+        "vol_in_m3": 267237.7,
+        "vol_out_m3": 267233.7,
+        "mass_conservation_error_pct": 0.0015,
+        "lenk_14_5km": {
+          "peak_discharge_m3s": 108.1,
+          "peak_discharge_exact_m3s": 108.078,
+          "peak_depth_m": 0.98,
+          "arrival_time_min": 27.3
+        },
+        "zweisimmen_35_0km": {
+          "peak_discharge_m3s": 63.9,
+          "peak_discharge_exact_m3s": 63.929,
+          "peak_depth_m": 0.58,
+          "arrival_time_min": 116.7
+        }
+      }
+    },
+    "discretization_drift_pct": {
+      "lenk_100m_vs_50m_pct": 1.2,
+      "zweisimmen_100m_vs_50m_pct": 2.7,
+      "lenk_200m_vs_50m_pct": 3.3,
+      "zweisimmen_200m_vs_50m_pct": 7.53
+    }
+  },
+  "huss2007_gornersee_crosscheck": {
+    "gornersee_volume_mcm": 1.54,
+    "huss2007_formula": "Q_max = 10 * V_MCM^(2/3)",
+    "huss2007_q_max_m3s": 13.34,
+    "nye_clarke_q_peak_m3s": 79.82,
+    "ratio_nye_clarke_to_huss2007": 5.99
+  },
+  "advanced_benchmarks": {
+    "timestamp": "2026-11-29T09:51:47Z",
+    "proposed_candidate_d": {
+      "Faverges Pre": {
+        "iou_jaccard": 0.6115,
+        "dice_coefficient": 0.7589,
+        "precision": 0.9546,
+        "recall": 0.6298,
+        "commission_error_pct": 4.54,
+        "omission_error_pct": 37.02,
+        "shadow_commission_error_pct": 0.0,
+        "relative_area_error_pct": 34.02,
+        "tp_pixels": 21494,
+        "fp_pixels": 1022,
+        "fn_pixels": 12633,
+        "tn_pixels": 92317,
+        "shadow_fp_pixels": 0,
+        "shadow_total_pixels": 90268,
+        "extracted_area_sqkm": 2.2516,
+        "ground_truth_area_sqkm": 3.4127,
+        "wall_clock_ms": 76.62,
+        "threshold_db": -17.46,
+        "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Hysteresis Dual-Pol Otsu)"
+      },
+      "Faverges Post": {
+        "iou_jaccard": 0.6245,
+        "dice_coefficient": 0.7688,
+        "precision": 0.9901,
+        "recall": 0.6284,
+        "commission_error_pct": 0.99,
+        "omission_error_pct": 37.16,
+        "shadow_commission_error_pct": 0.0,
+        "relative_area_error_pct": 36.54,
+        "tp_pixels": 21741,
+        "fp_pixels": 217,
+        "fn_pixels": 12858,
+        "tn_pixels": 93368,
+        "shadow_fp_pixels": 0,
+        "shadow_total_pixels": 90748,
+        "extracted_area_sqkm": 2.1958,
+        "ground_truth_area_sqkm": 3.4599,
+        "threshold_db": -17.64
+      },
+      "Gornersee": {
+        "iou_jaccard": 0.3984,
+        "dice_coefficient": 0.5698,
+        "precision": 0.6099,
+        "recall": 0.5347,
+        "commission_error_pct": 39.01,
+        "omission_error_pct": 46.53,
+        "shadow_commission_error_pct": 0.0,
+        "relative_area_error_pct": 12.33,
+        "tp_pixels": 7919,
+        "fp_pixels": 5066,
+        "fn_pixels": 6892,
+        "tn_pixels": 87412,
+        "shadow_fp_pixels": 0,
+        "shadow_total_pixels": 84700,
+        "extracted_area_sqkm": 1.2985,
+        "ground_truth_area_sqkm": 1.4811,
+        "threshold_db": -14.62,
+        "wall_clock_ms": 96.02,
+        "method_name": "Proposed Pipeline (Enhanced Lee + RSLM + Hysteresis Dual-Pol Otsu)"
+      }
+    },
+    "otsu_baselines": {
+      "global_otsu": {
+        "Faverges Pre": {
+          "iou_jaccard": 0.2195,
+          "dice_coefficient": 0.3599,
+          "precision": 0.2855,
+          "recall": 0.4867,
+          "commission_error_pct": 71.45,
+          "omission_error_pct": 51.33,
+          "shadow_commission_error_pct": 44.18,
+          "relative_area_error_pct": 70.47,
+          "tp_pixels": 16611,
+          "fp_pixels": 41564,
+          "fn_pixels": 17516,
+          "tn_pixels": 51775,
+          "shadow_fp_pixels": 39876,
+          "shadow_total_pixels": 90268,
+          "extracted_area_sqkm": 5.8175,
+          "ground_truth_area_sqkm": 3.4127,
+          "wall_clock_ms": 2.91,
+          "threshold_db": -18.06
+        },
+        "Faverges Post": {
+          "iou_jaccard": 0.2272,
+          "dice_coefficient": 0.3703,
+          "precision": 0.2947,
+          "recall": 0.498,
+          "commission_error_pct": 70.53,
+          "omission_error_pct": 50.2,
+          "shadow_commission_error_pct": 43.93,
+          "relative_area_error_pct": 69.0,
+          "tp_pixels": 17230,
+          "fp_pixels": 41243,
+          "fn_pixels": 17369,
+          "tn_pixels": 52342,
+          "shadow_fp_pixels": 39865,
+          "shadow_total_pixels": 90748,
+          "extracted_area_sqkm": 5.8473,
+          "ground_truth_area_sqkm": 3.4599,
+          "wall_clock_ms": 1.44,
+          "threshold_db": -17.97
+        },
+        "Gornersee": {
+          "iou_jaccard": 0.0864,
+          "dice_coefficient": 0.159,
+          "precision": 0.1027,
+          "recall": 0.3518,
+          "commission_error_pct": 89.73,
+          "omission_error_pct": 64.82,
+          "shadow_commission_error_pct": 48.77,
+          "relative_area_error_pct": 242.37,
+          "tp_pixels": 5210,
+          "fp_pixels": 45498,
+          "fn_pixels": 9601,
+          "tn_pixels": 46980,
+          "shadow_fp_pixels": 41310,
+          "shadow_total_pixels": 84700,
+          "extracted_area_sqkm": 5.0708,
+          "ground_truth_area_sqkm": 1.4811,
+          "wall_clock_ms": 2.66,
+          "threshold_db": -15.98
+        }
+      },
+      "split_otsu": {
+        "Faverges Pre": {
+          "iou_jaccard": 0.2036,
+          "dice_coefficient": 0.3383,
+          "precision": 0.2617,
+          "recall": 0.478,
+          "commission_error_pct": 73.83,
+          "omission_error_pct": 52.2,
+          "shadow_commission_error_pct": 49.15,
+          "relative_area_error_pct": 82.65,
+          "tp_pixels": 16314,
+          "fp_pixels": 46019,
+          "fn_pixels": 17813,
+          "tn_pixels": 47320,
+          "shadow_fp_pixels": 44363,
+          "shadow_total_pixels": 90268,
+          "extracted_area_sqkm": 6.2333,
+          "ground_truth_area_sqkm": 3.4127,
+          "wall_clock_ms": 8.05
+        },
+        "Faverges Post": {
+          "iou_jaccard": 0.2093,
+          "dice_coefficient": 0.3461,
+          "precision": 0.2673,
+          "recall": 0.4908,
+          "commission_error_pct": 73.27,
+          "omission_error_pct": 50.92,
+          "shadow_commission_error_pct": 49.58,
+          "relative_area_error_pct": 83.61,
+          "tp_pixels": 16982,
+          "fp_pixels": 46546,
+          "fn_pixels": 17617,
+          "tn_pixels": 47039,
+          "shadow_fp_pixels": 44990,
+          "shadow_total_pixels": 90748,
+          "extracted_area_sqkm": 6.3528,
+          "ground_truth_area_sqkm": 3.4599,
+          "wall_clock_ms": 3.03
+        },
+        "Gornersee": {
+          "iou_jaccard": 0.1101,
+          "dice_coefficient": 0.1984,
+          "precision": 0.1294,
+          "recall": 0.4253,
+          "commission_error_pct": 87.06,
+          "omission_error_pct": 57.47,
+          "shadow_commission_error_pct": 45.33,
+          "relative_area_error_pct": 228.77,
+          "tp_pixels": 6299,
+          "fp_pixels": 42395,
+          "fn_pixels": 8512,
+          "tn_pixels": 50083,
+          "shadow_fp_pixels": 38396,
+          "shadow_total_pixels": 84700,
+          "extracted_area_sqkm": 4.8694,
+          "ground_truth_area_sqkm": 1.4811,
+          "wall_clock_ms": 13.66
+        }
+      }
+    },
+    "random_forest_in_sample_upper_bound": {
+      "Faverges Pre": {
+        "iou_jaccard": 0.9163,
+        "dice_coefficient": 0.9563,
+        "precision": 0.9345,
+        "recall": 0.9792,
+        "commission_error_pct": 6.55,
+        "omission_error_pct": 2.08,
+        "shadow_commission_error_pct": 0.01,
+        "relative_area_error_pct": 4.79,
+        "tp_pixels": 33417,
+        "fp_pixels": 2344,
+        "fn_pixels": 710,
+        "tn_pixels": 90995,
+        "shadow_fp_pixels": 8,
+        "shadow_total_pixels": 90268,
+        "extracted_area_sqkm": 3.5761,
+        "ground_truth_area_sqkm": 3.4127,
+        "wall_clock_ms": 320.68
+      },
+      "Faverges Post": {
+        "iou_jaccard": 0.9537,
+        "dice_coefficient": 0.9763,
+        "precision": 0.9697,
+        "recall": 0.983,
+        "commission_error_pct": 3.03,
+        "omission_error_pct": 1.7,
+        "shadow_commission_error_pct": 0.15,
+        "relative_area_error_pct": 1.36,
+        "tp_pixels": 34010,
+        "fp_pixels": 1061,
+        "fn_pixels": 589,
+        "tn_pixels": 92524,
+        "shadow_fp_pixels": 134,
+        "shadow_total_pixels": 90748,
+        "extracted_area_sqkm": 3.5071,
+        "ground_truth_area_sqkm": 3.4599,
+        "wall_clock_ms": 122.6
+      },
+      "Gornersee": {
+        "iou_jaccard": 0.6408,
+        "dice_coefficient": 0.7811,
+        "precision": 0.6579,
+        "recall": 0.961,
+        "commission_error_pct": 34.21,
+        "omission_error_pct": 3.9,
+        "shadow_commission_error_pct": 0.62,
+        "relative_area_error_pct": 46.09,
+        "tp_pixels": 14234,
+        "fp_pixels": 7403,
+        "fn_pixels": 577,
+        "tn_pixels": 85075,
+        "shadow_fp_pixels": 526,
+        "shadow_total_pixels": 84700,
+        "extracted_area_sqkm": 2.1637,
+        "ground_truth_area_sqkm": 1.4811,
+        "wall_clock_ms": 301.41
+      }
+    },
+    "random_forest_cross_basin_lolo": {
+      "physics_vv_vh_slope_rslm": {
+        "features": [
+          "sigma0_VV",
+          "sigma0_VH",
+          "slope_deg",
+          "cos_theta_loc",
+          "rslm_exclusion"
+        ],
+        "scenes": {
+          "Faverges Pre": {
+            "iou_jaccard": 0.5045,
+            "dice_coefficient": 0.6707,
+            "precision": 0.9037,
+            "recall": 0.5332,
+            "commission_error_pct": 9.63,
+            "omission_error_pct": 46.68,
+            "shadow_commission_error_pct": 0.02,
+            "relative_area_error_pct": 41.01,
+            "tp_pixels": 18195,
+            "fp_pixels": 1938,
+            "fn_pixels": 15932,
+            "tn_pixels": 91401,
+            "shadow_fp_pixels": 20,
+            "shadow_total_pixels": 90268,
+            "extracted_area_sqkm": 2.0133,
+            "ground_truth_area_sqkm": 3.4127,
+            "train_lake": "Gornersee (100% pixels)",
+            "train_pixels": 107289,
+            "train_ms": 2111.46,
+            "infer_ms": 132.94,
+            "wall_clock_ms": 2244.4
+          },
+          "Faverges Post": {
+            "iou_jaccard": 0.6176,
+            "dice_coefficient": 0.7636,
+            "precision": 0.9311,
+            "recall": 0.6472,
+            "commission_error_pct": 6.89,
+            "omission_error_pct": 35.28,
+            "shadow_commission_error_pct": 0.0,
+            "relative_area_error_pct": 30.5,
+            "tp_pixels": 22392,
+            "fp_pixels": 1656,
+            "fn_pixels": 12207,
+            "tn_pixels": 91929,
+            "shadow_fp_pixels": 2,
+            "shadow_total_pixels": 90748,
+            "extracted_area_sqkm": 2.4048,
+            "ground_truth_area_sqkm": 3.4599,
+            "train_lake": "Gornersee (100% pixels)",
+            "train_pixels": 107289,
+            "train_ms": 2111.46,
+            "infer_ms": 125.7,
+            "wall_clock_ms": 2237.17
+          },
+          "Gornersee": {
+            "iou_jaccard": 0.001,
+            "dice_coefficient": 0.002,
+            "precision": 0.6522,
+            "recall": 0.001,
+            "commission_error_pct": 34.78,
+            "omission_error_pct": 99.9,
+            "shadow_commission_error_pct": 0.0,
+            "relative_area_error_pct": 99.84,
+            "tp_pixels": 15,
+            "fp_pixels": 8,
+            "fn_pixels": 14796,
+            "tn_pixels": 92470,
+            "shadow_fp_pixels": 0,
+            "shadow_total_pixels": 84700,
+            "extracted_area_sqkm": 0.0023,
+            "ground_truth_area_sqkm": 1.4811,
+            "train_lake": "Faverges Pre (100% pixels)",
+            "train_pixels": 127466,
+            "train_ms": 1778.8,
+            "infer_ms": 92.68,
+            "wall_clock_ms": 1871.48
+          }
+        }
+      },
+      "wangchuk_bolch_with_dem": {
+        "features": [
+          "sigma0_VV",
+          "sigma0_VH",
+          "VH-VV",
+          "DEM_elev_m",
+          "slope_deg"
+        ],
+        "scenes": {
+          "Faverges Pre": {
+            "iou_jaccard": 0.0014,
+            "dice_coefficient": 0.0028,
+            "precision": 0.254,
+            "recall": 0.0014,
+            "commission_error_pct": 74.6,
+            "omission_error_pct": 99.86,
+            "shadow_commission_error_pct": 0.0,
+            "relative_area_error_pct": 99.45,
+            "tp_pixels": 48,
+            "fp_pixels": 141,
+            "fn_pixels": 34079,
+            "tn_pixels": 93198,
+            "shadow_fp_pixels": 1,
+            "shadow_total_pixels": 90268,
+            "extracted_area_sqkm": 0.0189,
+            "ground_truth_area_sqkm": 3.4127,
+            "train_lake": "Gornersee (100% pixels)",
+            "train_pixels": 107289,
+            "train_ms": 2297.23,
+            "infer_ms": 101.74,
+            "wall_clock_ms": 2398.97
+          },
+          "Faverges Post": {
+            "iou_jaccard": 0.0003,
+            "dice_coefficient": 0.0005,
+            "precision": 0.0292,
+            "recall": 0.0003,
+            "commission_error_pct": 97.08,
+            "omission_error_pct": 99.97,
+            "shadow_commission_error_pct": 0.0,
+            "relative_area_error_pct": 99.11,
+            "tp_pixels": 9,
+            "fp_pixels": 299,
+            "fn_pixels": 34590,
+            "tn_pixels": 93286,
+            "shadow_fp_pixels": 0,
+            "shadow_total_pixels": 90748,
+            "extracted_area_sqkm": 0.0308,
+            "ground_truth_area_sqkm": 3.4599,
+            "train_lake": "Gornersee (100% pixels)",
+            "train_pixels": 107289,
+            "train_ms": 2297.23,
+            "infer_ms": 101.76,
+            "wall_clock_ms": 2398.98
+          },
+          "Gornersee": {
+            "iou_jaccard": 0.0015,
+            "dice_coefficient": 0.003,
+            "precision": 0.7097,
+            "recall": 0.0015,
+            "commission_error_pct": 29.03,
+            "omission_error_pct": 99.85,
+            "shadow_commission_error_pct": 0.0,
+            "relative_area_error_pct": 99.79,
+            "tp_pixels": 22,
+            "fp_pixels": 9,
+            "fn_pixels": 14789,
+            "tn_pixels": 92469,
+            "shadow_fp_pixels": 0,
+            "shadow_total_pixels": 84700,
+            "extracted_area_sqkm": 0.0031,
+            "ground_truth_area_sqkm": 1.4811,
+            "train_lake": "Faverges Pre (100% pixels)",
+            "train_pixels": 127466,
+            "train_ms": 2794.67,
+            "infer_ms": 92.83,
+            "wall_clock_ms": 2887.5
+          }
+        }
+      }
+    },
+    "kittler_illingworth_met": {
+      "global_met": {
+        "Faverges Pre": {
+          "iou_jaccard": 0.2677,
+          "dice_coefficient": 0.4224,
+          "precision": 0.2677,
+          "recall": 0.9998,
+          "commission_error_pct": 73.23,
+          "omission_error_pct": 0.02,
+          "shadow_commission_error_pct": 99.72,
+          "relative_area_error_pct": 273.41,
+          "tp_pixels": 34119,
+          "fp_pixels": 93313,
+          "fn_pixels": 8,
+          "tn_pixels": 26,
+          "shadow_fp_pixels": 90015,
+          "shadow_total_pixels": 90268,
+          "extracted_area_sqkm": 12.7432,
+          "ground_truth_area_sqkm": 3.4127,
+          "threshold_db": 1.87,
+          "criterion_j_min": 4.2363,
+          "wall_clock_ms": 14.38,
+          "coupled_volume_mcm": 26.64,
+          "coupled_foen_peak_sim_m3s": 387.58,
+          "coupled_foen_nse": -15.6363,
+          "coupled_foen_kge": -3.6278
+        },
+        "Faverges Post": {
+          "iou_jaccard": 0.2699,
+          "dice_coefficient": 0.4251,
+          "precision": 0.2699,
+          "recall": 0.9999,
+          "commission_error_pct": 73.01,
+          "omission_error_pct": 0.01,
+          "shadow_commission_error_pct": 99.65,
+          "relative_area_error_pct": 270.43,
+          "tp_pixels": 34595,
+          "fp_pixels": 93569,
+          "fn_pixels": 4,
+          "tn_pixels": 16,
+          "shadow_fp_pixels": 90434,
+          "shadow_total_pixels": 90748,
+          "extracted_area_sqkm": 12.8164,
+          "ground_truth_area_sqkm": 3.4599,
+          "threshold_db": 2.14,
+          "criterion_j_min": 4.184,
+          "wall_clock_ms": 12.35
+        },
+        "Gornersee": {
+          "iou_jaccard": 0.138,
+          "dice_coefficient": 0.2425,
+          "precision": 0.138,
+          "recall": 0.9976,
+          "commission_error_pct": 86.2,
+          "omission_error_pct": 0.24,
+          "shadow_commission_error_pct": 99.04,
+          "relative_area_error_pct": 622.78,
+          "tp_pixels": 14776,
+          "fp_pixels": 92275,
+          "fn_pixels": 35,
+          "tn_pixels": 203,
+          "shadow_fp_pixels": 83883,
+          "shadow_total_pixels": 84700,
+          "extracted_area_sqkm": 10.7051,
+          "ground_truth_area_sqkm": 1.4811,
+          "threshold_db": -1.28,
+          "criterion_j_min": 3.9303,
+          "wall_clock_ms": 12.3
+        }
+      },
+      "m_valid_met": {
+        "Faverges Pre": {
+          "iou_jaccard": 0.9056,
+          "dice_coefficient": 0.9505,
+          "precision": 0.9113,
+          "recall": 0.9931,
+          "commission_error_pct": 8.87,
+          "omission_error_pct": 0.69,
+          "shadow_commission_error_pct": 0.0,
+          "relative_area_error_pct": 8.98,
+          "tp_pixels": 33893,
+          "fp_pixels": 3298,
+          "fn_pixels": 234,
+          "tn_pixels": 90041,
+          "shadow_fp_pixels": 0,
+          "shadow_total_pixels": 90268,
+          "extracted_area_sqkm": 3.7191,
+          "ground_truth_area_sqkm": 3.4127,
+          "threshold_db": 1.99,
+          "criterion_j_min": 4.1871,
+          "wall_clock_ms": 11.32,
+          "coupled_volume_mcm": 5.72,
+          "coupled_foen_peak_sim_m3s": 160.69,
+          "coupled_foen_nse": -0.0084,
+          "coupled_foen_kge": -0.1397
+        },
+        "Faverges Post": {
+          "iou_jaccard": 0.9089,
+          "dice_coefficient": 0.9523,
+          "precision": 0.9162,
+          "recall": 0.9913,
+          "commission_error_pct": 8.38,
+          "omission_error_pct": 0.87,
+          "shadow_commission_error_pct": 0.0,
+          "relative_area_error_pct": 8.19,
+          "tp_pixels": 34297,
+          "fp_pixels": 3135,
+          "fn_pixels": 302,
+          "tn_pixels": 90450,
+          "shadow_fp_pixels": 0,
+          "shadow_total_pixels": 90748,
+          "extracted_area_sqkm": 3.7432,
+          "ground_truth_area_sqkm": 3.4599,
+          "threshold_db": 2.0,
+          "criterion_j_min": 4.1487,
+          "wall_clock_ms": 17.93
+        },
+        "Gornersee": {
+          "iou_jaccard": 0.6096,
+          "dice_coefficient": 0.7574,
+          "precision": 0.6276,
+          "recall": 0.955,
+          "commission_error_pct": 37.24,
+          "omission_error_pct": 4.5,
+          "shadow_commission_error_pct": 0.0,
+          "relative_area_error_pct": 52.16,
+          "tp_pixels": 14144,
+          "fp_pixels": 8392,
+          "fn_pixels": 667,
+          "tn_pixels": 84086,
+          "shadow_fp_pixels": 0,
+          "shadow_total_pixels": 84700,
+          "extracted_area_sqkm": 2.2536,
+          "ground_truth_area_sqkm": 1.4811,
+          "threshold_db": -2.04,
+          "criterion_j_min": 3.678,
+          "wall_clock_ms": 9.59
+        }
+      }
+    },
+    "mcnemar_significance": {
+      "Faverges Pre": {
+        "global_otsu": {
+          "n10_proposed_only_correct": 46812,
+          "n01_comparator_only_correct": 1387,
+          "n11_both_correct": 66999,
+          "n00_both_wrong": 12268,
+          "accuracy_proposed": 0.8929,
+          "accuracy_comparator": 0.5365,
+          "chi2_continuity_corrected": 42808.77,
+          "chi2_uncorrected": 42810.65,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Global Otsu"
+        },
+        "split_otsu": {
+          "n10_proposed_only_correct": 51891,
+          "n01_comparator_only_correct": 1714,
+          "n11_both_correct": 61920,
+          "n00_both_wrong": 11941,
+          "accuracy_proposed": 0.8929,
+          "accuracy_comparator": 0.4992,
+          "chi2_continuity_corrected": 46966.35,
+          "chi2_uncorrected": 46968.22,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Split-Based Otsu"
+        },
+        "met_global_met": {
+          "n10_proposed_only_correct": 92291,
+          "n01_comparator_only_correct": 12625,
+          "n11_both_correct": 21520,
+          "n00_both_wrong": 1030,
+          "accuracy_proposed": 0.8929,
+          "accuracy_comparator": 0.2679,
+          "chi2_continuity_corrected": 60491.37,
+          "chi2_uncorrected": 60492.89,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Kittler-Illingworth MET (Global)"
+        },
+        "met_m_valid_met": {
+          "n10_proposed_only_correct": 2276,
+          "n01_comparator_only_correct": 12399,
+          "n11_both_correct": 111535,
+          "n00_both_wrong": 1256,
+          "accuracy_proposed": 0.8929,
+          "accuracy_comparator": 0.9723,
+          "chi2_continuity_corrected": 6981.59,
+          "chi2_uncorrected": 6982.97,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_comparator",
+          "comparator_label": "Kittler-Illingworth MET (M_valid)"
+        },
+        "lolo_rf_physics": {
+          "n10_proposed_only_correct": 10862,
+          "n01_comparator_only_correct": 6647,
+          "n11_both_correct": 102949,
+          "n00_both_wrong": 7008,
+          "accuracy_proposed": 0.8929,
+          "accuracy_comparator": 0.8598,
+          "chi2_continuity_corrected": 1014.21,
+          "chi2_uncorrected": 1014.69,
+          "p_value": 1.4643039931201327e-222,
+          "log10_p_value": -221.83,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Random Forest (Cross-Basin LOLO, Physics)"
+        },
+        "lolo_rf_with_dem": {
+          "n10_proposed_only_correct": 21635,
+          "n01_comparator_only_correct": 1070,
+          "n11_both_correct": 92176,
+          "n00_both_wrong": 12585,
+          "accuracy_proposed": 0.8929,
+          "accuracy_comparator": 0.7315,
+          "chi2_continuity_corrected": 18624.89,
+          "chi2_uncorrected": 18626.7,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Random Forest (Cross-Basin LOLO, w/ DEM)"
+        }
+      },
+      "Faverges Post": {
+        "global_otsu": {
+          "n10_proposed_only_correct": 46495,
+          "n01_comparator_only_correct": 958,
+          "n11_both_correct": 68614,
+          "n00_both_wrong": 12117,
+          "accuracy_proposed": 0.898,
+          "accuracy_comparator": 0.5428,
+          "chi2_continuity_corrected": 43696.44,
+          "chi2_uncorrected": 43698.36,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Global Otsu"
+        },
+        "split_otsu": {
+          "n10_proposed_only_correct": 52274,
+          "n01_comparator_only_correct": 1186,
+          "n11_both_correct": 62835,
+          "n00_both_wrong": 11889,
+          "accuracy_proposed": 0.898,
+          "accuracy_comparator": 0.4994,
+          "chi2_continuity_corrected": 48819.33,
+          "chi2_uncorrected": 48821.24,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Split-Based Otsu"
+        },
+        "met_global_met": {
+          "n10_proposed_only_correct": 93352,
+          "n01_comparator_only_correct": 12854,
+          "n11_both_correct": 21757,
+          "n00_both_wrong": 221,
+          "accuracy_proposed": 0.898,
+          "accuracy_comparator": 0.27,
+          "chi2_continuity_corrected": 61011.31,
+          "chi2_uncorrected": 61012.82,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Kittler-Illingworth MET (Global)"
+        },
+        "met_m_valid_met": {
+          "n10_proposed_only_correct": 2918,
+          "n01_comparator_only_correct": 12556,
+          "n11_both_correct": 112191,
+          "n00_both_wrong": 519,
+          "accuracy_proposed": 0.898,
+          "accuracy_comparator": 0.9732,
+          "chi2_continuity_corrected": 6001.79,
+          "chi2_uncorrected": 6003.04,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_comparator",
+          "comparator_label": "Kittler-Illingworth MET (M_valid)"
+        },
+        "lolo_rf_physics": {
+          "n10_proposed_only_correct": 9624,
+          "n01_comparator_only_correct": 8836,
+          "n11_both_correct": 105485,
+          "n00_both_wrong": 4239,
+          "accuracy_proposed": 0.898,
+          "accuracy_comparator": 0.8919,
+          "chi2_continuity_corrected": 33.55,
+          "chi2_uncorrected": 33.64,
+          "p_value": 6.938577206532466e-09,
+          "log10_p_value": -8.16,
+          "p_value_formatted": "6.94e-09",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Random Forest (Cross-Basin LOLO, Physics)"
+        },
+        "lolo_rf_with_dem": {
+          "n10_proposed_only_correct": 22040,
+          "n01_comparator_only_correct": 226,
+          "n11_both_correct": 93069,
+          "n00_both_wrong": 12849,
+          "accuracy_proposed": 0.898,
+          "accuracy_comparator": 0.7278,
+          "chi2_continuity_corrected": 21369.22,
+          "chi2_uncorrected": 21371.18,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Random Forest (Cross-Basin LOLO, w/ DEM)"
+        }
+      },
+      "Gornersee": {
+        "global_otsu": {
+          "n10_proposed_only_correct": 46179,
+          "n01_comparator_only_correct": 3038,
+          "n11_both_correct": 49152,
+          "n00_both_wrong": 8920,
+          "accuracy_proposed": 0.8885,
+          "accuracy_comparator": 0.4864,
+          "chi2_continuity_corrected": 37813.35,
+          "chi2_uncorrected": 37815.1,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Global Otsu"
+        },
+        "split_otsu": {
+          "n10_proposed_only_correct": 42571,
+          "n01_comparator_only_correct": 3622,
+          "n11_both_correct": 52760,
+          "n00_both_wrong": 8336,
+          "accuracy_proposed": 0.8885,
+          "accuracy_comparator": 0.5255,
+          "chi2_continuity_corrected": 32839.32,
+          "chi2_uncorrected": 32841.01,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Split-Based Otsu"
+        },
+        "met_global_met": {
+          "n10_proposed_only_correct": 87209,
+          "n01_comparator_only_correct": 6857,
+          "n11_both_correct": 8122,
+          "n00_both_wrong": 5101,
+          "accuracy_proposed": 0.8885,
+          "accuracy_comparator": 0.1396,
+          "chi2_continuity_corrected": 68635.67,
+          "chi2_uncorrected": 68637.38,
+          "p_value": 0.0,
+          "log10_p_value": -Infinity,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Kittler-Illingworth MET (Global)"
+        },
+        "met_m_valid_met": {
+          "n10_proposed_only_correct": 3326,
+          "n01_comparator_only_correct": 6225,
+          "n11_both_correct": 92005,
+          "n00_both_wrong": 5733,
+          "accuracy_proposed": 0.8885,
+          "accuracy_comparator": 0.9156,
+          "chi2_continuity_corrected": 879.32,
+          "chi2_uncorrected": 879.93,
+          "p_value": 3.069283386252211e-193,
+          "log10_p_value": -192.51,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_comparator",
+          "comparator_label": "Kittler-Illingworth MET (M_valid)"
+        },
+        "lolo_rf_physics": {
+          "n10_proposed_only_correct": 7912,
+          "n01_comparator_only_correct": 5066,
+          "n11_both_correct": 87419,
+          "n00_both_wrong": 6892,
+          "accuracy_proposed": 0.8885,
+          "accuracy_comparator": 0.862,
+          "chi2_continuity_corrected": 623.67,
+          "chi2_uncorrected": 624.11,
+          "p_value": 1.1883663097954812e-137,
+          "log10_p_value": -136.93,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Random Forest (Cross-Basin LOLO, Physics)"
+        },
+        "lolo_rf_with_dem": {
+          "n10_proposed_only_correct": 7898,
+          "n01_comparator_only_correct": 5058,
+          "n11_both_correct": 87433,
+          "n00_both_wrong": 6900,
+          "accuracy_proposed": 0.8885,
+          "accuracy_comparator": 0.8621,
+          "chi2_continuity_corrected": 622.1,
+          "chi2_uncorrected": 622.54,
+          "p_value": 2.612924334271765e-137,
+          "log10_p_value": -136.58,
+          "p_value_formatted": "< 1e-16",
+          "statistically_significant_p_lt_0_001": true,
+          "accuracy_direction": "favors_proposed",
+          "comparator_label": "Random Forest (Cross-Basin LOLO, w/ DEM)"
+        }
+      }
+    },
+    "spatial_block_bootstrap_95ci": {
+      "Faverges Pre": {
+        "proposed_candidate_d": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.6122,
+            "std": 0.03,
+            "ci_95_low": 0.5541,
+            "ci_95_high": 0.6756
+          },
+          "dice": {
+            "mean": 0.7591,
+            "std": 0.0231,
+            "ci_95_low": 0.7131,
+            "ci_95_high": 0.8064
+          },
+          "precision": {
+            "mean": 0.9547,
+            "std": 0.011,
+            "ci_95_low": 0.9301,
+            "ci_95_high": 0.9742
+          },
+          "recall": {
+            "mean": 0.6306,
+            "std": 0.0312,
+            "ci_95_low": 0.5709,
+            "ci_95_high": 0.6938
+          }
+        },
+        "global_otsu": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.22,
+            "std": 0.0167,
+            "ci_95_low": 0.187,
+            "ci_95_high": 0.2515
+          },
+          "dice": {
+            "mean": 0.3604,
+            "std": 0.0224,
+            "ci_95_low": 0.3151,
+            "ci_95_high": 0.402
+          },
+          "precision": {
+            "mean": 0.2863,
+            "std": 0.0223,
+            "ci_95_low": 0.2406,
+            "ci_95_high": 0.3284
+          },
+          "recall": {
+            "mean": 0.4877,
+            "std": 0.0282,
+            "ci_95_low": 0.4337,
+            "ci_95_high": 0.5429
+          }
+        },
+        "split_otsu": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.2041,
+            "std": 0.0162,
+            "ci_95_low": 0.1725,
+            "ci_95_high": 0.2346
+          },
+          "dice": {
+            "mean": 0.3387,
+            "std": 0.0223,
+            "ci_95_low": 0.2942,
+            "ci_95_high": 0.3801
+          },
+          "precision": {
+            "mean": 0.2624,
+            "std": 0.0216,
+            "ci_95_low": 0.219,
+            "ci_95_high": 0.3036
+          },
+          "recall": {
+            "mean": 0.4792,
+            "std": 0.0277,
+            "ci_95_low": 0.4251,
+            "ci_95_high": 0.5314
+          }
+        },
+        "met_global_met": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.268,
+            "std": 0.0177,
+            "ci_95_low": 0.2327,
+            "ci_95_high": 0.3019
+          },
+          "dice": {
+            "mean": 0.4224,
+            "std": 0.0221,
+            "ci_95_low": 0.3775,
+            "ci_95_high": 0.4637
+          },
+          "precision": {
+            "mean": 0.2681,
+            "std": 0.0177,
+            "ci_95_low": 0.2327,
+            "ci_95_high": 0.3019
+          },
+          "recall": {
+            "mean": 0.9998,
+            "std": 0.0002,
+            "ci_95_low": 0.9994,
+            "ci_95_high": 1.0
+          }
+        },
+        "met_m_valid_met": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.9058,
+            "std": 0.0111,
+            "ci_95_low": 0.8834,
+            "ci_95_high": 0.9265
+          },
+          "dice": {
+            "mean": 0.9505,
+            "std": 0.0061,
+            "ci_95_low": 0.9381,
+            "ci_95_high": 0.9618
+          },
+          "precision": {
+            "mean": 0.9114,
+            "std": 0.0111,
+            "ci_95_low": 0.8894,
+            "ci_95_high": 0.9317
+          },
+          "recall": {
+            "mean": 0.9932,
+            "std": 0.0011,
+            "ci_95_low": 0.9909,
+            "ci_95_high": 0.9951
+          }
+        },
+        "lolo_rf_physics": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.5046,
+            "std": 0.0212,
+            "ci_95_low": 0.4645,
+            "ci_95_high": 0.5452
+          },
+          "dice": {
+            "mean": 0.6705,
+            "std": 0.0187,
+            "ci_95_low": 0.6343,
+            "ci_95_high": 0.7057
+          },
+          "precision": {
+            "mean": 0.9039,
+            "std": 0.0133,
+            "ci_95_low": 0.8765,
+            "ci_95_high": 0.9284
+          },
+          "recall": {
+            "mean": 0.5333,
+            "std": 0.0226,
+            "ci_95_low": 0.4889,
+            "ci_95_high": 0.5766
+          }
+        },
+        "in_sample_rf": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.9163,
+            "std": 0.0097,
+            "ci_95_low": 0.8956,
+            "ci_95_high": 0.9338
+          },
+          "dice": {
+            "mean": 0.9563,
+            "std": 0.0053,
+            "ci_95_low": 0.9449,
+            "ci_95_high": 0.9658
+          },
+          "precision": {
+            "mean": 0.9346,
+            "std": 0.009,
+            "ci_95_low": 0.9164,
+            "ci_95_high": 0.9516
+          },
+          "recall": {
+            "mean": 0.9791,
+            "std": 0.0027,
+            "ci_95_low": 0.9732,
+            "ci_95_high": 0.9838
+          }
+        }
+      },
+      "Faverges Post": {
+        "proposed_candidate_d": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.6252,
+            "std": 0.0311,
+            "ci_95_low": 0.5633,
+            "ci_95_high": 0.689
+          },
+          "dice": {
+            "mean": 0.7689,
+            "std": 0.0236,
+            "ci_95_low": 0.7206,
+            "ci_95_high": 0.8159
+          },
+          "precision": {
+            "mean": 0.9901,
+            "std": 0.002,
+            "ci_95_low": 0.986,
+            "ci_95_high": 0.9939
+          },
+          "recall": {
+            "mean": 0.6291,
+            "std": 0.0314,
+            "ci_95_low": 0.5664,
+            "ci_95_high": 0.6926
+          }
+        },
+        "global_otsu": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.2278,
+            "std": 0.0177,
+            "ci_95_low": 0.1922,
+            "ci_95_high": 0.2612
+          },
+          "dice": {
+            "mean": 0.3707,
+            "std": 0.0234,
+            "ci_95_low": 0.3224,
+            "ci_95_high": 0.4141
+          },
+          "precision": {
+            "mean": 0.2955,
+            "std": 0.0233,
+            "ci_95_low": 0.248,
+            "ci_95_high": 0.3405
+          },
+          "recall": {
+            "mean": 0.499,
+            "std": 0.0293,
+            "ci_95_low": 0.441,
+            "ci_95_high": 0.557
+          }
+        },
+        "split_otsu": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.2099,
+            "std": 0.0171,
+            "ci_95_low": 0.1753,
+            "ci_95_high": 0.2433
+          },
+          "dice": {
+            "mean": 0.3466,
+            "std": 0.0234,
+            "ci_95_low": 0.2983,
+            "ci_95_high": 0.3913
+          },
+          "precision": {
+            "mean": 0.2681,
+            "std": 0.0225,
+            "ci_95_low": 0.2236,
+            "ci_95_high": 0.3126
+          },
+          "recall": {
+            "mean": 0.4921,
+            "std": 0.0294,
+            "ci_95_low": 0.4342,
+            "ci_95_high": 0.5491
+          }
+        },
+        "met_global_met": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.2702,
+            "std": 0.0181,
+            "ci_95_low": 0.2349,
+            "ci_95_high": 0.3063
+          },
+          "dice": {
+            "mean": 0.4252,
+            "std": 0.0224,
+            "ci_95_low": 0.3805,
+            "ci_95_high": 0.469
+          },
+          "precision": {
+            "mean": 0.2702,
+            "std": 0.0181,
+            "ci_95_low": 0.2349,
+            "ci_95_high": 0.3063
+          },
+          "recall": {
+            "mean": 0.9999,
+            "std": 0.0001,
+            "ci_95_low": 0.9997,
+            "ci_95_high": 1.0
+          }
+        },
+        "met_m_valid_met": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.9089,
+            "std": 0.0104,
+            "ci_95_low": 0.8868,
+            "ci_95_high": 0.928
+          },
+          "dice": {
+            "mean": 0.9523,
+            "std": 0.0057,
+            "ci_95_low": 0.94,
+            "ci_95_high": 0.9627
+          },
+          "precision": {
+            "mean": 0.9162,
+            "std": 0.0103,
+            "ci_95_low": 0.8941,
+            "ci_95_high": 0.935
+          },
+          "recall": {
+            "mean": 0.9913,
+            "std": 0.0014,
+            "ci_95_low": 0.9884,
+            "ci_95_high": 0.9938
+          }
+        },
+        "lolo_rf_physics": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.6181,
+            "std": 0.0264,
+            "ci_95_low": 0.5639,
+            "ci_95_high": 0.6668
+          },
+          "dice": {
+            "mean": 0.7636,
+            "std": 0.0203,
+            "ci_95_low": 0.7211,
+            "ci_95_high": 0.8001
+          },
+          "precision": {
+            "mean": 0.931,
+            "std": 0.0101,
+            "ci_95_low": 0.9107,
+            "ci_95_high": 0.9493
+          },
+          "recall": {
+            "mean": 0.6477,
+            "std": 0.0274,
+            "ci_95_low": 0.5904,
+            "ci_95_high": 0.6973
+          }
+        },
+        "in_sample_rf": {
+          "block_size_px": 16,
+          "n_blocks": 525,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.9539,
+            "std": 0.0055,
+            "ci_95_low": 0.942,
+            "ci_95_high": 0.964
+          },
+          "dice": {
+            "mean": 0.9764,
+            "std": 0.0029,
+            "ci_95_low": 0.9702,
+            "ci_95_high": 0.9817
+          },
+          "precision": {
+            "mean": 0.9699,
+            "std": 0.004,
+            "ci_95_low": 0.9615,
+            "ci_95_high": 0.9773
+          },
+          "recall": {
+            "mean": 0.983,
+            "std": 0.0032,
+            "ci_95_low": 0.9761,
+            "ci_95_high": 0.9887
+          }
+        }
+      },
+      "Gornersee": {
+        "proposed_candidate_d": {
+          "block_size_px": 16,
+          "n_blocks": 450,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.399,
+            "std": 0.0305,
+            "ci_95_low": 0.338,
+            "ci_95_high": 0.457
+          },
+          "dice": {
+            "mean": 0.5697,
+            "std": 0.0313,
+            "ci_95_low": 0.5052,
+            "ci_95_high": 0.6273
+          },
+          "precision": {
+            "mean": 0.6102,
+            "std": 0.0421,
+            "ci_95_low": 0.528,
+            "ci_95_high": 0.6903
+          },
+          "recall": {
+            "mean": 0.5358,
+            "std": 0.0346,
+            "ci_95_low": 0.466,
+            "ci_95_high": 0.6019
+          }
+        },
+        "global_otsu": {
+          "block_size_px": 16,
+          "n_blocks": 450,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.0861,
+            "std": 0.0096,
+            "ci_95_low": 0.0679,
+            "ci_95_high": 0.1057
+          },
+          "dice": {
+            "mean": 0.1585,
+            "std": 0.0162,
+            "ci_95_low": 0.1271,
+            "ci_95_high": 0.1913
+          },
+          "precision": {
+            "mean": 0.1024,
+            "std": 0.0123,
+            "ci_95_low": 0.0801,
+            "ci_95_high": 0.1271
+          },
+          "recall": {
+            "mean": 0.3526,
+            "std": 0.0264,
+            "ci_95_low": 0.2979,
+            "ci_95_high": 0.4052
+          }
+        },
+        "split_otsu": {
+          "block_size_px": 16,
+          "n_blocks": 450,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.1097,
+            "std": 0.0114,
+            "ci_95_low": 0.0882,
+            "ci_95_high": 0.1326
+          },
+          "dice": {
+            "mean": 0.1975,
+            "std": 0.0185,
+            "ci_95_low": 0.1621,
+            "ci_95_high": 0.2342
+          },
+          "precision": {
+            "mean": 0.1289,
+            "std": 0.0144,
+            "ci_95_low": 0.1017,
+            "ci_95_high": 0.157
+          },
+          "recall": {
+            "mean": 0.4259,
+            "std": 0.0274,
+            "ci_95_low": 0.3726,
+            "ci_95_high": 0.4808
+          }
+        },
+        "met_global_met": {
+          "block_size_px": 16,
+          "n_blocks": 450,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.1373,
+            "std": 0.0126,
+            "ci_95_low": 0.1133,
+            "ci_95_high": 0.1612
+          },
+          "dice": {
+            "mean": 0.2413,
+            "std": 0.0195,
+            "ci_95_low": 0.2035,
+            "ci_95_high": 0.2776
+          },
+          "precision": {
+            "mean": 0.1374,
+            "std": 0.0126,
+            "ci_95_low": 0.1133,
+            "ci_95_high": 0.1612
+          },
+          "recall": {
+            "mean": 0.9977,
+            "std": 0.0014,
+            "ci_95_low": 0.9947,
+            "ci_95_high": 0.9997
+          }
+        },
+        "met_m_valid_met": {
+          "block_size_px": 16,
+          "n_blocks": 450,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.6082,
+            "std": 0.029,
+            "ci_95_low": 0.5507,
+            "ci_95_high": 0.6612
+          },
+          "dice": {
+            "mean": 0.756,
+            "std": 0.0225,
+            "ci_95_low": 0.7102,
+            "ci_95_high": 0.7961
+          },
+          "precision": {
+            "mean": 0.6262,
+            "std": 0.0308,
+            "ci_95_low": 0.5644,
+            "ci_95_high": 0.6819
+          },
+          "recall": {
+            "mean": 0.955,
+            "std": 0.0044,
+            "ci_95_low": 0.946,
+            "ci_95_high": 0.9631
+          }
+        },
+        "lolo_rf_physics": {
+          "block_size_px": 16,
+          "n_blocks": 450,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.001,
+            "std": 0.0003,
+            "ci_95_low": 0.0005,
+            "ci_95_high": 0.0016
+          },
+          "dice": {
+            "mean": 0.002,
+            "std": 0.0006,
+            "ci_95_low": 0.0009,
+            "ci_95_high": 0.0033
+          },
+          "precision": {
+            "mean": 0.65,
+            "std": 0.1138,
+            "ci_95_low": 0.4165,
+            "ci_95_high": 0.8636
+          },
+          "recall": {
+            "mean": 0.001,
+            "std": 0.0003,
+            "ci_95_low": 0.0005,
+            "ci_95_high": 0.0016
+          }
+        },
+        "in_sample_rf": {
+          "block_size_px": 16,
+          "n_blocks": 450,
+          "n_resamples": 1000,
+          "iou": {
+            "mean": 0.6396,
+            "std": 0.0288,
+            "ci_95_low": 0.5792,
+            "ci_95_high": 0.6914
+          },
+          "dice": {
+            "mean": 0.7798,
+            "std": 0.0215,
+            "ci_95_low": 0.7335,
+            "ci_95_high": 0.8175
+          },
+          "precision": {
+            "mean": 0.6567,
+            "std": 0.0304,
+            "ci_95_low": 0.5934,
+            "ci_95_high": 0.7108
+          },
+          "recall": {
+            "mean": 0.9611,
+            "std": 0.0037,
+            "ci_95_low": 0.9538,
+            "ci_95_high": 0.9679
+          }
+        }
+      }
+    },
+    "delta_t_pareto_sweep": [
+      {
+        "delta_t_db": 0.0,
+        "faverges_pre": {
+          "threshold_db": -17.46,
+          "iou": 0.4629,
+          "dice": 0.6329,
+          "precision": 0.9624,
+          "recall": 0.4714,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 1.6716,
+          "volume_mcm": 2.1,
+          "portal_q_peak_m3s": 95.0,
+          "foen_2219_q_sim_m3s": 89.19,
+          "foen_2219_nse": 0.9978,
+          "foen_2219_kge": 0.9563,
+          "foen_2219_kge_r": 0.9997,
+          "foen_2219_kge_alpha": 1.0342,
+          "foen_2219_kge_beta": 1.0273,
+          "foen_2219_rmse_m3s": 1.114
+        },
+        "gornersee": {
+          "threshold_db": -14.62,
+          "iou": 0.2458,
+          "dice": 0.3947,
+          "precision": 0.5546,
+          "recall": 0.3063,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 0.8181
+        }
+      },
+      {
+        "delta_t_db": 0.5,
+        "faverges_pre": {
+          "threshold_db": -17.46,
+          "iou": 0.4975,
+          "dice": 0.6645,
+          "precision": 0.9612,
+          "recall": 0.5077,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 1.8027,
+          "volume_mcm": 2.31,
+          "portal_q_peak_m3s": 100.2,
+          "foen_2219_q_sim_m3s": 94.4,
+          "foen_2219_nse": 0.9876,
+          "foen_2219_kge": 0.8765,
+          "foen_2219_kge_r": 0.9997,
+          "foen_2219_kge_alpha": 1.0967,
+          "foen_2219_kge_beta": 1.0769,
+          "foen_2219_rmse_m3s": 2.648
+        },
+        "gornersee": {
+          "threshold_db": -14.62,
+          "iou": 0.3025,
+          "dice": 0.4645,
+          "precision": 0.5779,
+          "recall": 0.3882,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 0.9949
+        }
+      },
+      {
+        "delta_t_db": 1.0,
+        "faverges_pre": {
+          "threshold_db": -17.46,
+          "iou": 0.5646,
+          "dice": 0.7217,
+          "precision": 0.9589,
+          "recall": 0.5786,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 2.0592,
+          "volume_mcm": 2.73,
+          "portal_q_peak_m3s": 110.0,
+          "foen_2219_q_sim_m3s": 104.24,
+          "foen_2219_nse": 0.9413,
+          "foen_2219_kge": 0.7258,
+          "foen_2219_kge_r": 0.9999,
+          "foen_2219_kge_alpha": 1.2148,
+          "foen_2219_kge_beta": 1.1704,
+          "foen_2219_rmse_m3s": 5.758
+        },
+        "gornersee": {
+          "threshold_db": -14.62,
+          "iou": 0.3647,
+          "dice": 0.5345,
+          "precision": 0.6064,
+          "recall": 0.4779,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 1.1673
+        }
+      },
+      {
+        "delta_t_db": 1.5,
+        "faverges_pre": {
+          "threshold_db": -17.46,
+          "iou": 0.6115,
+          "dice": 0.7589,
+          "precision": 0.9546,
+          "recall": 0.6298,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 2.2516,
+          "volume_mcm": 3.05,
+          "portal_q_peak_m3s": 117.0,
+          "foen_2219_q_sim_m3s": 111.29,
+          "foen_2219_nse": 0.8864,
+          "foen_2219_kge": 0.6178,
+          "foen_2219_kge_r": 0.9999,
+          "foen_2219_kge_alpha": 1.2994,
+          "foen_2219_kge_beta": 1.2375,
+          "foen_2219_rmse_m3s": 8.011
+        },
+        "gornersee": {
+          "threshold_db": -14.62,
+          "iou": 0.3984,
+          "dice": 0.5698,
+          "precision": 0.6099,
+          "recall": 0.5347,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 1.2985
+        }
+      },
+      {
+        "delta_t_db": 2.0,
+        "faverges_pre": {
+          "threshold_db": -17.46,
+          "iou": 0.6756,
+          "dice": 0.8064,
+          "precision": 0.9544,
+          "recall": 0.6982,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 2.4965,
+          "volume_mcm": 3.48,
+          "portal_q_peak_m3s": 126.0,
+          "foen_2219_q_sim_m3s": 120.26,
+          "foen_2219_nse": 0.7902,
+          "foen_2219_kge": 0.4803,
+          "foen_2219_kge_r": 1.0,
+          "foen_2219_kge_alpha": 1.4072,
+          "foen_2219_kge_beta": 1.3229,
+          "foen_2219_rmse_m3s": 10.887
+        },
+        "gornersee": {
+          "threshold_db": -14.62,
+          "iou": 0.4405,
+          "dice": 0.6116,
+          "precision": 0.6247,
+          "recall": 0.5989,
+          "shadow_comm_pct": 0.0,
+          "extracted_area_km2": 1.42
+        }
+      }
+    ]
+  }
 }

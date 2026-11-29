@@ -1,0 +1,197 @@
+{
+  "Candidate A (Baseline +1.5dB)": {
+    "scenes": {
+      "Faverges Pre": {
+        "iou": 0.5928,
+        "dice": 0.7443,
+        "precision": 0.9538,
+        "recall": 0.6103,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.1837,
+        "cpu_ms": 27.5
+      },
+      "Faverges Post": {
+        "iou": 0.603,
+        "dice": 0.7523,
+        "precision": 0.9898,
+        "recall": 0.6067,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.1208,
+        "cpu_ms": 21.04
+      },
+      "Gornersee": {
+        "iou": 0.3926,
+        "dice": 0.5639,
+        "precision": 0.6075,
+        "recall": 0.526,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 1.2824,
+        "cpu_ms": 16.9
+      }
+    },
+    "summary": {
+      "mean_iou": 0.5295,
+      "mean_dice": 0.6868,
+      "mean_recall": 0.581,
+      "faverges_volume_mcm": 2.93,
+      "foen_2219_nse": 0.9088,
+      "foen_2219_peak_sim_m3s": 108.68
+    }
+  },
+  "Candidate B (MRF/ICM beta=0.35)": {
+    "scenes": {
+      "Faverges Pre": {
+        "iou": 0.5917,
+        "dice": 0.7435,
+        "precision": 0.955,
+        "recall": 0.6086,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.1749,
+        "cpu_ms": 95.8
+      },
+      "Faverges Post": {
+        "iou": 0.5981,
+        "dice": 0.7485,
+        "precision": 0.9914,
+        "recall": 0.6012,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.0983,
+        "cpu_ms": 94.97
+      },
+      "Gornersee": {
+        "iou": 0.3722,
+        "dice": 0.5425,
+        "precision": 0.6057,
+        "recall": 0.4913,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 1.2013,
+        "cpu_ms": 95.72
+      }
+    },
+    "summary": {
+      "mean_iou": 0.5207,
+      "mean_dice": 0.6782,
+      "mean_recall": 0.567,
+      "faverges_volume_mcm": 2.92,
+      "foen_2219_nse": 0.9106,
+      "foen_2219_peak_sim_m3s": 108.46
+    }
+  },
+  "Candidate C1 (CoV<=0.15 restrict +1.5dB)": {
+    "scenes": {
+      "Faverges Pre": {
+        "iou": 0.5817,
+        "dice": 0.7355,
+        "precision": 0.9585,
+        "recall": 0.5967,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.1246,
+        "cpu_ms": 69.34
+      },
+      "Faverges Post": {
+        "iou": 0.5915,
+        "dice": 0.7433,
+        "precision": 0.99,
+        "recall": 0.595,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.0794,
+        "cpu_ms": 66.21
+      },
+      "Gornersee": {
+        "iou": 0.3661,
+        "dice": 0.536,
+        "precision": 0.6008,
+        "recall": 0.4838,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 1.1925,
+        "cpu_ms": 58.58
+      }
+    },
+    "summary": {
+      "mean_iou": 0.5131,
+      "mean_dice": 0.6716,
+      "mean_recall": 0.5585,
+      "faverges_volume_mcm": 2.83,
+      "foen_2219_nse": 0.9258,
+      "foen_2219_peak_sim_m3s": 106.48
+    }
+  },
+  "Candidate C2 (CoV<=0.12 extend +2.0dB)": {
+    "scenes": {
+      "Faverges Pre": {
+        "iou": 0.6416,
+        "dice": 0.7817,
+        "precision": 0.9542,
+        "recall": 0.662,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.3676,
+        "cpu_ms": 64.06
+      },
+      "Faverges Post": {
+        "iou": 0.6531,
+        "dice": 0.7902,
+        "precision": 0.9868,
+        "recall": 0.6589,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.3104,
+        "cpu_ms": 59.94
+      },
+      "Gornersee": {
+        "iou": 0.4282,
+        "dice": 0.5997,
+        "precision": 0.6226,
+        "recall": 0.5784,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 1.3758,
+        "cpu_ms": 56.99
+      }
+    },
+    "summary": {
+      "mean_iou": 0.5743,
+      "mean_dice": 0.7239,
+      "mean_recall": 0.6331,
+      "faverges_volume_mcm": 3.25,
+      "foen_2219_nse": 0.8447,
+      "foen_2219_peak_sim_m3s": 115.53
+    }
+  },
+  "Candidate D (Hole-Fill inside M_valid)": {
+    "scenes": {
+      "Faverges Pre": {
+        "iou": 0.6115,
+        "dice": 0.7589,
+        "precision": 0.9546,
+        "recall": 0.6298,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.2516,
+        "cpu_ms": 67.01
+      },
+      "Faverges Post": {
+        "iou": 0.6245,
+        "dice": 0.7688,
+        "precision": 0.9901,
+        "recall": 0.6284,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 2.1958,
+        "cpu_ms": 58.12
+      },
+      "Gornersee": {
+        "iou": 0.3984,
+        "dice": 0.5698,
+        "precision": 0.6099,
+        "recall": 0.5347,
+        "shadow_comm_pct": 0.0,
+        "area_km2": 1.2985,
+        "cpu_ms": 92.7
+      }
+    },
+    "summary": {
+      "mean_iou": 0.5448,
+      "mean_dice": 0.6992,
+      "mean_recall": 0.5976,
+      "faverges_volume_mcm": 3.05,
+      "foen_2219_nse": 0.8864,
+      "foen_2219_peak_sim_m3s": 111.29
+    }
+  }
+}

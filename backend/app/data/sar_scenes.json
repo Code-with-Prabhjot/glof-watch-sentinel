@@ -10,12 +10,12 @@
       "relative_orbit": 139,
       "polarization": "VV + VH",
       "sar_otsu_threshold_db": -17.46,
-      "extracted_area_sqkm": 1.6407,
+      "extracted_area_sqkm": 2.2516,
       "optical_pair_id": "S2B_MSIL2A_20180709T103019_R108_T32TLS_20201011T135436",
-      "fusion_agreement_iou": 0.4577,
-      "sorensen_dice": 0.628,
+      "fusion_agreement_iou": 0.6115,
+      "sorensen_dice": 0.7589,
       "speckle_filter": "Enhanced Lee 7x7",
-      "terrain_masking": "RSLM + 6 deg Slope Gate"
+      "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
     },
     {
       "scene_id": "S1B_IW_GRDH_1SDV_20180728T172234_20180728T172259_012014_0161E3",
@@ -26,13 +26,13 @@
       "orbit_pass": "Ascending",
       "relative_orbit": 88,
       "polarization": "VV + VH",
-      "sar_otsu_threshold_db": -17.63,
-      "extracted_area_sqkm": 1.6028,
+      "sar_otsu_threshold_db": -17.64,
+      "extracted_area_sqkm": 2.1958,
       "optical_pair_id": "S2B_MSIL2A_20180729T103019_R108_T32TLS_20201011T212821",
-      "fusion_agreement_iou": 0.4651,
-      "sorensen_dice": 0.6349,
+      "fusion_agreement_iou": 0.6245,
+      "sorensen_dice": 0.7688,
       "speckle_filter": "Enhanced Lee 7x7",
-      "terrain_masking": "RSLM + 6 deg Slope Gate"
+      "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
     },
     {
       "scene_id": "S1A_IW_GRDH_1SDV_20180815T172322_20180815T172347_023260_028751",
@@ -44,12 +44,12 @@
       "relative_orbit": 88,
       "polarization": "VV + VH",
       "sar_otsu_threshold_db": -14.62,
-      "extracted_area_sqkm": 0.626,
+      "extracted_area_sqkm": 1.2985,
       "optical_pair_id": "S2B_MSIL2A_20180815T102019_R065_T32TMS_20201011T021525",
-      "fusion_agreement_iou": 0.2004,
-      "sorensen_dice": 0.3338,
+      "fusion_agreement_iou": 0.3984,
+      "sorensen_dice": 0.5698,
       "speckle_filter": "Enhanced Lee 7x7",
-      "terrain_masking": "RSLM + 6 deg Slope Gate"
+      "terrain_masking": "RSLM + 6 deg Slope Gate + Hysteresis (+1.5 dB)"
     }
   ]
 }

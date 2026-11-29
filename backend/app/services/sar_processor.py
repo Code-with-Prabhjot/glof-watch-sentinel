@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from typing import Dict, Any, List, Tuple, Optional
 import numpy as np
-from scipy.ndimage import uniform_filter, binary_opening, binary_closing, label
+from scipy.ndimage import uniform_filter, binary_opening, binary_closing, binary_propagation, binary_fill_holes, label
 from skimage.filters import threshold_otsu
 from skimage.transform import resize
 from sklearn.ensemble import RandomForestClassifier
@@ -136,14 +136,17 @@ class SARProcessor:
         vv_filtered_db: np.ndarray,
         vh_filtered_db: np.ndarray,
         valid_terrain_mask: np.ndarray,
-        min_area_km2: float = 0.01
+        min_area_km2: float = 0.01,
+        hysteresis_slack_db: float = 1.5,
+        use_opening: bool = False,
+        use_hole_fill: bool = True
     ) -> Tuple[np.ndarray, float, float, Dict[str, Any]]:
         """
-        Bivariate Dual-Pol Otsu thresholding:
+        Bivariate Dual-Pol Otsu thresholding with In-Basin Hysteresis Region-Growing:
         1. Calculates Otsu threshold T_VV on valid, non-nodata terrain pixels (256 bins).
-        2. Applies cross-polarization constraint (gamma_VH/VV and VH absolute gate).
-        3. Applies morphological cleanup and minimum contiguous area threshold.
-        4. Exports full calibrated histogram and Otsu between-class variance arrays.
+        2. Extracts high-confidence seeds (vv < T_VV) with cross-polarization (VH/VV) gate.
+        3. Performs 8-connected hysteresis region growing into valid pixels up to T_VV + hysteresis_slack_db.
+        4. Applies morphological cleanup, re-enforces valid_terrain_mask, and filters by minimum area.
         """
         # Exclude swath nodata padding (raw DN=0 -> sigma0=-62.5 dB)
         effective_valid_mask = valid_terrain_mask & (vv_filtered_db > -45.0)
@@ -199,20 +202,35 @@ class SARProcessor:
             water_density = [round(float(x), 6) for x in (w_counts / total_area)]
             ice_density = [round(float(x), 6) for x in (i_counts / total_area)]
 
-        # Initial water mask from VV
-        water_initial = (vv_filtered_db < threshold_vv) & effective_valid_mask
-
+        # High-confidence open-water seeds from VV + cross-pol gating
         # Cross-pol gating: wet snow and wind waves have high VH/VV depolarization.
         # Only enforce where VH swath coverage is valid (> -45 dB).
         gamma_vh_vv = vh_filtered_db - vv_filtered_db
         vh_valid = vh_filtered_db > -45.0
         cross_pol_gate = np.where(vh_valid, (vh_filtered_db < -25.0) | (gamma_vh_vv < -6.0), True)
-        water_dual = water_initial & cross_pol_gate
 
-        # Morphological opening (remove isolated noise) and closing (fill holes)
-        structure = np.ones((3, 3), dtype=bool)
-        water_clean = binary_opening(water_dual, structure=structure)
-        water_clean = binary_closing(water_clean, structure=structure)
+        water_seed = (vv_filtered_db < threshold_vv) & effective_valid_mask & cross_pol_gate
+
+        # 8-connected in-basin hysteresis region growing up to threshold_vv + hysteresis_slack_db
+        struct8 = np.ones((3, 3), dtype=bool)
+        if hysteresis_slack_db > 0.0:
+            cand_mask = (vv_filtered_db < (threshold_vv + hysteresis_slack_db)) & effective_valid_mask & cross_pol_gate
+            water_grown = binary_propagation(water_seed, structure=struct8, mask=cand_mask)
+        else:
+            water_grown = water_seed
+
+        # Morphological cleanup and strict terrain-mask re-enforcement after closing
+        if use_opening:
+            water_clean = binary_opening(water_grown, structure=struct8)
+            water_clean = binary_closing(water_clean, structure=struct8)
+        else:
+            water_clean = binary_closing(water_grown, structure=struct8)
+        water_clean = water_clean & effective_valid_mask
+
+        # Parameter-free morphological hole-filling restricted strictly to M_valid
+        # Recovers interior iceberg/speckle dropouts without expanding past basin margins
+        if use_hole_fill:
+            water_clean = binary_fill_holes(water_clean) & effective_valid_mask
 
         # Minimum contiguous lake area filter (0.01 km2 = 100 pixels at 10m res)
         labeled_array, num_features = label(water_clean)
@@ -438,13 +456,14 @@ class SARProcessor:
         orbit_state: str = "descending"
     ) -> List[Dict[str, Any]]:
         """
-        Executes a 6-stage quantitative ablation study on real raster data:
-        Stage 1: Raw Otsu
+        Executes a 7-stage quantitative ablation study on real raster data:
+        Stage 1: Raw Otsu (Single-Pol VV)
         Stage 2: + Enhanced Lee Filter (7x7)
-        Stage 3: + Dual-Pol Cross-Polarization Gating
-        Stage 4: + RSLM Radar Shadow & Layover Masking
+        Stage 3: + Dual-Pol (VH/VV) Gating
+        Stage 4: + RSLM Shadow/Layover Mask
         Stage 5: + 15° Slope Gate
-        Stage 6: + 6° Slope Gate (Proposed Full Pipeline)
+        Stage 6: + 6° Slope Gate (Core Otsu)
+        Stage 7: + Hysteresis (+1.5 dB), Closing & Hole Fill (Proposed Full Pipeline)
         """
         # Align all shapes
         vv_raw, vh_raw, dem, opt_gt = self.align_shapes([vv_raw, vh_raw, dem, opt_gt])
@@ -464,27 +483,41 @@ class SARProcessor:
         terrain_exclusion_6 = ~rslm_6["valid_mask"]
 
         stages = [
-            ("Stage 1: Raw Otsu (Single-Pol VV)", vv_db, None, False, False),
-            ("Stage 2: + Enhanced Lee Filter (7x7)", vv_lee, None, False, False),
-            ("Stage 3: + Dual-Pol (VH/VV) Gating", vv_lee, None, True, False),
-            ("Stage 4: + RSLM Shadow/Layover Mask", vv_lee, rslm["valid_mask"], True, False),
-            ("Stage 5: + 15° Slope Gate", vv_lee, rslm_15["valid_mask"], True, False),
-            ("Stage 6: + 6° Slope Gate (Proposed Full Pipeline)", vv_lee, rslm_6["valid_mask"], True, True),
+            ("Stage 1: Raw Otsu (Single-Pol VV)", vv_db, None, False, "raw"),
+            ("Stage 2: + Enhanced Lee Filter (7x7)", vv_lee, None, False, "raw"),
+            ("Stage 3: + Dual-Pol (VH/VV) Gating", vv_lee, None, True, "raw"),
+            ("Stage 4: + RSLM Shadow/Layover Mask", vv_lee, rslm["valid_mask"], True, "raw"),
+            ("Stage 5: + 15° Slope Gate", vv_lee, rslm_15["valid_mask"], True, "raw"),
+            ("Stage 6: + 6° Slope Gate (Core Otsu)", vv_lee, rslm_6["valid_mask"], True, "core_otsu"),
+            ("Stage 7: + Hysteresis (+1.5 dB), Closing & Hole Fill (Proposed Full)", vv_lee, rslm_6["valid_mask"], True, "proposed_full"),
         ]
 
         ablation_records = []
-        for name, vv_input, terrain_mask, use_dual_pol, apply_min_area in stages:
+        for name, vv_input, terrain_mask, use_dual_pol, mode in stages:
             t0 = time.perf_counter()
             if terrain_mask is None:
                 terrain_mask = np.ones_like(vv_input, dtype=bool)
 
-            if apply_min_area and use_dual_pol:
-                # Stage 6 executes the EXACT same function call and post-processing chain as Table II Proposed Pipeline
+            if mode == "proposed_full":
+                # Stage 7 executes the EXACT same function call and post-processing chain as Table II Proposed Pipeline
                 mask, t_val, _, _ = self.compute_bivariate_otsu_segmentation(
                     vv_filtered_db=vv_input,
                     vh_filtered_db=vh_lee,
                     valid_terrain_mask=terrain_mask,
-                    min_area_km2=0.01
+                    min_area_km2=0.01,
+                    hysteresis_slack_db=1.5,
+                    use_opening=False,
+                    use_hole_fill=True
+                )
+            elif mode == "core_otsu":
+                mask, t_val, _, _ = self.compute_bivariate_otsu_segmentation(
+                    vv_filtered_db=vv_input,
+                    vh_filtered_db=vh_lee,
+                    valid_terrain_mask=terrain_mask,
+                    min_area_km2=0.01,
+                    hysteresis_slack_db=0.0,
+                    use_opening=True,
+                    use_hole_fill=False
                 )
             else:
                 effective_mask = terrain_mask & (vv_input > -45.0)
