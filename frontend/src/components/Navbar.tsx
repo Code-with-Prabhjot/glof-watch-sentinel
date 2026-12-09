@@ -11,6 +11,8 @@ import {
   ChevronDown
 } from 'lucide-react';
 
+import type { EngineMode } from '../types';
+
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
@@ -19,6 +21,7 @@ interface NavbarProps {
   selectedLakeId: string;
   setSelectedLakeId: (lakeId: string) => void;
   onOpenAlertModal: () => void;
+  engineMode?: EngineMode;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -28,7 +31,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   setSelectedBasin,
   selectedLakeId,
   setSelectedLakeId,
-  onOpenAlertModal
+  onOpenAlertModal,
+  engineMode = 'live'
 }) => {
   const [timeStr, setTimeStr] = useState<string>('');
 
@@ -120,9 +124,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* System Status Pill */}
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#D1FAE5] border border-[#A7F3D0] text-[#059669] font-mono text-[11px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-            <span>ALL SYSTEMS NOMINAL</span>
+          <div
+            className={`hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[11px] ${
+              engineMode === 'live'
+                ? 'bg-[#D1FAE5] border-[#A7F3D0] text-[#059669]'
+                : 'bg-[#FEF3C7] border-[#FDE68A] text-[#B45309]'
+            }`}
+            title={
+              engineMode === 'live'
+                ? 'Connected to live FastAPI SAR & 1D Diffusive-Wave backend'
+                : 'Serving verified paper & TestClient telemetry snapshot'
+            }
+          >
+            <span className={`w-1.5 h-1.5 rounded-full ${engineMode === 'live' ? 'bg-[#059669]' : 'bg-[#D97706]'}`} />
+            <span>{engineMode === 'live' ? 'LIVE ENGINE' : 'VERIFIED SNAPSHOT'}</span>
           </div>
 
           {/* Time Badge */}

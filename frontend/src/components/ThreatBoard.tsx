@@ -153,7 +153,7 @@ export const ThreatBoard: React.FC<ThreatBoardProps> = ({
               </span>
             </div>
             <p className="text-[#6B665E] text-xs mt-1 leading-relaxed max-w-3xl">
-              Subglacial lake drainage released 2.05 MCM flood wave down the Trüebbach Gorge, reaching Lenk Outskirts (9.2 km) in 15.8 mins and Lenk Town Center (14.5 km, FOEN Station 2269) in 31.2 mins. Active Sentinel-1 SAR telemetry tracks glacier basin re-expansion and artificial relief trench efficiency.
+              Subglacial lake drainage benchmark (3.05 MCM SAR-estimated volume, 117.0 m³/s portal peak) routes down the Trüebbach Gorge, reaching Lenk Outskirts (9.2 km) in 14.6 mins, Lenk Town Center (14.5 km, FOEN Station 2219) in 28.6 mins, and Zweisimmen (35.0 km) in 118.9 mins. Active Sentinel-1 SAR telemetry tracks glacier basin re-expansion and relief trench regulation.
             </p>
           </div>
         </div>

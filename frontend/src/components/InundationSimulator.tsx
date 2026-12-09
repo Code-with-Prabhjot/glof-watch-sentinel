@@ -27,7 +27,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
   selectedLakeId,
   setSelectedLakeId
 }) => {
-  const [volumeMcm, setVolumeMcm] = useState<number>(lake.estimated_volume_mcm || 2.05);
+  const [volumeMcm, setVolumeMcm] = useState<number>(lake.estimated_volume_mcm || 3.05);
   const [manningN, setManningN] = useState<number>(0.045);
   const [simData, setSimData] = useState<FloodSimulationResponse | null>(null);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
@@ -66,11 +66,11 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
 
   const checkpoints = simData?.impact_checkpoints || [];
   const stations = simData?.profile_stations || [];
-  const maxArrivalMin = stations.length > 0 ? stations[stations.length - 1].arrival_time_min : 130.9;
+  const maxArrivalMin = stations.length > 0 ? stations[stations.length - 1].arrival_time_min : 118.9;
   const elevDropM = stations.length > 1 ? Math.round(stations[0].elevation_m - stations[stations.length - 1].elevation_m) : 1834;
   const avgVelocityMs = stations.length > 0
     ? (stations.reduce((sum, s) => sum + s.velocity_ms, 0) / stations.length).toFixed(2)
-    : '3.22';
+    : '3.52';
   const activeReachedCp = [...checkpoints].reverse().find(cp => currentSimTimeMin >= cp.arrival_time_min);
 
   // Animated wave front propagation loop
@@ -241,7 +241,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             />
             <div className="flex justify-between text-[10px] font-mono text-[#6B665E]">
               <span>0.2 MCM</span>
-              <span>{(lake.estimated_volume_mcm || 2.05).toFixed(2)} MCM (Baseline)</span>
+              <span>{(lake.estimated_volume_mcm || 3.05).toFixed(2)} MCM (Baseline)</span>
               <span>5.0 MCM</span>
             </div>
           </div>
@@ -274,7 +274,7 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] space-y-1.5 text-[11px]">
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Initial Peak Discharge:</span>
-                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s ?? 93.7} m³/s</span>
+                <span className="text-[#DC2626] font-bold">{simData?.model_metadata.initial_peak_discharge_m3s ?? 117.0} m³/s</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6B665E]">Corridor Elevation Drop:</span>
@@ -303,14 +303,14 @@ export const InundationSimulator: React.FC<InundationSimulatorProps> = ({
             <div>
               <h3 className="text-sm font-bold text-[#2D2A26] flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#D96B43]" />
-                <span>Downstream Impact Checkpoints (Simmental Valley Corridor)</span>
+                <span>Downstream Impact Checkpoints ({lake.basin} Corridor)</span>
               </h3>
               <p className="text-xs text-[#6B665E] font-mono mt-0.5">
                 Wave arrival times, stage depth, and civil defense priority
               </p>
             </div>
             <div className="text-xs font-mono text-[#6B665E]">
-              4 Critical Lifelines Monitored
+              {checkpoints.length} Critical Lifelines Monitored
             </div>
           </div>
 

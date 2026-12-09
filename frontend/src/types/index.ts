@@ -1,4 +1,5 @@
 export type DangerTier = 'Critical' | 'Elevated' | 'Stable' | 'CRITICAL' | 'ELEVATED' | 'STABLE';
+export type EngineMode = 'live' | 'snapshot';
 
 export interface LakeRiskAssessment {
   lake_name: string;

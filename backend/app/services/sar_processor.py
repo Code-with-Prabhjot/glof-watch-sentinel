@@ -84,7 +84,7 @@ class SARProcessor:
     ) -> Dict[str, Any]:
         """
         Computes Orbit-Specific Radar Shadow & Layover Masking (RSLM) and slope gating:
-        cos(theta_loc) = sin(theta_i) * sin(theta) * cos(phi_look - psi) + cos(theta_i) * cos(theta)
+        cos(theta_loc) = cos(theta_i) * cos(theta) - sin(theta_i) * sin(theta) * cos(phi_look - psi)
         """
         dy, dx = np.gradient(dem, pixel_spacing_m, pixel_spacing_m)
         slope_rad = np.arctan(np.sqrt(dx ** 2 + dy ** 2))
@@ -102,12 +102,12 @@ class SARProcessor:
             phi_look = np.radians(78.0)
 
         cos_theta_loc = (
-            np.sin(theta_i) * np.sin(slope_rad) * np.cos(phi_look - aspect_rad) +
-            np.cos(theta_i) * np.cos(slope_rad)
+            np.cos(theta_i) * np.cos(slope_rad) -
+            np.sin(theta_i) * np.sin(slope_rad) * np.cos(phi_look - aspect_rad)
         )
 
         shadow_mask = cos_theta_loc <= 0.0
-        layover_mask = (slope_rad >= theta_i) & (np.cos(phi_look - aspect_rad) > 0.0)
+        layover_mask = (slope_rad >= theta_i) & (np.cos(phi_look - aspect_rad) < 0.0)
         terrain_exclusion = shadow_mask | layover_mask
 
         if slope_gate_deg is not None:

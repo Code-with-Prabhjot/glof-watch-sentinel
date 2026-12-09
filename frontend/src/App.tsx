@@ -6,8 +6,8 @@ import { Sentinel3DExplorer } from './components/Sentinel3DExplorer';
 import { HydrologicalAnalytics } from './components/HydrologicalAnalytics';
 import { InundationSimulator } from './components/InundationSimulator';
 import { BreachProtocolModal } from './components/BreachProtocolModal';
-import type { LakeInfo, TimelineEntry, SARAnalysisResponse } from './types';
-import { fetchLakes, fetchLakeTimeline, fetchSARAnalysis } from './services/api';
+import type { EngineMode, LakeInfo, TimelineEntry, SARAnalysisResponse } from './types';
+import { fetchLakes, fetchLakeTimeline, fetchSARAnalysis, subscribeEngineMode } from './services/api';
 import { Radio, ShieldCheck } from 'lucide-react';
 
 export function App() {
@@ -19,6 +19,11 @@ export function App() {
   const [sarAnalysis, setSarAnalysis] = useState<SARAnalysisResponse | null>(null);
   const [isAlertModalOpen, setIsAlertModalOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const [engineMode, setEngineMode] = useState<EngineMode>('live');
+
+  useEffect(() => {
+    return subscribeEngineMode(setEngineMode);
+  }, []);
 
   // Sync selectedBasin when selectedLakeId changes
   const handleSelectLakeId = (id: string) => {
@@ -107,6 +112,7 @@ export function App() {
         selectedLakeId={selectedLakeId}
         setSelectedLakeId={handleSelectLakeId}
         onOpenAlertModal={() => setIsAlertModalOpen(true)}
+        engineMode={engineMode}
       />
 
       {/* Main Content Body */}
@@ -199,8 +205,8 @@ export function App() {
 
           <div className="flex items-center gap-4 text-[11px]">
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-              Copernicus STAC Pre-Cached
+              <span className={`w-1.5 h-1.5 rounded-full ${engineMode === 'live' ? 'bg-[#059669]' : 'bg-[#D97706]'}`} />
+              {engineMode === 'live' ? 'Live Engine Connected' : 'Verified Snapshot Active'}
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D96B43]" />
@@ -210,7 +216,7 @@ export function App() {
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
-              D8 Manning Hydro Online
+              1D Diffusive-Wave Solver
             </span>
           </div>
         </div>

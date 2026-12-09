@@ -19,7 +19,7 @@ interface LandingPageProps {
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, sarAnalysis }) => {
   const thresholdDb = sarAnalysis?.sar_metadata.otsu_calculated_threshold_db ?? -17.46;
-  const precisionPct = ((sarAnalysis?.validation_metrics.precision ?? 0.9671) * 100).toFixed(2);
+  const precisionPct = ((sarAnalysis?.validation_metrics.precision ?? 0.9546) * 100).toFixed(2);
   const shadowCommPct = (sarAnalysis?.validation_metrics.shadow_commission_error_pct ?? 0.0).toFixed(2);
   return (
     <div className="space-y-12 py-4">
@@ -86,7 +86,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, sarAnalysi
             35 <span className="text-sm font-normal text-[#6B665E]">km</span>
           </div>
           <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">
-            Simme River routing from 2,750m glacier notch down to St. Stephan.
+            Simme River routing from 2,674m glacier notch down to Zweisimmen (35.0 km).
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, sarAnalysi
             0 <span className="text-sm font-normal text-[#6B665E]">GPU Dep</span>
           </div>
           <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">
-            Deterministic Otsu SAR thresholding + D8 kinematic flow routing.
+            CPU-only Otsu SAR hysteresis (76.6 ms/tile) + 1D diffusive-wave routing.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, sarAnalysi
             FOEN <span className="text-sm font-normal text-[#6B665E]">Ground Truth</span>
           </div>
           <p className="text-xs text-[#6B665E] mt-2 leading-relaxed">
-            Calibrated against Lenk hydrometric station discharge records.
+            Evaluated against FOEN Station 2219 (NSE 0.8864, KGE 0.6178, r = 0.9999).
           </p>
         </div>
       </section>
@@ -137,7 +137,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, sarAnalysi
                 All-Weather SAR Radar Forensics
               </h3>
               <p className="text-xs text-[#6B665E] leading-relaxed">
-                Penetrates persistent Alpine cloud and snow decks using Sentinel-1 C-Band synthetic aperture radar (5.405 GHz). Deterministic Otsu thresholding extracts specular calm water where backscatter is &le; {thresholdDb.toFixed(2)} dB, cross-validated with optical Sentinel-2 MNDWI (&gt; +0.14).
+                Penetrates persistent Alpine cloud and snow decks using Sentinel-1 C-Band synthetic aperture radar (5.405 GHz) with 7×7 Enhanced Lee speckle filtering, RSLM + 6° slope gating, and dual-pol Otsu +1.5 dB hysteresis (T* = {thresholdDb.toFixed(2)} dB), cross-validated against Sentinel-2 MNDWI (&gt; +0.14).
               </p>
             </div>
             <div className="pt-2 border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#D96B43] font-medium">
@@ -185,11 +185,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, sarAnalysi
                 Downstream Manning Inundation
               </h3>
               <p className="text-xs text-[#6B665E] leading-relaxed">
-                Solves 1D Diffusive Wave and open-channel Manning flow equations <code>v = (1/n) · R^(2/3) · S^(1/2)</code> down the Trüebbach gorge. Predicts flood wave crest velocities and arrival times at Trüebbach Choke (5.4m), Lenk Outskirts (15.8m), Lenk Town Center (31.2m), and St. Stephan (72.0m).
+                Solves the 1D Diffusive Wave PDE <code>∂Q/∂t + c_k ∂Q/∂x = D_h ∂²Q/∂x²</code> with Newton-Raphson Manning hydraulics down the Trüebbach gorge. For Lake Faverges (3.05 MCM, n = 0.045), wave arrivals hit Trüebbach Choke (5.0m), Lenk Outskirts (14.6m), Lenk Town Center (28.6m), St. Stephan (65.5m), and Zweisimmen (118.9m).
               </p>
             </div>
             <div className="pt-2 border-t border-[#E5E0D8] flex items-center justify-between text-xs text-[#DC2626] font-medium">
-              <span>Kinematic Wave Routing</span>
+              <span>1D Diffusive Wave Routing</span>
               <button 
                 onClick={() => onNavigate('simulator')}
                 className="hover:underline flex items-center gap-1 cursor-pointer"

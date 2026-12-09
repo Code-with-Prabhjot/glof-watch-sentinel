@@ -3,6 +3,7 @@ GLOF Watch: European Alps Glacial Lake Sentinel
 FastAPI Main Application Entry Point
 """
 
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.endpoints import router as api_router
@@ -13,16 +14,22 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Enable CORS for development and production frontend origins
+# Enable CORS for local development (Vite 5173, 4173, 3000) and deployed Vercel/cloud origins
+_default_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+_env_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
+_allow_origins = list(dict.fromkeys(_default_origins + _env_origins))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "*"
-    ],
+    allow_origins=_allow_origins,
+    allow_origin_regex=os.getenv("CORS_ORIGIN_REGEX", r"https://.*\.(vercel\.app|hf\.space)"),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

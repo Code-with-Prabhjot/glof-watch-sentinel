@@ -40,8 +40,8 @@ export const BreachProtocolModal: React.FC<BreachProtocolModalProps> = ({
     setRadioBroadcastSent(true);
   };
 
-  const portalVel = simData?.profile_stations?.[0]?.velocity_ms ?? 7.41;
-  const portalQ = simData?.model_metadata.initial_peak_discharge_m3s ?? 93.7;
+  const portalVel = simData?.profile_stations?.[0]?.velocity_ms ?? 8.05;
+  const portalQ = simData?.model_metadata.initial_peak_discharge_m3s ?? 117.0;
   const topCheckpoints = (simData?.impact_checkpoints || []).slice(0, 3);
 
   return (
@@ -103,8 +103,8 @@ export const BreachProtocolModal: React.FC<BreachProtocolModalProps> = ({
               <div className="flex items-center gap-2.5">
                 <Volume2 className="w-4 h-4 text-[#D97706]" />
                 <div>
-                  <div className="text-[#2D2A26] font-semibold">Polyalert National Siren System (Kanton Bern)</div>
-                  <div className="text-[10px] text-[#6B665E]">Stationary general alert sirens activated along Simmental valley floor</div>
+                  <div className="text-[#2D2A26] font-semibold">Polyalert National Siren System ({lake.basin})</div>
+                  <div className="text-[10px] text-[#6B665E]">Stationary general alert sirens activated along {lake.nearest_settlement} corridor</div>
                 </div>
               </div>
               <span className="text-xs text-[#059669] flex items-center gap-1 font-medium">
@@ -117,7 +117,7 @@ export const BreachProtocolModal: React.FC<BreachProtocolModalProps> = ({
                 <Radio className="w-4 h-4 text-[#2563EB]" />
                 <div>
                   <div className="text-[#2D2A26] font-semibold">Alertswiss Push & Radio SRF Broadcast (BABS / FOCP)</div>
-                  <div className="text-[10px] text-[#6B665E]">Urgent mobile app push & emergency radio broadcast to Simmental valley</div>
+                  <div className="text-[10px] text-[#6B665E]">Urgent mobile app push & emergency radio broadcast to {lake.basin}</div>
                 </div>
               </div>
               <span className={`text-xs flex items-center gap-1 ${radioBroadcastSent ? 'text-[#059669] font-bold' : 'text-[#6B665E]'}`}>

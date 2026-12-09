@@ -66,7 +66,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
     // Resilient fallback entry for active lake (strict SI volume scaling)
     const isOpt = sensorMode === 'optical';
     const sName = isOpt ? 'Sentinel-2 MSI' : 'Sentinel-1A SAR';
-    const fallbackArea = lake.current_area_sqkm || 1.64;
+    const fallbackArea = lake.current_area_sqkm || 2.25;
     const fallbackVol = Math.round(((0.035 * Math.pow(fallbackArea * 1e6, 1.25)) / 1e6) * 100) / 100;
     return {
       date: `${selectedYear}-08-01`,
@@ -359,7 +359,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
     if (!lakeMeshRef.current || !haloMeshRef.current) return;
 
     // Normalize scaling dynamically to the active lake's max historical area
-    const maxLakeArea = lake?.current_area_sqkm || 1.64;
+    const maxLakeArea = lake?.current_area_sqkm || 2.25;
     const targetScale = Math.max(0.65, (currentEntry.surface_area_sqkm / maxLakeArea) * 1.15);
     targetScaleRef.current = targetScale;
 
@@ -553,7 +553,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
   const thresholdLabel = isOpticalSensor ? 'MNDWI Index Cutoff:' : 'Otsu Radar Threshold:';
   const thresholdValue = isOpticalSensor 
     ? (currentEntry.threshold || currentEntry.optical_threshold || '> +0.14') 
-    : (currentEntry.threshold || (currentEntry.sar_threshold_db != null ? `${currentEntry.sar_threshold_db} dB` : '-18.2 dB'));
+    : (currentEntry.threshold || (currentEntry.sar_threshold_db != null ? `${currentEntry.sar_threshold_db} dB` : '-17.46 dB'));
 
   return (
     <div className="space-y-4">
@@ -682,7 +682,7 @@ export const Sentinel3DExplorer: React.FC<Sentinel3DExplorerProps> = ({
             </div>
             <div>
               <span className="text-[#6B665E]">Impounded Volume:</span>
-              <div className="text-[#2563EB] font-bold text-sm">{currentEntry.volume_mcm.toFixed(1)} MCM</div>
+              <div className="text-[#2563EB] font-bold text-sm">{currentEntry.volume_mcm.toFixed(2)} MCM</div>
             </div>
             <div>
               <span className="text-[#6B665E]">Sensor Utilized:</span>
